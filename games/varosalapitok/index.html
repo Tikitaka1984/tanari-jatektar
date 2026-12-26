@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Városalapítók</title>
+<meta name="claude:search" content="Böngészős 3D városépítő és döntési játék a középkori városokról, középiskolásoknak. A játékos Európa-térképen választ vidéket (Erdély, Duna-mente, Felső-Magyarország, Észak-Itália, Flandria, Hanza), majd nyolc fejezetben épít fel egy képzeletbeli várost: telket választ, kiváltságot kér, céheket szabályoz, vásárt rendez, tűzvésszel és pestissel küzd. Rossz döntésekkel a város megreked vagy hanyatlik. Városlakók véleménye, indoklandó döntések, játékonként változó események, ellenőrző kérdések és képként menthető igazolás. Medieval city builder history game, low poly three.js.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--kek:#173f7a;--kek2:#0f2c58;--vil:#e6eefb;--piros:#b3202c;--arany:#ffc62e;--ink:#17202f;--halk:#4c586b;--vonal:#c9d3e3;--perg:#f2e8cb;--cim:"Grenze Gotisch","UnifrakturCook",Georgia,serif;--pw:min(430px,44vw)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#9cc3de;color:var(--ink);font:17px/1.45 "Alegreya Sans","Segoe UI",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul,ol{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--arany);outline-offset:2px;box-shadow:0 0 0 2px var(--kek2)}
+.rejt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#szin{position:fixed;inset:0;overflow:hidden}#szin canvas{width:100%;height:100%;display:block;cursor:grab}#szin canvas:active{cursor:grabbing}
+.fo{background:var(--kek);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:800;font-size:18px}.fo:hover{background:var(--kek2)}.fo:disabled{background:#8d99ac;cursor:not-allowed}
+.mel{background:#fff;border:2px solid var(--kek);color:var(--kek);border-radius:8px;padding:9px 16px;font-weight:700}.mel:hover{background:var(--vil)}
+</style>
+</head>
+<body>
+<div id="szin"><canvas id="vaszon" aria-label="A város háromdimenziós képe. Minden művelet a panel gombjaival is elvégezhető." role="img"></canvas></div>
+
+<style>
+#cimlap{position:fixed;inset:0;display:grid;align-items:end;padding:clamp(14px,4vw,52px);overflow:auto;background:linear-gradient(90deg,rgba(9,26,56,.78),rgba(9,26,56,.34) 52%,transparent 76%)}
+#cimlap>div{max-width:540px;color:#fff;margin-top:auto}
+#cimlap h1{font:700 clamp(50px,9vw,92px)/.92 var(--cim)}
+#cimlap .al{font-size:clamp(18px,2.2vw,21px);margin:14px 0 20px;max-width:46ch}
+#urlap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#fff;color:var(--ink);padding:18px;border-radius:12px}
+#urlap label{display:grid;gap:4px;font-weight:700}#urlap .sz{grid-column:1/-1}
+#urlap input{border:2px solid var(--vonal);border-radius:8px;padding:9px 11px;font-size:17px;background:#fff;min-height:44px;width:100%}
+#urlap .g{display:flex;flex-wrap:wrap;gap:10px}
+#cimlap small{display:block;margin-top:12px;font-size:14px;line-height:1.4}
+@media(max-width:640px){#cimlap{background:linear-gradient(0deg,rgba(9,26,56,.86) 30%,rgba(9,26,56,.2) 82%,transparent)}#cimlap .al{margin:8px 0 12px;font-size:17px}#urlap{padding:14px;gap:9px}}
+</style>
+<main id="cimlap">
+  <div>
+    <h1>Városalapítók</h1>
+    <p class="al">Alapítson várost Európa egyik vidékén, és vezesse 1240-től a nagy pestisig. Kiváltság, piac, céhek, falak: az Ön döntésein múlik, mi lesz belőle.</p>
+    <form id="urlap" autocomplete="off">
+      <label for="iNev">Név<input id="iNev" maxlength="40" required></label>
+      <label for="iOszt">Osztály<input id="iOszt" maxlength="12"></label>
+      <label class="sz" for="iVaros">A város neve<input id="iVaros" maxlength="22" value="Kőrév" required></label>
+      <div class="sz g"><button class="fo" id="gIndit">Játék indítása</button><button class="mel" type="button" id="gFolytat" hidden>Folytatás</button></div>
+    </form>
+    <small>35–40 perc. Az állás ezen az eszközön automatikusan mentődik, bejelentkezés nem kell.</small>
+  </div>
+</main>
+
+<style>
+#fej{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:6px 18px;background:rgba(23,63,122,.98);color:#fff;padding:7px 14px;z-index:3}
+#fej b.v{font:700 27px/1 var(--cim);white-space:nowrap}#fej .ev{font-weight:700;font-size:17px;background:var(--piros);padding:2px 10px;border-radius:5px;font-variant-numeric:tabular-nums}
+#hAl{font-weight:800;font-size:15px;padding:3px 10px;border-radius:5px;background:#d5f0df;color:#0f5130}#hAl.megrekedt{background:#ffe39a;color:#4d3700}#hAl.hanyatlik{background:#3a3f47;color:#fff}
+.lak{display:grid;gap:7px}.lak>p{font-weight:800}.lak>p span{font-weight:400;font-size:14px;color:var(--halk)}
+.ark{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.ark svg{width:52px;height:52px}.ark button,.ark li{display:grid;justify-items:center;gap:2px;background:none;border:0;border-radius:9px;padding:5px 2px;font-size:14px;font-weight:700;line-height:1.15}.ark button:hover{background:var(--vil)}.ark button[aria-pressed=true]{background:var(--vil);box-shadow:inset 0 0 0 2px var(--kek)}.kd li{background:var(--vil)}.kd b{color:var(--halk)}.kd .p{color:#14663a}.kd .m{color:var(--piros)}
+blockquote{margin:5px 0 0;background:var(--vil);border-radius:9px;padding:10px 14px;position:relative;min-height:66px}blockquote::before{content:"";position:absolute;top:-8px;left:12.5%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--vil)}blockquote.l1::before{left:37.5%}blockquote.l2::before{left:62.5%}blockquote.l3::before{left:87.5%}
+.tk{aspect-ratio:400/270;width:100%}#terk{width:100%;height:100%;display:block;background:#bcd6ee;border-radius:9px}#terk>path{fill:#f4efdf;stroke:#8fa6bf;stroke-width:.7}#terk g{cursor:pointer}#terk .gy{fill:#173f7a22}#terk .ci{fill:var(--kek);stroke:#fff;stroke-width:1.2}#terk .va{fill:var(--piros)}#terk text{font:700 13.500px "Alegreya Sans",sans-serif;fill:var(--ink);stroke:#fff;stroke-width:3.500px;paint-order:stroke;stroke-linejoin:round}#terk .v .ci{fill:var(--piros)}#terk .v .gy{fill:#b3202c33}
+.kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}figure{margin:0}.kt img{width:100%;display:block;border-radius:9px 9px 0 0}figcaption{background:var(--kek);color:#fff;font-weight:800;padding:5px 10px;border-radius:0 0 9px 9px}
+.jg{display:grid;gap:8px}.jg>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px;border-bottom:1px solid var(--vonal);padding-bottom:9px}.jg span{grid-column:1/-1;font-weight:700}.jg .p{color:#14663a}.jg .m{color:var(--piros)}.jg button{background:#fff;border:2px solid var(--vonal);border-radius:8px;font-weight:700}.jg [aria-pressed=true]{background:var(--kek);border-color:var(--kek);color:#fff}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vv button{background:#fff;border:2px solid var(--vonal);border-radius:9px;font-weight:700;padding:7px 8px;line-height:1.15}.vv button:hover{border-color:var(--kek)}.vv [aria-pressed=true]{background:var(--vil);border-color:var(--kek)}
+.fv.vid{background:var(--perg)}.ep .egy{background:var(--perg)}
+.hl{padding-left:19px;display:grid;gap:9px}
+#stat{display:flex;gap:4px 16px;margin:0 0 0 auto;padding:0;list-style:none}
+#stat li{display:flex;align-items:center;gap:6px;position:relative;font-variant-numeric:tabular-nums}#stat svg{width:21px;height:21px;flex:none}#stat strong{font-size:18px}#stat span.n{font-size:14px}
+#stat .v{position:absolute;top:100%;right:0;font-weight:800;font-size:17px;padding:1px 7px;border-radius:5px;background:#fff;color:#14663a;animation:le 2.6s forwards;pointer-events:none;white-space:nowrap}#stat .v.m{color:var(--piros)}
+@keyframes le{0%{transform:translateY(-6px);opacity:0}12%,75%{transform:translateY(5px);opacity:1}100%{transform:translateY(16px);opacity:0}}
+#ut{position:fixed;left:14px;top:62px;display:flex;gap:4px;margin:0;padding:0;list-style:none;z-index:2}#ut li{width:22px;height:26px;background:rgba(255,255,255,.72);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}#ut li.k{background:var(--kek)}#ut li.m{background:var(--piros)}
+#esz{position:fixed;left:14px;top:98px;display:grid;gap:6px;z-index:2}#esz button{width:46px;height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.93);display:grid;place-items:center;color:var(--kek)}#esz button:hover{background:#fff}#esz svg{width:24px;height:24px}
+#panel{position:fixed;right:14px;top:64px;bottom:14px;width:var(--pw);background:#fff;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;z-index:2;box-shadow:0 8px 30px rgba(10,28,60,.28)}
+#pfej{background:var(--kek2);color:#fff;padding:12px 18px 13px;display:flex;gap:10px;align-items:center}#pfej div{flex:1}#pfej p{font-size:15px}#pfej h2{font:700 31px/1 var(--cim)}#pfej h2:focus{outline:0}
+#gLe{display:none;border:0;background:rgba(255,255,255,.16);border-radius:8px;width:46px;color:#fff;place-items:center}#gLe svg{width:24px;height:24px}
+#ptest{flex:1;overflow:auto;padding:16px 18px 20px;display:grid;gap:13px;align-content:start;overscroll-behavior:contain}
+#ptest h3{font-size:21px;line-height:1.2;font-weight:800}
+#plab{padding:11px 18px;border-top:1px solid var(--vonal);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}#plab .fo{flex:1}
+.val{display:grid;gap:9px}.val button{display:block;text-align:left;width:100%;background:#fff;border:2px solid var(--vonal);border-radius:9px;padding:11px 14px;font-weight:500;line-height:1.35}
+.val button:hover:not(:disabled){border-color:var(--kek);background:var(--vil)}.val button:disabled{cursor:default}.val .ok{border-color:#1b7a48;background:#e2f4e9}.val .no{border-color:var(--piros);background:#fbe6e7;text-decoration:line-through}.val .vt{border-color:var(--kek);background:var(--vil);font-weight:700}
+.perg{background:var(--perg);padding:14px 16px;border-radius:9px;display:grid;gap:8px}.perg h3{font:700 25px/1.1 var(--cim)!important;color:#7d1520}.perg ul{padding-left:19px;display:grid;gap:5px}.perg li::marker{color:var(--piros)}.perg p{font-size:15px}.perg a{color:#5b2016}
+.fv{padding:13px 15px;border-radius:9px;background:var(--vil);display:grid;gap:7px}.fv strong.c{font-size:18px}.fv.q1{background:#fff1c9}.fv.q0{background:#fbe6e7}.fv.jo{background:#e2f4e9}
+.fv p.pl{border-top:1px solid rgba(20,40,80,.18);padding-top:7px}
+.chip{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}.chip li{background:#fff;border-radius:6px;padding:2px 9px;font-weight:700;font-size:15px}.chip .p{color:#14663a}.chip .m{color:var(--piros)}
+.ep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ep button{background:var(--vil);border:2px solid transparent;border-radius:9px;padding:10px 11px;text-align:left;display:grid;gap:2px;align-content:start;line-height:1.25}
+.ep button:hover:not(:disabled){border-color:var(--kek)}.ep button:disabled{background:#eef0f3;color:#5f6979;cursor:not-allowed}.ep b{font-size:17px}.ep i{font-style:normal;font-size:14px}.ep .ar{font-weight:800;color:var(--piros)}.ep :disabled .ar{color:inherit}
+.sor{display:grid;gap:8px}.sor label{display:grid;gap:4px;font-weight:700}.sor select{font:inherit;font-size:17px;min-height:44px;border:2px solid var(--vonal);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);width:100%}
+.mer{width:100%;border-collapse:collapse}.mer td{padding:6px 4px;border-bottom:1px solid var(--vonal);vertical-align:top}.mer td:last-child{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sav{display:grid;gap:9px}.sav div{display:grid;gap:3px}.sav span{display:flex;justify-content:space-between;font-weight:700}.sav em{display:block;height:13px;border-radius:4px;background:var(--vonal);overflow:hidden}.sav em i{display:block;height:100%;background:var(--kek)}
+#ig{width:100%;border:1px solid var(--vonal);border-radius:6px;-webkit-touch-callout:default;user-select:auto}
+dialog{border:0;border-radius:12px;padding:0;width:min(680px,calc(100vw - 24px));max-height:86vh;color:var(--ink)}dialog::backdrop{background:rgba(9,26,56,.62)}
+dialog header{background:var(--kek2);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;position:sticky;top:0}dialog h2{font:700 30px/1 var(--cim)}dialog header button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:8px;padding:0 14px}
+dialog .t{padding:16px 20px 22px;display:grid;gap:12px}dl{margin:0;display:grid;gap:10px}dt{font-weight:800}dd{margin:0}
+#turaVege{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:4}
+#buborek{position:fixed;left:14px;bottom:14px;max-width:min(400px,calc(100vw - var(--pw) - 48px));background:#fff;border-radius:10px;padding:13px 15px;z-index:2;box-shadow:0 6px 22px rgba(10,28,60,.25);display:grid;gap:6px}#buborek button{justify-self:start}
+@media(max-width:1080px){#stat span.n{display:none}}
+@media(max-width:760px){
+ :root{--pw:0px}#fej{flex-wrap:wrap;padding:6px 10px}#fej b.v{font-size:23px}#stat{width:100%;margin:0;justify-content:space-between;gap:4px}#stat strong{font-size:16px}#stat svg{width:18px;height:18px}
+ #ut{top:82px;left:10px;gap:3px}#ut li{width:17px;height:20px}#esz{top:108px;left:10px}#esz{grid-template-columns:repeat(2,46px)}#esz .asz{display:none}
+ #panel{left:0;right:0;top:auto;bottom:0;width:auto;height:57%;border-radius:14px 14px 0 0;transition:height .25s}#panel.le{height:64px}#gLe{display:grid}#pfej{padding:9px 10px 9px 16px}#pfej h2{font-size:26px}#pfej p{font-size:14px}#ptest{padding:13px 14px 16px}#plab{padding:9px 14px}
+ #buborek{left:10px;right:10px;bottom:calc(57% + 10px);max-width:none}
+}
+@media(max-width:380px){.ep{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="fej" hidden><b class="v" id="hVaros"></b><span class="ev" id="hEv"></span><span id="hAl" title="A város állapota"></span><ul id="stat"></ul></header>
+<ol id="ut" hidden aria-label="Fejezetek"></ol>
+<div id="esz" hidden role="toolbar" aria-label="Kamera és segédletek"></div>
+<section id="panel" hidden aria-labelledby="pCim"><div id="pfej"><div><p id="pAl"></p><h2 id="pCim" tabindex="-1"></h2></div><button id="gLe" aria-label="Panel lecsukása" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button></div><div id="ptest"></div><div id="plab"></div></section>
+<aside id="buborek" hidden></aside>
+<button class="fo" id="turaVege" hidden>Séta befejezése</button>
+<dialog id="ablak" aria-labelledby="aCim"><header><h2 id="aCim"></h2><button id="aBe">Bezárás</button></header><div class="t" id="aT"></div></dialog>
+<div id="hir" class="rejt" role="status" aria-live="polite"></div>
+<script src="three.min.js"></script>
+<script src="adat.js"></script>
+<script src="szinpad.js"></script>
+<script src="jatek.js"></script>
+</body>
+</html>

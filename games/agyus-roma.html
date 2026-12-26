@@ -1,0 +1,2016 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ókori Róma – Történelmi Ágyús Játék</title>
+<style>
+:root{
+  --bg:#12141f; --bg2:#1d1a2b; --panel:#1b1e2e; --panel2:#252a3f; --line:#3a4160;
+  --ink:#f4efe4; --muted:#b9bfd6; --gold:#f2c14e; --terra:#e07a5f; --ok:#5fd39a; --bad:#ff7a7a; --blue:#8ab4ff;
+  --parch:#f3e9d0; --parchInk:#2a2118; --focus:#ffe08a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+#app{height:100%;display:flex;flex-direction:column;position:relative}
+@supports (height:100dvh){#app{height:100dvh}}
+html,body{overscroll-behavior:none}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* HUD */
+#hud{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(10,12,22,.85);border-bottom:1px solid var(--line)}
+#hud .title{font-weight:700;color:var(--gold);font-family:Georgia,"Times New Roman",serif;font-size:1.05rem}
+#hud .sub{color:var(--muted);font-size:.85rem}
+#hud .stats{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.stat b{font-size:1.15rem}
+.stat small{color:var(--muted);margin-right:4px}
+.shields{letter-spacing:2px;color:var(--terra);font-size:1.1rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,#f7cf6a,#e0a72e);color:#2a1d05;border-color:#f7cf6a;font-weight:700}
+.btn.small{padding:5px 9px;min-height:34px;font-size:.9rem}
+kbd{background:#0c0e18;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.8rem}
+#stage{position:relative;flex:1;min-height:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#calm{position:absolute;inset:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.card{background:var(--parch);color:var(--parchInk);border-radius:14px;padding:16px 18px;max-width:900px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:#5b4a33;margin-bottom:8px;flex-wrap:wrap}
+.card .words{display:flex;flex-wrap:wrap;gap:4px 2px;font-size:1.15rem}
+.word{background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 6px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.word:hover{background:#e6d6ad;border-color:#b79b5b}
+.word[disabled]{text-decoration:line-through;color:#9b8a6b;cursor:not-allowed;background:#eadfc2}
+.word .mk{font-size:.8em;color:#8d2f2f;margin-left:4px}
+#footerbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 12px;background:rgba(10,12,22,.85);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+#touch{display:none;gap:8px}
+@media (pointer:coarse){#touch{display:flex}}
+#touch .btn{min-width:64px;min-height:48px;font-size:1.2rem;user-select:none;-webkit-user-select:none;touch-action:none}
+/* screens */
+.screen{position:absolute;inset:0;overflow:auto;background:linear-gradient(180deg,var(--bg),var(--bg2));padding:20px 14px 40px;z-index:5}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:.2em 0 .1em;font-size:clamp(1.5rem,5vw,2.3rem)}
+h2{font-family:Georgia,serif;color:var(--gold);margin:.8em 0 .3em;font-size:1.25rem}
+.lead{color:var(--muted);margin:.2em 0 1em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 14px}
+legend{padding:0 6px;color:var(--gold);font-weight:600}
+.rothint{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:9px 10px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:var(--panel2);color:var(--ink);font-size:.9rem}
+.rothint[hidden]{display:none}
+.rothint svg{flex:none;color:var(--gold)}
+.rothint .ph{transform-origin:24px 21px;animation:rotph 3.2s ease-in-out infinite}
+@keyframes rotph{0%,25%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.rothint .rotx{flex:none;margin-left:auto;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:1.4rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.rothint .ph{animation:none}}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;cursor:pointer}
+label.opt input{margin-top:5px;width:18px;height:18px;accent-color:#f2c14e}
+label.opt small{display:block;color:var(--muted)}
+select,input[type=range]{accent-color:#f2c14e}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin:6px 0;color:var(--muted);font-size:.92rem}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+/* report */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.5rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+.item{background:var(--panel);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:10px 14px;margin:10px 0}
+.item.corrected{border-left-color:var(--ok)}.item.wrongFix,.item.lost,.item.missed{border-left-color:var(--bad)}.item.unplayed{border-left-color:var(--muted)}
+.item .st{font-weight:700}
+.item .st.corrected{color:var(--ok)}.item .st.wrongFix,.item .st.lost,.item .st.missed{color:var(--bad)}
+.item s{color:#ff9d9d}.item .fix{color:var(--ok);font-weight:700}
+.item .src{color:var(--muted);font-size:.85rem}
+/* dialogs */
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:16px;padding:0;max-width:min(720px,94vw);width:100%}
+dialog::backdrop{background:rgba(5,6,12,.72)}
+.dlg{padding:18px 20px}
+.dlg h2{margin-top:0}
+.sent{background:var(--parch);color:var(--parchInk);border-radius:10px;padding:12px 14px;font-size:1.1rem;margin:8px 0 12px}
+.sent mark{background:#ffd9d9;color:#7a1414;padding:1px 5px;border-radius:5px;text-decoration:line-through;text-decoration-thickness:2px}
+.sent mark.fixed{background:#d6f5e2;color:#0d4a2a;text-decoration:none;font-weight:700}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.options{grid-template-columns:1fr}}
+.options button{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;min-height:52px;display:flex;gap:10px;align-items:center}
+.options button:hover:not([disabled]){border-color:var(--gold)}
+.options button[disabled]{opacity:.55;cursor:not-allowed;text-decoration:line-through}
+.options .n{background:#0c0e18;border:1px solid var(--line);border-radius:6px;min-width:26px;text-align:center;font-weight:700}
+.fb{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.dlgbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.note{color:var(--muted);font-size:.85rem}
+/* kezdőképernyő */
+.hero{text-align:center;margin:6px 0 14px}
+.hero h1{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.6rem,6vw,2.7rem);margin:.1em 0 .25em}
+.hero .lead{max-width:640px;margin:0 auto}
+.hero .lead b{color:var(--gold)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.howto .hcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.howto h3{margin:0 0 6px;font-size:1rem;color:var(--blue)}
+.howto h3 .num{color:var(--gold)}
+.howto p{margin:0;color:var(--muted);font-size:.92rem}
+.lvhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.lvhead .rec{color:var(--gold);font-family:ui-monospace,Consolas,monospace;text-transform:none;letter-spacing:0;font-size:.85rem}
+#levelList{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lvcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:150px}
+.lvcard:hover{border-color:var(--gold)}
+.lvcard.sel{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 1px var(--gold) inset}
+.lvcard input{position:absolute;top:12px;right:12px;width:18px;height:18px;accent-color:#f2c14e;margin:0}
+.lvcard .t{font-weight:700;padding-right:26px}
+.lvcard .era{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.8rem}
+.lvcard .sub{color:var(--ink);font-size:.9rem;flex:1}
+.lvcard .ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:6px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--muted)}
+.lvcard .ft .rc{color:var(--gold)}
+.startrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0 8px}
+.btn.big{font-size:1.2rem;padding:14px 34px;border-radius:12px;min-height:54px;box-shadow:0 6px 18px rgba(240,170,40,.28)}
+/* ===== telefonos elrendezés (html.mobile: érintőképernyős, kis kijelzős eszköz vagy ?mobil=1) ===== */
+#mbar,#dragpad{display:none}
+dialog{max-height:94vh;overflow:auto}
+@supports (height:100dvh){dialog{max-height:94dvh}}
+html.mobile #stage,html.mobile #footerbar,html.mobile #hud{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.mobile #hud{padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));gap:2px 8px}
+html.mobile #hudTitle,html.mobile #hudSub,html.mobile #hud .dot{display:none}
+html.mobile #hud .sub{display:block;font-size:.78rem}
+html.mobile #hud .stats{gap:10px}
+html.mobile #hud .stats .stat:nth-child(1) small,html.mobile #hud .stats .stat:nth-child(3) small{display:none}
+html.mobile #hud .tools{gap:5px}
+html.mobile #hud .tools .bst{display:none}
+html.mobile #hud .btn.small{min-height:36px;padding:4px 10px}
+html.mobile #footerbar{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.mobile #helpTxt{display:none}
+html.mobile #mbar{display:flex;gap:6px}
+html.mobile .mb{flex:1;min-width:0;min-height:48px;padding:4px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15;font-size:.78rem}
+html.mobile .mb b{font-size:1rem;color:var(--gold)}
+html.mobile #touch{display:flex;gap:8px;align-items:stretch}
+html.mobile #tLeft,html.mobile #tRight{display:none}
+html.mobile #dragpad{display:flex;flex:1;min-height:64px;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--muted);font-size:.9rem;touch-action:none}
+html.mobile #dragpad:active{border-color:var(--gold);color:var(--gold)}
+html.mobile #tFire{flex:0 0 38%;min-height:64px;font-size:1.35rem;border-radius:14px;letter-spacing:.05em}
+html.mobile .word{padding:7px 8px;font-size:1.05rem}
+html.mobile .card .words{gap:2px 0}
+html.mobile .card{padding:12px}
+html.mobile #calm{padding:10px}
+html.mobile .dlg{padding:14px}
+html.mobile .options button{min-height:58px;font-size:1rem}
+html.mobile .btn{min-height:44px}
+html.mobile .screen{padding:12px 10px 28px}
+html.mobile .hero h1{font-size:clamp(1.5rem,8vw,2.2rem)}
+html.mobile #levelList{grid-template-columns:1fr}
+html.mobile .lvcard{min-height:0}
+html.mobile .startrow{position:sticky;bottom:0;z-index:3;margin:14px -10px 4px;padding:12px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(29,26,43,0),var(--bg2) 38%)}
+html.mobile .btn.big{width:100%}
+@media (orientation:landscape){
+  html.mobile #hud .tools .bst{display:inline-flex}
+  html.mobile #hud .btn.small{padding:3px 7px;font-size:.78rem;min-height:34px}
+  html.mobile #hud .tools{gap:4px}
+  html.mobile #mbar{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  html.mobile #footerbar{position:absolute;left:0;right:0;bottom:0;background:none;border:none;padding:0 max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));pointer-events:none;z-index:6}
+  html.mobile #touch{pointer-events:none;justify-content:space-between}
+  html.mobile #dragpad,html.mobile #tFire{pointer-events:auto}
+  html.mobile #dragpad{flex:0 0 32%;min-height:54px;background:rgba(10,12,22,.5)}
+  html.mobile #tFire{flex:0 0 22%;min-height:54px;opacity:.94}
+  html.mobile .options{grid-template-columns:1fr 1fr}
+  html.mobile .options button{min-height:46px}
+}
+/* korszakválasztó és szerkesztő */
+.hero .sub2{color:var(--terra);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem}
+#packList{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pkcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:96px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;cursor:pointer;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow:hidden}
+.pkcard:hover{border-color:var(--gold)}
+.pkcard.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.pkcard input{position:absolute;top:8px;right:8px;width:18px;height:18px;accent-color:#f2c14e;margin:0}
+.pkcard .t{font-weight:700;font-size:1.05rem;padding-right:24px}
+.pkcard .s{font-size:.8rem;opacity:.92}
+.msg.warn{color:#ffd28a}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 14px}
+.edgrid label,.edf label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.edgrid input,.edgrid select,.edf input,.edf select,.edf textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:40px;width:100%}
+.edf textarea{min-height:84px;resize:vertical}
+.edgrid input[type=color]{padding:2px;min-height:40px}
+.edrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.edlv{display:grid;grid-template-columns:2fr 2fr 1.4fr 1.4fr 120px auto;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
+.edlv label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted)}
+.edlv input,.edlv select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;min-height:38px;width:100%}
+.editems{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.editems button{display:grid;grid-template-columns:70px 100px 1fr 24px;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;min-height:40px;font-size:.88rem}
+.editems button:hover,.editems button.cur{background:var(--panel2)}
+.editems button.cur{outline:2px solid var(--gold);outline-offset:-2px}
+.editems .id{color:var(--gold);font-family:ui-monospace,Consolas,monospace}
+.editems .ty{color:var(--muted)}
+.editems .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editems .ok{color:var(--ok)}.editems .bad{color:var(--bad)}
+.edprev{background:var(--parch);color:var(--parchInk);border-radius:10px;padding:10px 12px;margin:6px 0}
+.edprev mark{background:#ffd9d9;color:#7a1414;padding:1px 5px;border-radius:5px}
+.edprev mark.fixed{background:#d6f5e2;color:#0d4a2a}
+.ederr{color:var(--bad);font-size:.88rem;margin:4px 0;padding-left:18px}
+.edstat{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin:0 0 6px}
+#edItem,#edList,#edLevels{scroll-margin-top:110px}
+@media (max-width:600px){
+  #packList{grid-template-columns:1fr 1fr;gap:8px}
+  .pkcard{min-height:72px;padding:8px 10px}
+  .pkcard .t{font-size:.95rem}
+  .edstat{padding:6px 0}
+  .edstat #edStat{font-size:.8rem;line-height:1.3;margin-bottom:4px}
+  .edstat .btn{min-height:40px;padding:6px 10px;font-size:.88rem}
+  .edstat .edrow{gap:6px;flex-wrap:nowrap}
+}
+.edthemes{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:760px){.edlv{grid-template-columns:1fr 1fr}.editems button{grid-template-columns:56px 1fr 22px}.editems .ty{display:none}}
+html.mobile .edgrid,html.mobile .edlv{grid-template-columns:1fr}
+@media (max-width:640px){#hud{padding:6px 8px;gap:4px 10px}#hud .title{font-size:.9rem}#hud .sub{display:none}#hud .tools{gap:4px}#hud .btn.small{padding:3px 7px;min-height:30px;font-size:.78rem}.stat b{font-size:1rem}#helpTxt{display:none}#footerbar{justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<div id="app">
+  <header id="hud" hidden>
+    <div>
+      <div class="title" id="hudTitle"></div>
+      <div class="sub"><span id="hudSub"></span><span class="dot"> · </span><span id="hudCount"></span></div>
+    </div>
+    <div class="stats" aria-label="Állapot">
+      <span class="stat" id="hudShieldWrap"><small>Pajzs</small><span class="shields" id="hudShield" aria-hidden="true"></span><span class="sr-only" id="hudShieldTxt"></span></span>
+      <span class="stat"><small>Pont</small><b id="hudScore">0</b></span>
+      <span class="stat"><small>Kombó</small><b id="hudCombo">1×</b></span>
+    </div>
+    <div class="tools">
+      <button class="btn small bst" id="bSlow" type="button" title="Lassítás (1)">Lassítás <b>×1</b></button>
+      <button class="btn small bst" id="bHint" type="button" title="Tipp (2)">Tipp <b>×2</b></button>
+      <button class="btn small bst" id="bLaser" type="button" title="Lézer (3)">Lézer <b>×1</b></button>
+      <button class="btn small bst" id="bDouble" type="button" title="2× pont (4)">2× pont <b>×0</b></button>
+      <button class="btn small" id="bSound" type="button" aria-pressed="true">Hang: be</button>
+      <button class="btn small" id="bPause" type="button">Szünet</button>
+    </div>
+  </header>
+
+  <main id="stage" hidden>
+    <canvas id="cv" aria-label="Játéktér: a lelőhető mondatok. Billentyűzettel vagy képernyőolvasóval a Nyugodt (olvasó) mód ajánlott." role="img"></canvas>
+    <div id="calm" hidden></div>
+  </main>
+
+  <div id="footerbar" hidden>
+    <div id="helpTxt"></div>
+    <div id="mbar" aria-label="Boosterek">
+      <button class="btn mb" id="mSlow" type="button" title="Lassítás"><span>Lassítás</span><b>×1</b></button>
+      <button class="btn mb" id="mHint" type="button" title="Tipp"><span>Tipp</span><b>×2</b></button>
+      <button class="btn mb" id="mLaser" type="button" title="Lézer"><span>Lézer</span><b>×1</b></button>
+      <button class="btn mb" id="mDouble" type="button" title="2× pont"><span>2× pont</span><b>×0</b></button>
+    </div>
+    <div id="touch" aria-label="Érintős vezérlők">
+      <button class="btn" id="tLeft" type="button" aria-label="Balra">◀</button>
+      <div id="dragpad" aria-hidden="true"><span>◀ &nbsp;húzd az ágyút&nbsp; ▶</span></div>
+      <button class="btn primary" id="tFire" type="button" aria-label="Tűz">TŰZ</button>
+      <button class="btn" id="tRight" type="button" aria-label="Jobbra">▶</button>
+    </div>
+  </div>
+
+  <!-- Kezdőképernyő -->
+  <section id="screenStart" class="screen" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero">
+        <h1 id="h1">Történelmi Ágyús Játék</h1>
+        <div class="sub2" id="h1sub"></div>
+        <p class="lead" id="startLead"></p>
+      </div>
+
+      <fieldset id="packSec" class="packsec">
+        <legend>Korszak</legend>
+        <div id="packList" role="radiogroup" aria-label="Korszak"></div>
+      </fieldset>
+
+      <div class="howto">
+        <div class="hcard"><h3><span class="num">1.</span> Az ágyú mozgatása és célzás</h3><p>Gurítsd az ágyút balra-jobbra az <kbd>A</kbd>/<kbd>D</kbd> vagy a nyílbillentyűkkel. A csövet egérrel, érintéssel vagy a <kbd>Q</kbd>/<kbd>E</kbd> billentyűkkel fordítsd a célra; a célzóvonal kiemeli a célzott szót.</p></div>
+        <div class="hcard"><h3><span class="num">2.</span> Hibás kifejezés kilövése</h3><p>Lőj a <b>Szóköz</b> billentyűvel vagy kattintással a hibás kifejezésre, majd válaszd ki a helyes javítást négy lehetőség közül. A jó javítás pontot és kombót ad, a kör végén javítókulcs jelenik meg.</p></div>
+        <div class="hcard"><h3><span class="num">3.</span> Boosterek és ládák</h3><p>Kapd el vagy lődd le az ejtőernyős ládákat! A <kbd>1</kbd>–<kbd>4</kbd> billentyűkkel Lassítást, Tippet, Lézert és 2× pontot aktiválhatsz; a ládából +1 pajzs is jöhet.</p></div>
+      </div>
+
+      <div class="lvhead"><span id="lvTitle">Egyre gyorsuló történelmi szintek</span><span class="rec" id="recLine"></span></div>
+      <div id="levelList" role="radiogroup" aria-label="Szint"></div>
+
+      <fieldset>
+        <legend>Játékmód</legend>
+        <label class="opt"><input type="radio" name="mode" value="arcade"><span><b>Ágyús (arcade)</b><small id="arcadeTxt">A mondatok lefelé esnek. Gurítsd az ágyút (A/D vagy nyilak), fordítsd a csövet a hibás szóra (egér, érintés vagy Q/E), és lőj (kattintás vagy Szóköz); utána válaszd ki a helyes javítást.</small></span></label>
+        <label class="opt"><input type="radio" name="mode" value="calm"><span><b>Nyugodt (olvasó) mód</b><small>Időnyomás nélkül, a szavakra kattintva vagy a Tab/Enter billentyűkkel. Képernyőolvasóval és billentyűzettel is teljesen használható.</small></span></label>
+        <div class="row" id="speedRow" style="margin-top:8px">
+          <label for="speed">Sebesség (ágyús mód): <b id="speedVal"></b></label>
+          <input type="range" id="speed" min="0.5" max="1.2" step="0.1">
+        </div>
+        <div class="row" style="margin-top:8px">
+          <label for="nSent">Mondatok száma egy körben:</label>
+          <select id="nSent"><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="14">14</option><option value="0">az összes</option></select>
+        </div>
+      </fieldset>
+
+      <div class="rothint" id="rotHint" role="note" hidden>
+        <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="18" height="30" rx="3" class="ph"/><path d="M12 42a16 16 0 0 0 24 0" opacity=".85"/><path d="M36 38l1.5 4.5-4.5 1"/></g></svg>
+        <span><b>Tipp:</b> ágyús módban fordítsd el a telefont fekvő helyzetbe – nagyobb a játéktér, és a gombok kézre esnek. Állva is játszható.</span>
+        <button type="button" class="rotx" id="rotX" aria-label="Tipp bezárása">×</button>
+      </div>
+      <div class="startrow">
+        <button class="btn primary big" id="bStart" type="button">Játék indítása</button>
+      </div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="bRepeat" type="button">Ismétlési lista gyakorlása (<span id="repN">0</span>)</button>
+        <button class="btn" id="bRules" type="button">Szabályok</button>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0">Korszakcsomag</h2>
+        <div id="bankInfo" class="msg"></div>
+        <div id="bankWarn" class="msg warn"></div>
+        <div class="row">
+          <button class="btn small" id="bNew" type="button">Új csomag készítése</button>
+          <button class="btn small" id="bEdit" type="button">Csomag szerkesztése</button>
+          <button class="btn small" id="bLoad" type="button">Csomag betöltése (JSON)</button>
+          <button class="btn small" id="bDl" type="button">Csomag letöltése (JSON)</button>
+          <button class="btn small" id="bReset" type="button">Saját csomag törlése</button>
+          <input type="file" id="fileIn" accept="application/json,.json" hidden>
+        </div>
+        <div id="bankMsg" class="msg" role="status"></div>
+        <p class="note">Egy csomag tartalmazza a korszak tételeit, szintjeit, a hátteret és a színeket. A beépített csomagok mellett saját csomag is készíthető a szerkesztővel, vagy JSON-fájlból betölthető; a saját csomagok ebben a böngészőben maradnak meg. A hibás kifejezést a szövegben « » jelek jelölik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Csomag-szerkesztő -->
+  <section id="screenEditor" class="screen" aria-labelledby="edTitle" hidden>
+    <div class="wrap" id="editorBody"></div>
+  </section>
+
+  <!-- Kör eredménye -->
+  <section id="screenReport" class="screen" aria-labelledby="repTitle" hidden>
+    <div class="wrap" id="reportBody"></div>
+  </section>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<!-- Javítás kiválasztása -->
+<dialog id="dlgChoose" aria-labelledby="chTitle"><div class="dlg" id="chBody"></div></dialog>
+<dialog id="dlgPause" aria-labelledby="pTitle"><div class="dlg">
+  <h2 id="pTitle">Szünet</h2>
+  <div class="dlgbtns" style="justify-content:flex-start">
+    <button class="btn primary" id="pResume" type="button">Folytatás</button>
+    <button class="btn" id="pRestart" type="button">A szint újrakezdése</button>
+    <button class="btn" id="pMenu" type="button">Főmenü</button>
+  </div>
+</div></dialog>
+<dialog id="dlgRules" aria-labelledby="rTitle"><div class="dlg" id="rulesBody"></div></dialog>
+
+<script type="application/json" id="packs-json">[{"format": "agyus-jatek-csomag", "formatVersion": 2, "id": "roma", "title": "Ókori Róma – Történelmi Ágyús Játék", "shortTitle": "Ókori Róma", "subtitle": "Történelmi Ágyús Játék", "version": "1.1", "source": "Katolikus 9. tankönyv (Történelem 9., TKV/160-11/2021) – II. Államok és birodalmak: 7. lecke, 8. lecke; 10. lecke (kereszténység)", "theme": {"preset": "roma"}, "rules": {"lives": 3, "passPct": 60}, "levels": [{"id": 1, "title": "1. szint: A római köztársaság állama és társadalma", "subtitle": "Népgyűlések, hivatalok, patríciusok és plebejusok", "era": "köztársaság kora", "book": "Tankönyv 44–46. o."}, {"id": 2, "title": "2. szint: A köztársaság válsága, Caesar és Augustus", "subtitle": "Zsoldoshadsereg, polgárháborúk, diktatúra és principátus", "era": "Kr. e. 2. század – Kr. u. 14", "book": "Tankönyv 46–49. o."}, {"id": 3, "title": "3. szint: A Római Birodalom hanyatlása és bukása", "subtitle": "Gazdaság, népvándorlás, kereszténység és a Nyugatrómai Birodalom vége", "era": "2–6. század", "book": "Tankönyv 50–53. és 68–69. o."}], "items": [{"id": "R101", "level": 1, "type": "intézmény", "text": "Az állam élén két egyenrangú «praetor» állt: ők voltak a legfőbb állami és katonai vezetők.", "right": "consul", "distractors": ["censor", "quaestor", "néptribunus"], "expl": "A köztársaság élén két egyenrangú, egy évre választott consul állt; ők voltak a legfőbb állami és katonai vezetők.", "src": "Tankönyv, 45. o.; fogalomtár 57. o."}, {"id": "R102", "level": 1, "type": "szám", "text": "A hivatalok betöltésének idejét legtöbbször «öt» évre korlátozták, és viselőik a következő évre nem voltak újraválaszthatók.", "right": "egy", "distractors": ["két", "három", "hat"], "expl": "A hivatalok betöltésének idejét legtöbbször egy évre korlátozták.", "src": "Tankönyv, 45. o."}, {"id": "R103", "level": 1, "type": "ok-okozat", "text": "A hatalom megosztásának és az egyéves hivatali időnek az volt a célja, hogy megakadályozza «a plebejusok lázadását».", "right": "a királyok visszatérését", "distractors": ["a hódítások folytatását", "a rabszolgák felszabadítását", "a senatus megszűnését"], "expl": "Az állam vezetőinek túlhatalmát, tulajdonképpen a királyok visszatérését kívánták megakadályozni.", "src": "Tankönyv, 45. o."}, {"id": "R104", "level": 1, "type": "szám", "text": "A senatus kezdetben «kétszáz» tagú volt.", "right": "háromszáz", "distractors": ["száz", "négyszáz", "hatszáz"], "expl": "A kezdetben 300 tagú senatus joga volt a törvények kezdeményezése, a külügyekben való döntés és a hivatalnokok ellenőrzése.", "src": "Tankönyv, 45. o."}, {"id": "R105", "level": 1, "type": "intézmény", "text": "Az államot érintő végveszély esetén a senatus kezdeményezésére a consul kinevezett egy «censort».", "right": "dictatort", "distractors": ["néptribunust", "praetort", "quaestort"], "expl": "Végveszély esetén a consul dictatort nevezett ki; önmagát nem nevezhette ki.", "src": "Tankönyv, 45. o."}, {"id": "R106", "level": 1, "type": "szám", "text": "A dictatori tisztséget a veszély elmúltáig, de legfeljebb «tíz évig» lehetett betölteni.", "right": "hat hónapig", "distractors": ["egy évig", "két évig", "három hónapig"], "expl": "A dictatori tisztséget legfeljebb hat hónapig lehetett betölteni; ezalatt a többi hivatal nem működhetett.", "src": "Tankönyv, 45. o."}, {"id": "R107", "level": 1, "type": "intézmény", "text": "A plebejusok érdekeinek védelmében a «censorok» a senatus döntéseit is érvényteleníthették: vétójoguk volt.", "right": "néptribunusok", "distractors": ["praetorok", "quaestorok", "consulok"], "expl": "A néptribunusok a plebejusok érdekeit védték; vétójoguk volt a senatus és akár egymás döntéseivel szemben is.", "src": "Tankönyv, 45. o.; fogalomtár 57. o."}, {"id": "R108", "level": 1, "type": "intézmény", "text": "Az igazságszolgáltatás ügyeivel a «quaestorok» foglalkoztak.", "right": "praetorok", "distractors": ["censorok", "néptribunusok", "consulok"], "expl": "A praetori tisztség betöltői az igazságszolgáltatás ügyeivel foglalkoztak; a pénzügyekkel a quaestorok.", "src": "Tankönyv, 45. o."}, {"id": "R109", "level": 1, "type": "fogalom", "text": "A censorok a polgárokat «területi» osztályokba sorolták, és ők állították össze a senatus névjegyzékét.", "right": "vagyoni", "distractors": ["vérségi", "vallási", "katonai"], "expl": "A senatus névjegyzékének összeállítását és a polgárok vagyoni osztályokba sorolását a censorok végezték.", "src": "Tankönyv, 45. o."}, {"id": "R110", "level": 1, "type": "évszám", "text": "A néptribunusi tisztséget Kr. e. «394»-ben hozták létre.", "right": "494", "distractors": ["451", "367", "287"], "expl": "A néptribunusi tisztség létrehozása Kr. e. 494-ben történt.", "src": "Tankönyv, 44. o. (idővonal)"}, {"id": "R112", "level": 1, "type": "évszám", "text": "Az egyik consulnak plebejusnak kellett lennie – ezt Kr. e. «445»-ben írták elő.", "right": "367", "distractors": ["494", "326", "287"], "expl": "Kr. e. 367: az egyik consul plebejus legyen. (Kr. e. 445: a patríciusok és a plebejusok között házasságot lehetett kötni.)", "src": "Tankönyv, 44. o. (idővonal)"}, {"id": "R113", "level": 1, "type": "fogalom", "text": "A nemzetségekbe nem tartozó, katonáskodó parasztok, kereskedők és kézművesek a «patríciusok» voltak.", "right": "plebejusok", "distractors": ["cliensek", "rabszolgák", "lictorok"], "expl": "A plebejusok kezdetben nem rendelkeztek politikai jogokkal; néhány évszázad alatt jogilag egyenlők lettek a patríciusokkal.", "src": "Tankönyv, 44. o.; fogalomtár 57. o."}, {"id": "R114", "level": 1, "type": "szám", "text": "A vagyoni beosztás szerint létrejött népgyűlésen (comitia centuriata) az «ötödik» vagyoni osztálynak volt több szavazata, mint a többi négynek.", "right": "első", "distractors": ["második", "harmadik", "negyedik"], "expl": "Az első vagyoni osztálynak több szavazata volt, mint a többi négynek; ez a legvagyonosabbak befolyását biztosította.", "src": "Tankönyv, 44. o."}, {"id": "R115", "level": 1, "type": "ok-okozat", "text": "A plebejusok politikai jogokhoz jutását az segítette, hogy Róma «békés politikát folytatott», és így nőtt a katonáskodó plebejusok jelentősége.", "right": "hódításokba kezdett", "distractors": ["adósrabszolgaságot vezetett be", "megszüntette a senatust", "királyt választott"], "expl": "Róma hódításokba kezdett, ami növelte a katonáskodó plebejusok jelentőségét, így ez a réteg politikai jogokhoz jutott.", "src": "Tankönyv, 44. o."}, {"id": "R116", "level": 1, "type": "intézmény", "text": "Mai értelemben vett népképviselet nem volt: a tisztviselők nem a népnek, hanem «a néptribunusoknak» tartoztak felelősséggel.", "right": "a senatusnak", "distractors": ["a consuloknak", "a censoroknak", "a királynak"], "expl": "A tisztviselők a senatusnak tartoztak felelősséggel, nem a népnek.", "src": "Tankönyv, 46. o."}, {"id": "R117", "level": 1, "type": "fogalom", "text": "Az államhatalom jelképe a vesszőnyalábba (fasces) helyezett «kard» volt.", "right": "bárd", "distractors": ["dárda", "pajzs", "korona"], "expl": "A bárd a büntető hatalmat, a vesszőnyaláb az összefogás erejét jelképezte.", "src": "Tankönyv, 45. o."}, {"id": "R118", "level": 1, "type": "fogalom", "text": "A plebejusok népgyűlése, a comitia tributa «vagyoni» alapon szerveződött.", "right": "területi", "distractors": ["vérségi", "vallási", "katonai"], "expl": "A comitia tributa területi alapon szerveződött; a vérségi elv a korai comitia curiatára, a vagyoni a comitia centuriatára volt jellemző.", "src": "Tankönyv, 44. o."}, {"id": "R120", "level": 1, "type": "évszám", "text": "Az adósrabszolgaság eltörlésére Kr. e. «287»-ben került sor.", "right": "326", "distractors": ["494", "451", "367"], "expl": "Az adósrabszolgaság eltörlése Kr. e. 326. (Kr. e. 287: a plebejus népgyűlés határozatai senatusi jóváhagyás nélkül is érvényesek.)", "src": "Tankönyv, 44. o. (idővonal)"}, {"id": "R201", "level": 2, "type": "évszám", "text": "Róma a «Kr. e. 5.» századra a Földközi-tenger nyugati medencéjének urává vált.", "right": "Kr. e. 2.", "distractors": ["Kr. e. 1.", "Kr. e. 3.", "Kr. u. 1."], "expl": "A Kr. e. 2. századra Róma a Földközi-tenger nyugati medencéjének urává és a Mediterráneum legerősebb hatalmává vált.", "src": "Tankönyv, 46. o."}, {"id": "R202", "level": 2, "type": "ok-okozat", "text": "A paraszthadsereg létszáma azért csökkent, mert a folyamatos katonáskodás miatt sokan «meggazdagodtak».", "right": "tönkrementek", "distractors": ["kivándoroltak", "polgárjogot kaptak", "szabadságot nyertek"], "expl": "Nem tudták megművelni a birtokaikat, tönkrementek, így nem sorozhatták be őket.", "src": "Tankönyv, 46. o."}, {"id": "R203", "level": 2, "type": "fogalom", "text": "A hadsereg létszámproblémáját a földnélkülieket is alkalmazó «népfelkelés» bevezetésével oldották meg.", "right": "zsoldoshadsereg", "distractors": ["kényszersorozás", "polgárőrség", "önkéntes milícia"], "expl": "A problémát a földnélkülieket is alkalmazó zsoldoshadsereg bevezetésével oldották meg.", "src": "Tankönyv, 46. o."}, {"id": "R204", "level": 2, "type": "fogalom", "text": "Róma polgárainak «adókedvezmény» formájában biztosítottak minimális megélhetést.", "right": "ingyengabona", "distractors": ["földosztás", "pénzsegély", "ingyenes lakhatás"], "expl": "Az ingyengabona minimális megélhetést biztosított; a beszerzést, elosztást, ellenőrzést birodalmi szinten kellett megszervezni.", "src": "Tankönyv, 46. o."}, {"id": "R205", "level": 2, "type": "személy", "text": "A senatus ülése alatt a Circusban összegyűjtött mintegy hatezer ember lemészároltatásával «Pompeius» félemlítette meg a senatorokat.", "right": "Sulla", "distractors": ["Marius", "Crassus", "Spartacus"], "expl": "Plutarkhosz beszámolója szerint Sulla mészároltatta le a hatezer embert; ezzel félemlítette meg a senatust.", "src": "Tankönyv, 47. o. (forrás)"}, {"id": "R206", "level": 2, "type": "fogalom", "text": "A nagyhatalmú hadvezérek latin neve «lictor» volt, a birodalomé pedig imperium.", "right": "imperator", "distractors": ["dictator", "censor", "praetor"], "expl": "A birodalom (imperium) kialakulásával a hadvezérek (imperator) uralma egyre kevésbé volt korlátozható. A lictor törvényszolga.", "src": "Tankönyv, 47. o."}, {"id": "R207", "level": 2, "type": "személy", "text": "Az első triumvirátust Julius Caesar, Pompeius és «Antonius» hozta létre.", "right": "Crassus", "distractors": ["Octavianus", "Marius", "Sulla"], "expl": "Caesar kibékítette a viszálykodó Pompeiust és Crassust, és titkos szövetséget hozott létre: ez volt az első triumvirátus.", "src": "Tankönyv, 47. o."}, {"id": "R208", "level": 2, "type": "évszám", "text": "Az első triumvirátus Kr. e. «44»-ben jött létre.", "right": "60", "distractors": ["49", "31", "27"], "expl": "Az első triumvirátus Kr. e. 60-ban jött létre.", "src": "Tankönyv, 47. o."}, {"id": "R209", "level": 2, "type": "évszám", "text": "Pompeius és Caesar polgárháborúja Kr. e. «31–30» között zajlott.", "right": "49–48", "distractors": ["60–59", "44–43", "27–26"], "expl": "Pompeius és Caesar polgárháborúja Kr. e. 49–48 között zajlott; a győztes Caesar teljhatalomra tett szert.", "src": "Tankönyv, 47. o."}, {"id": "R210", "level": 2, "type": "fogalom", "text": "A győztes Julius Caesar «hat hónapra szóló» dictatorrá választatta magát.", "right": "örökös", "distractors": ["egyéves", "ötéves", "tízéves"], "expl": "Caesar örökös dictatorrá választatta magát; a köztársasági dictatori tisztséget legfeljebb hat hónapig lehetett betölteni.", "src": "Tankönyv, 47. o.; 45. o."}, {"id": "R211", "level": 2, "type": "fogalom", "text": "Caesar a pontatlan naptár helyett a szökőéveket tartalmazó «gergely» naptárt vezette be.", "right": "julián", "distractors": ["egyiptomi", "babiloni", "görög"], "expl": "Caesar a szökőéveket tartalmazó julián naptárt vezette be.", "src": "Tankönyv, 47. o."}, {"id": "R212", "level": 2, "type": "fogalom", "text": "Caesar földet osztott a veteránoknak, és értékálló «ezüstpénzt» veretett.", "right": "aranypénzt", "distractors": ["rézpénzt", "bronzpénzt", "vaspénzt"], "expl": "Caesar értékálló aranypénzt veretett és földet osztott a veteránoknak.", "src": "Tankönyv, 47. o."}, {"id": "R213", "level": 2, "type": "évszám", "text": "Julius Caesart Kr. e. 44. «szeptember 15-én» gyilkolta meg a senatorok egy köztársaságpárti csoportja.", "right": "március 15-én", "distractors": ["január 15-én", "június 15-én", "december 15-én"], "expl": "Caesart Kr. e. 44. március 15-én gyilkolták meg.", "src": "Tankönyv, 47. o."}, {"id": "R214", "level": 2, "type": "személy", "text": "Caesar unokaöccse, «Pompeius» véres polgárháborúkban legyőzte Caesar gyilkosait és korábbi szövetségesét, Antoniust is.", "right": "Octavianus", "distractors": ["Crassus", "Sulla", "Marius"], "expl": "Caesar unokaöccse, Octavianus győzte le Caesar gyilkosait és korábbi szövetségesét, Antoniust is.", "src": "Tankönyv, 47. o."}, {"id": "R215", "level": 2, "type": "évszám", "text": "Octavianus az actiumi győzelemmel Kr. e. «44»-ben győzte le Antoniust.", "right": "31", "distractors": ["49", "27", "60"], "expl": "Octavianus Antoniust Kr. e. 31-ben győzte le (actiumi győzelem).", "src": "Tankönyv, 47. o."}, {"id": "R216", "level": 2, "type": "fogalom", "text": "A senatus Octavianusnak a «dictator» címet szavazta meg, amely „fenségest” jelent.", "right": "augustus", "distractors": ["imperator", "consul", "praetor"], "expl": "A senatus megszavazta számára az „augustus” (fenséges) címet.", "src": "Tankönyv, 47. o."}, {"id": "R217", "level": 2, "type": "fogalom", "text": "Augustus uralkodásával a császárkor első szakasza, a «dominátus» kezdődött.", "right": "principátus", "distractors": ["triumvirátus", "diktatúra", "anarchia"], "expl": "A császárkor első szakasza (Kr. u. 1–3. század) a principátus.", "src": "Tankönyv, 47. o.; fogalomtár 57. o."}, {"id": "R218", "level": 2, "type": "évszám", "text": "A császárkor második fele, a dominátus a «Kr. u. 1–3.» századra tehető.", "right": "Kr. u. 3–5.", "distractors": ["Kr. u. 2–4.", "Kr. u. 5–7.", "Kr. u. 1–2."], "expl": "A tankönyv szerint a császárkor második fele (3–5. század) már nyílt egyeduralom volt: ezt nevezzük dominátusnak.", "src": "Tankönyv, 47. o."}, {"id": "R219", "level": 2, "type": "ok-okozat", "text": "Augustus hatalmának valódi alapja a hadsereg, a császári testőrség, a növekvő befolyású császári hivatalok és «a népgyűlés bizalma» volt.", "right": "a császári kincstárba befolyó adók", "distractors": ["a plebejusok szavazata", "a senatus vétójoga", "a néptribunusok támogatása"], "expl": "Hatalmának alapja a hadsereg, a császári testőrség, a császári hivatalok és a császári kincstárba befolyó adók voltak.", "src": "Tankönyv, 47. o."}, {"id": "R220", "level": 2, "type": "intézmény", "text": "Augustus számos köztársasági tisztséget töltött be egy személyben, hatalmát pedig «a hadsereg» felhatalmazásával indokolta.", "right": "a senatus", "distractors": ["a népgyűlés", "a plebejusok", "a consulok"], "expl": "Formálisan a senatus felhatalmazására hivatkozott; a hatalom tényleges alapja a hadsereg volt (leplezett egyeduralom).", "src": "Tankönyv, 47. o."}, {"id": "R221", "level": 2, "type": "személy", "text": "Karthágó elpusztítását minden beszéde végén «Sulla» követelte.", "right": "Cato", "distractors": ["Scipio", "Pompeius", "Marius"], "expl": "Cato censor minden beszéde végén azt javasolta, hogy Karthágót el kell pusztítani.", "src": "Tankönyv, 49. o."}, {"id": "R222", "level": 2, "type": "esemény", "text": "A rabszolgalázadás vezetőjének, Spartacusnak hatezer legyőzött társát a Rómába vezető út mentén «lefejezték».", "right": "keresztre feszítették", "distractors": ["száműzték", "felszabadították", "gályarabságra ítélték"], "expl": "Spartacus legyőzése után hatezer társát a Rómába vezető út mentén keresztre feszítették.", "src": "Tankönyv, 49. o."}, {"id": "R223", "level": 2, "type": "személy", "text": "A pun hadvezért Kr. e. 202-ben Észak-Afrikában «Pompeius» győzte le, ezért kapta az Africanus melléknevet.", "right": "Scipio", "distractors": ["Cato", "Marius", "Caesar"], "expl": "Scipio győzte le Észak-Afrikában a pun hadvezért Kr. e. 202-ben; sikerei miatt kapta az Africanus melléknevet.", "src": "Tankönyv, 49. o."}, {"id": "R301", "level": 3, "type": "évszám", "text": "A Római Birodalom a «4.» században érte el legnagyobb kiterjedését.", "right": "2.", "distractors": ["1.", "3.", "5."], "expl": "A Római Birodalom a 2. századra érte el legnagyobb kiterjedését.", "src": "Tankönyv, 50. o."}, {"id": "R302", "level": 3, "type": "szám", "text": "Rómának a korban körülbelül «tízezer» lakója volt.", "right": "egymillió", "distractors": ["százezer", "ötszázezer", "tízmillió"], "expl": "Magának Rómának egymillió lakója volt a korban.", "src": "Tankönyv, 50. o."}, {"id": "R303", "level": 3, "type": "fogalom", "text": "Alexandria, azaz Egyiptom főként «fával» látta el Konstantinápolyt és a keleti területeket.", "right": "élelemmel", "distractors": ["selyemmel", "borral", "fegyverekkel"], "expl": "Egyiptom élelemmel (gabonával) látta el a birodalom keleti részét; Észak-Afrika hasonló szerepet töltött be.", "src": "Tankönyv, 50. o. (1. forrás)"}, {"id": "R304", "level": 3, "type": "fogalom", "text": "Az adókból fizették a katonák zsoldját, a városi szegények «ingyen borát» és a szállításra épített utakat.", "right": "ingyen gabonáját", "distractors": ["ingyen lakását", "ingyen ruháját", "ingyen olaját"], "expl": "Az adókból fizették a katonák zsoldját, a városi szegények ingyengabonáját, továbbá az utakat és kikötőket.", "src": "Tankönyv, 50. o."}, {"id": "R305", "level": 3, "type": "ok-okozat", "text": "A birodalom hanyatlását a legvalószínűbb magyarázat szerint «kizárólag a hunok támadása» okozta.", "right": "több egymást erősítő tényező", "distractors": ["egyetlen császár hibái", "a rabszolgák lázadása", "egy természeti katasztrófa"], "expl": "A hanyatlás okai a mai napig viták tárgyai; a legvalószínűbb, hogy több egymást erősítő tényező törte meg a gazdaság körforgását.", "src": "Tankönyv, 50. o."}, {"id": "R306", "level": 3, "type": "évszám", "text": "Az éghajlat Kr. u. «900» körül kezdett lehűlni, rosszabbak lettek a terméseredmények, és gyakoribbak lettek az éhínségek.", "right": "200", "distractors": ["100", "400", "1100"], "expl": "200 körül az éghajlat kezdett lehűlni; rosszabbak lettek a terméseredmények, gyakoribbak az éhínségek.", "src": "Tankönyv, 50. o."}, {"id": "R307", "level": 3, "type": "ok-okozat", "text": "A császári cím családon belüli öröklődése miatt gyakran «tapasztalt hadvezérek» kerültek trónra.", "right": "gyerekek", "distractors": ["papok", "rabszolgák", "külföldi hercegek"], "expl": "A dinasztikus öröklődés miatt gyakran gyerekek kerültek trónra.", "src": "Tankönyv, 50. o."}, {"id": "R308", "level": 3, "type": "ok-okozat", "text": "A határokat védő, pénz nélküli hadvezérek vagy maguk is a császári trónra törtek, vagy «lemondtak a címükről».", "right": "függetlenítették magukat és tartományukat Rómától", "distractors": ["feloszlatták a seregüket", "a senatushoz fordultak támogatásért", "hűséget esküdtek a hunoknak"], "expl": "A hadvezérek vagy a trónra törtek (polgárháború), vagy függetlenítették magukat és tartományukat Rómától.", "src": "Tankönyv, 50. o."}, {"id": "R309", "level": 3, "type": "évszám", "text": "A birodalmat «476»-ban véglegesen egy nyugati és egy keleti részre osztották.", "right": "395", "distractors": ["313", "451", "527"], "expl": "A birodalmat 395-ben véglegesen nyugati és keleti részre osztották.", "src": "Tankönyv, 50. o."}, {"id": "R310", "level": 3, "type": "fogalom", "text": "A keleti birodalomrészt Konstantinápolyból kormányozták; ennek a városnak a görög neve «Alexandria» volt.", "right": "Bizánc", "distractors": ["Athén", "Antiochia", "Karthágó"], "expl": "Konstantinápoly görög neve Bizánc.", "src": "Tankönyv, 50. o."}, {"id": "R311", "level": 3, "type": "fogalom", "text": "A birodalmat a Rajna és a Duna mentén az erődített határvonal, a «polisz» védte.", "right": "limes", "distractors": ["curia", "légió", "provincia"], "expl": "Az erődített határvonalat limesnek nevezték.", "src": "Tankönyv, 50. o."}, {"id": "R312", "level": 3, "type": "fogalom", "text": "Római szóhasználattal mindenki, aki a birodalmon kívül élt, «polgár» volt.", "right": "barbár", "distractors": ["plebejus", "cliens", "rabszolga"], "expl": "A rómaiak barbárnak nevezték mindenkit, aki a birodalmon (a civilizáción) kívül élt.", "src": "Tankönyv, 50. o."}, {"id": "R313", "level": 3, "type": "fogalom", "text": "A 4. században a kelet-európai sztyeppén szerveződött nomád állam az «Avar Birodalom» volt.", "right": "Hun Birodalom", "distractors": ["Perzsa Birodalom", "Mongol Birodalom", "Frank Birodalom"], "expl": "A 4. században a kelet-európai sztyeppén szerveződött a minden eddiginél hatalmasabb nomád állam, a Hun Birodalom.", "src": "Tankönyv, 51. o."}, {"id": "R314", "level": 3, "type": "évszám", "text": "Attila uralkodása «534–553» között tette a Hun Birodalmat hatalma csúcsára.", "right": "434–453", "distractors": ["395–415", "451–471", "476–496"], "expl": "A Hun Birodalom Attila uralkodása (434–453) alatt jutott hatalma csúcsára.", "src": "Tankönyv, 52. o."}, {"id": "R315", "level": 3, "type": "esemény", "text": "A hunok támadását a nyugatrómaiak germán szövetségeseikkel a «zamai» csatában (451) állították meg.", "right": "catalaunumi", "distractors": ["cannae-i", "actiumi", "poitiers-i"], "expl": "A hunok támadását a catalaunumi csatában (451) állították meg.", "src": "Tankönyv, 52. o."}, {"id": "R316", "level": 3, "type": "fogalom", "text": "A Hun Birodalom központja Attila idején a «Pó-síkságon» volt.", "right": "Kárpát-medencében", "distractors": ["Etelközben", "Kaukázusban", "Anatóliában"], "expl": "A Hun Birodalom központja a Kárpát-medencében volt.", "src": "Tankönyv, 52. o."}, {"id": "R317", "level": 3, "type": "személy", "text": "A gyermek Romulus Augustulus nyugatrómai császárt egy «hun» hadvezér mondatta le.", "right": "germán", "distractors": ["perzsa", "arab", "görög"], "expl": "A gyermek Romulus Augustulus nyugatrómai császárt egy germán hadvezér mondatta le.", "src": "Tankönyv, 52. o."}, {"id": "R318", "level": 3, "type": "évszám", "text": "A hagyomány a Nyugatrómai Birodalom bukását és az ókor végét «395»-höz köti.", "right": "476", "distractors": ["313", "451", "527"], "expl": "A hagyomány a Nyugatrómai Birodalom bukását 476-hoz köti (Romulus Augustulus lemondatása).", "src": "Tankönyv, 52. o."}, {"id": "R319", "level": 3, "type": "fogalom", "text": "Justinianus (527–565) Itália és «Gallia» megszerzése után egy nagy járvány újabb válságot idézett elő.", "right": "Észak-Afrika", "distractors": ["Britannia", "Pannónia", "Germánia"], "expl": "Justinianus Itália és Észak-Afrika megszerzése után egy nagy járvány újabb válságot idézett elő.", "src": "Tankönyv, 52. o."}, {"id": "R320", "level": 3, "type": "fogalom", "text": "A meggyengült Keletrómai Birodalom nagy részét – Szíriát, Egyiptomot, Észak-Afrikát – végül a «hunok» hódították meg.", "right": "arabok", "distractors": ["frankok", "longobárdok", "mongolok"], "expl": "A meggyengült birodalom nagy részét végül az arabok hódították meg.", "src": "Tankönyv, 52. o."}, {"id": "R321", "level": 3, "type": "személy", "text": "Az európai arab hódítást Poitiers-nél 732-ben «Nagy Károly» állította meg.", "right": "Martell Károly", "distractors": ["Kis Pippin", "I. Ottó", "Justinianus"], "expl": "Galliában, Poitiers-nél Martell Károly Frank Királysága állította meg 732-ben az arab hódítást.", "src": "Tankönyv, 52. o."}, {"id": "R322", "level": 3, "type": "évszám", "text": "A csak balkáni és kis-ázsiai területekre zsugorodott Bizánci Birodalom «1054»-ben szűnt meg végleg, amikor az Oszmán Birodalom elfoglalta Konstantinápolyt.", "right": "1453", "distractors": ["800", "962", "1241"], "expl": "A Bizánci Birodalom 1453-ban szűnt meg végleg.", "src": "Tankönyv, 52. o."}, {"id": "R323", "level": 3, "type": "fogalom", "text": "800-ban a pápa Nagy Károlyt «bizánci császárrá» koronázta.", "right": "római császárrá", "distractors": ["német-római császárrá", "Itália királyává", "hun fejedelemmé"], "expl": "800-ban a pápa római császárrá koronázta; Károly azt állította, hogy helyreállította a Római Birodalmat.", "src": "Tankönyv, 53. o."}, {"id": "R324", "level": 3, "type": "fogalom", "text": "A Milánói rendelet (313) «államvallássá tette a kereszténységet».", "right": "szabad vallásválasztást biztosított", "distractors": ["betiltotta a pogány kultuszokat", "felosztotta a birodalmat", "megalapította Konstantinápolyt"], "expl": "A rendelet szabad vallásválasztást biztosított a keresztényeknek és mindenkinek; fordulópont volt a kereszténység helyzetében.", "src": "Tankönyv, 69. o. (12. forrás)"}, {"id": "R325", "level": 3, "type": "személy", "text": "Nagy «Constantinus» császár a 4. század végén államvallássá tette a kereszténységet, és minden pogány kultuszt betiltott.", "right": "Theodosius", "distractors": ["Augustus", "Justinianus", "Nagy Károly"], "expl": "Nagy Theodosius császár tette a 4. század végén államvallássá a kereszténységet, és tiltott be minden pogány kultuszt.", "src": "Tankönyv, 69. o."}, {"id": "R326", "level": 3, "type": "személy", "text": "Új keresztény központtá vált a 4. században a «Justinianus» által alapított új főváros, Konstantinápoly.", "right": "Constantinus", "distractors": ["Theodosius", "Augustus", "Nagy Károly"], "expl": "A 4. században Constantinus alapította az új fővárost, Konstantinápolyt.", "src": "Tankönyv, 69. o."}, {"id": "R327", "level": 3, "type": "fogalom", "text": "A 6. században bezárták az utolsó egyiptomi szentélyt és a Platón által alapított «Líceumot».", "right": "Akadémiát", "distractors": ["Agorát", "Akropoliszt", "Capitoliumot"], "expl": "A kereszténység átalakította az antik kultúrát: a 6. században bezárták a Platón által alapított Akadémiát is.", "src": "Tankönyv, 69. o."}, {"id": "R328", "level": 3, "type": "évszám", "text": "Szent Benedek «429»-ben alapította Monte Cassinóban az első nyugati szerzetesrendet.", "right": "529", "distractors": ["313", "431", "451"], "expl": "Szent Benedek 529-ben alapította meg az első nyugati szerzetesrendet Monte Cassinóban.", "src": "Tankönyv, 69. o."}]}]</script>
+<script>
+'use strict';
+(function () {
+  /* ====================== Segédek ====================== */
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) { if (c == null) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+    return e;
+  };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- Telefonos elrendezés: érintőképernyős, kis kijelzős eszköz, vagy ?mobil=1 a címsorban (?mobil=0: kikapcsolva) ---- */
+  const MQ_COARSE = window.matchMedia ? matchMedia('(pointer:coarse)') : { matches: false };
+  let mobileOverride = null;
+  try { const q = new URLSearchParams(location.search).get('mobil'); if (q === '1') mobileOverride = true; else if (q === '0') mobileOverride = false; } catch (e) { /* nincs paraméter */ }
+  const isMobile = () => mobileOverride != null ? mobileOverride : (MQ_COARSE.matches && Math.min(innerWidth, innerHeight) <= 820);
+  const applyMobile = () => { document.documentElement.classList.toggle('mobile', isMobile()); };
+  applyMobile();
+  function buzz(p) { try { if (isMobile() && saved.settings.sound !== false && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* nem támogatott */ } }
+  let liveTimer = 0;
+  function say(t) {
+    const n = $('#live'); n.textContent = '';
+    clearTimeout(liveTimer); liveTimer = setTimeout(() => { n.textContent = t; }, 40);
+  }
+
+  /* ====================== Mentés (localStorage, hibatűrő) ====================== */
+  const store = {
+    key: 'agyusJatek.v2', oldKey: 'romaAgyusJatek.v1',
+    read() {
+      try {
+        let t = localStorage.getItem(this.key); if (!t) t = localStorage.getItem(this.oldKey); // régi, Róma-only mentés átvétele
+        const o = t ? JSON.parse(t) : {}; return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+      } catch (e) { return {}; }
+    },
+    write(o) { try { localStorage.setItem(this.key, JSON.stringify(o)); return true; } catch (e) { return false; /* tiltott vagy megtelt tárhely: a játék mentés nélkül is működik */ } }
+  };
+  let saved = store.read();
+  saved.settings = Object.assign({ mode: 'arcade', speed: 1, n: 10, level: 1, sound: true, pack: null }, (saved.settings && typeof saved.settings === 'object') ? saved.settings : {});
+  // ismétlési lista: csomagonként (a régi, egyetlen listát a Róma csomaghoz rendeljük)
+  if (Array.isArray(saved.missed)) saved.missed = { roma: saved.missed.filter(x => typeof x === 'string') };
+  else if (!saved.missed || typeof saved.missed !== 'object') saved.missed = {};
+  ['best', 'bestAcc'].forEach(k => {
+    if (!saved[k] || typeof saved[k] !== 'object' || Array.isArray(saved[k])) saved[k] = {};
+    Object.keys(saved[k]).forEach(key => { if (/^\d+$/.test(key)) { saved[k]['roma:' + key] = saved[k][key]; delete saved[k][key]; } });
+  });
+  if (!Array.isArray(saved.packs)) saved.packs = [];
+  if (!saved.drafts || typeof saved.drafts !== 'object' || Array.isArray(saved.drafts)) saved.drafts = {};
+  const persist = () => store.write(saved);
+
+  /* ====================== Játékmotor (tiszta logika, nincs DOM) ====================== */
+  const Engine = (() => {
+    const C = { LIVES: 3, PEN_SHOT: 30, PEN_CHOICE: 40, MAX_WRONG_SHOTS: 3, MAX_WRONG_CHOICES: 2, BASE: 100, BASE_FIFTY: 50, FIRST_BONUS: 50, STREAK_FOR_FIFTY: 3, COMBO_MAX: 5, PASS_PCT: 60 };
+    // Nehézségi görbe: a szint nehézsége (1–8) választja ki a sebességet; alapértelmezés: a szint sorszáma.
+    const CURVE = [
+      { fall: 21, zig: 72, spawn: 6400, maxC: 2 }, { fall: 31, zig: 105, spawn: 5400, maxC: 3 },
+      { fall: 41, zig: 136, spawn: 4700, maxC: 3 }, { fall: 49, zig: 160, spawn: 4200, maxC: 3 },
+      { fall: 57, zig: 184, spawn: 3800, maxC: 3 }, { fall: 64, zig: 205, spawn: 3500, maxC: 3 },
+      { fall: 70, zig: 222, spawn: 3300, maxC: 3 }, { fall: 76, zig: 238, spawn: 3100, maxC: 3 }
+    ];
+    const MAX_LEVELS = 8;
+    const difficultyOf = (bank, levelId) => {
+      const i = Math.max(0, bank.levels.findIndex(l => l.id === levelId)), l = bank.levels[i] || {};
+      const d = Number(l.difficulty); return Number.isInteger(d) && d >= 1 && d <= CURVE.length ? d : clamp(i + 1, 1, CURVE.length);
+    };
+    const params = (bank, levelId) => CURVE[difficultyOf(bank, levelId) - 1];
+    const rulesOf = (bank) => {
+      const r = (bank && bank.rules) || {};
+      return { lives: clamp(Math.round(Number(r.lives)) || C.LIVES, 1, 5), passPct: clamp(Math.round(Number(r.passPct)) || C.PASS_PCT, 30, 100) };
+    };
+    const slug = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+    function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function shuffle(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    // A szöveg « » közötti része a hibás kifejezés; az utána/előtte közvetlenül kapcsolódó írásjel vagy ragozás a tokenhez tartozik.
+    function parseText(text) {
+      const m = /^([\s\S]*?)«([^»]+)»([\s\S]*)$/.exec(text);
+      if (!m) throw new Error('Hiányzik a « » jelölés: ' + text);
+      let pre = m[1], err = m[2], post = m[3], prefix = '', suffix = '';
+      const pm = /(\S+)$/.exec(pre); if (pm) { prefix = pm[1]; pre = pre.slice(0, pre.length - prefix.length); }
+      const sm = /^(\S+)/.exec(post); if (sm) { suffix = sm[1]; post = post.slice(suffix.length); }
+      const words = (s) => s.split(/\s+/).filter(Boolean).map(t => ({ t, err: false, shot: false }));
+      return [...words(pre), { t: err, err: true, shot: false, prefix, suffix }, ...words(post)];
+    }
+    const tokText = (tok, repl) => tok.err ? (tok.prefix || '') + (repl != null ? repl : tok.t) + (tok.suffix || '') : tok.t;
+
+    function makeSentence(item, rnd) {
+      return {
+        id: item.id, item, tokens: parseText(item.text), status: 'live', result: null,
+        wrongShots: 0, wrongChoices: 0, fiftyUsed: false, options: shuffle([item.right, ...item.distractors], rnd),
+        disabled: new Set(), hint: false, hintUntil: 0
+      };
+    }
+    function newRun(bank, levelId, opts = {}) {
+      const rnd = mulberry32(opts.seed != null ? opts.seed : (Date.now() & 0xffffffff));
+      let pool = opts.onlyIds ? bank.items.filter(i => opts.onlyIds.includes(i.id)) : bank.items.filter(i => i.level === levelId);
+      const n = opts.n > 0 ? Math.min(opts.n, pool.length) : pool.length;
+      const queue = shuffle(pool, rnd).slice(0, n);
+      const rl = rulesOf(bank);
+      return {
+        levelId, rnd, queue, spawned: 0, sentences: [], results: [], lives: rl.lives, maxLives: rl.lives, passPct: rl.passPct, params: params(bank, levelId), score: 0, combo: 1, maxCombo: 1,
+        stats: { errorHits: 0, wrongShots: 0 }, boost: { slow: 1, hint: 2, fifty: 0, laser: 1, double: 0 }, flawlessStreak: 0, pointMult: 1, finalized: false
+      };
+    }
+    function spawnNext(run) {
+      if (run.spawned >= run.queue.length) return null;
+      const s = makeSentence(run.queue[run.spawned++], run.rnd);
+      run.sentences.push(s); return s;
+    }
+    function finish(run, s, status) {
+      if (s.status === 'done') return;
+      s.status = 'done'; s.result = status;
+      run.results.push(s);
+      const i = run.sentences.indexOf(s); if (i >= 0) run.sentences.splice(i, 1);
+    }
+    function shoot(run, s, ti) {
+      if (!s || s.status !== 'live') return { kind: 'ignored' };
+      const tok = s.tokens[ti];
+      if (!tok || tok.shot) return { kind: 'ignored' };
+      if (tok.err) { run.stats.errorHits++; s.status = 'choosing'; return { kind: 'errorHit' }; }
+      tok.shot = true; s.wrongShots++; run.stats.wrongShots++; run.flawlessStreak = 0;
+      run.score = Math.max(0, run.score - C.PEN_SHOT); run.combo = 1;
+      if (s.wrongShots >= C.MAX_WRONG_SHOTS) { finish(run, s, 'lost'); return { kind: 'lost' }; }
+      return { kind: 'wrongShot', left: C.MAX_WRONG_SHOTS - s.wrongShots };
+    }
+    function choose(run, s, oi) {
+      if (!s || s.status !== 'choosing' || s.disabled.has(oi)) return { kind: 'ignored' };
+      if (s.options[oi] === s.item.right) {
+        const clean = s.wrongShots === 0 && s.wrongChoices === 0;
+        const halved = !!s.fiftyUsed;           // 50:50-nel megoldott mondat: felezett alappont, nincs hibátlan bónusz
+        const first = clean && !halved;
+        const pts = ((halved ? C.BASE_FIFTY : C.BASE) + (first ? C.FIRST_BONUS : 0)) * Math.min(run.combo, C.COMBO_MAX) * (run.pointMult || 1);
+        run.score += pts; run.combo++; run.maxCombo = Math.max(run.maxCombo, run.combo - 1);
+        let award = null;
+        if (first) {
+          run.flawlessStreak = (run.flawlessStreak || 0) + 1;
+          if (run.flawlessStreak >= C.STREAK_FOR_FIFTY) { run.flawlessStreak = 0; if (run.boost.fifty < 1) { run.boost.fifty++; award = 'fifty'; } }
+        } else run.flawlessStreak = 0;
+        finish(run, s, 'corrected'); return { kind: 'correct', pts, first, halved, award };
+      }
+      s.wrongChoices++; s.disabled.add(oi); run.flawlessStreak = 0;
+      run.score = Math.max(0, run.score - C.PEN_CHOICE); run.combo = 1;
+      if (s.wrongChoices >= C.MAX_WRONG_CHOICES) { finish(run, s, 'wrongFix'); return { kind: 'wrongFix' }; }
+      return { kind: 'wrongChoice', left: C.MAX_WRONG_CHOICES - s.wrongChoices };
+    }
+    function miss(run, s) { if (s.status !== 'live') return; run.flawlessStreak = 0; finish(run, s, 'missed'); run.lives = Math.max(0, run.lives - 1); run.combo = 1; }
+    function useHint(run) {
+      if (run.boost.hint <= 0) return null;
+      const live = run.sentences.filter(s => s.status === 'live');
+      if (!live.length) return null;
+      live.sort((a, b) => (b.y || 0) - (a.y || 0));
+      run.boost.hint--; live[0].hint = true; return live[0];
+    }
+    function useFifty(run, s) {
+      if (run.boost.fifty <= 0 || s.status !== 'choosing') return false;
+      const cand = s.options.map((o, i) => i).filter(i => s.options[i] !== s.item.right && !s.disabled.has(i));
+      if (cand.length < 2) return false;
+      shuffle(cand, run.rnd).slice(0, 2).forEach(i => s.disabled.add(i));
+      run.boost.fifty--; s.fiftyUsed = true; return true;
+    }
+    function addLife(run) { if (run.lives < (run.maxLives || C.LIVES)) { run.lives++; return true; } return false; }
+    function useSlow(run) { if (run.boost.slow <= 0) return false; run.boost.slow--; return true; }
+    function isDone(run) { return run.lives <= 0 || (run.spawned >= run.queue.length && run.sentences.length === 0); }
+    function finalize(run) {
+      if (run.finalized) return; run.finalized = true;
+      const done = new Set(run.results.map(s => s.id));
+      const rest = run.queue.filter(i => !done.has(i.id));
+      rest.forEach(item => { const s = makeSentence(item, run.rnd); s.status = 'done'; s.result = 'unplayed'; run.results.push(s); });
+      run.sentences = [];
+      const order = run.queue.map(i => i.id);
+      run.results.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    function summary(run) {
+      const cnt = (st) => run.results.filter(s => s.result === st).length;
+      const total = run.queue.length, corrected = cnt('corrected');
+      const sh = run.stats.errorHits + run.stats.wrongShots;
+      const contentAcc = total ? Math.round(corrected / total * 100) : 0;
+      return {
+        total, corrected, wrongFix: cnt('wrongFix'), lost: cnt('lost'), missed: cnt('missed'), unplayed: cnt('unplayed'),
+        contentAcc, findAcc: sh ? Math.round(run.stats.errorHits / sh * 100) : null,
+        score: run.score, maxCombo: run.maxCombo, livesLeft: run.lives,
+        passed: run.lives > 0 && contentAcc >= (run.passPct || C.PASS_PCT)
+      };
+    }
+    const HEX = /^#[0-9a-fA-F]{6}$/;
+    const ID_RE = /^[a-z0-9][a-z0-9-]{1,31}$/;
+    // egy tétel ellenőrzése (a csomag-ellenőrzés és a szerkesztő is ezt használja)
+    function validateItem(it, levelIds) {
+      const errs = [];
+      if (!it || typeof it !== 'object') return ['nem objektum.'];
+      for (const k of ['id', 'text', 'right', 'expl']) if (typeof it[k] !== 'string' || !it[k].trim()) errs.push('hiányzik vagy üres: ' + ({ id: 'azonosító', text: 'mondat', right: 'helyes javítás', expl: 'magyarázat' }[k]));
+      if (levelIds && !levelIds.has(it.level)) errs.push('ismeretlen szint: ' + it.level);
+      const d = it.distractors;
+      if (!Array.isArray(d) || d.length !== 3 || d.some(x => typeof x !== 'string' || !x.trim())) errs.push('pontosan 3 rossz válasz kell.');
+      if (typeof it.text === 'string') {
+        const m = it.text.match(/«[^»]+»/g);
+        if (!m || m.length !== 1 || (it.text.match(/[«»]/g) || []).length !== 2) errs.push('a szövegben pontosan egy «hibás kifejezés» legyen.');
+        else {
+          const w = m[0].slice(1, -1);
+          if (it.right === w) errs.push('a helyes válasz megegyezik a hibás kifejezéssel.');
+          if (Array.isArray(d) && d.includes(w)) errs.push('a hibás kifejezés ne szerepeljen a válaszlehetőségek között.');
+        }
+      }
+      if (Array.isArray(d)) {
+        if (d.includes(it.right)) errs.push('a helyes válasz szerepel a rossz válaszok között.');
+        if (new Set(d.map(x => String(x).trim())).size !== d.length) errs.push('a rossz válaszok között ismétlődés van.');
+      }
+      return errs;
+    }
+    function validateBank(b) {
+      const errs = [];
+      if (!b || typeof b !== 'object' || Array.isArray(b)) return ['A fájl nem érvényes JSON-objektum.'];
+      if (!Array.isArray(b.levels) || !b.levels.length) errs.push('Hiányzik vagy üres a "levels" lista.');
+      if (!Array.isArray(b.items) || !b.items.length) errs.push('Hiányzik vagy üres az "items" lista.');
+      if (errs.length) return errs;
+      if (b.levels.length > MAX_LEVELS) errs.push('Legfeljebb ' + MAX_LEVELS + ' szint lehet.');
+      if (b.id != null && !ID_RE.test(String(b.id))) errs.push('A csomag azonosítója ("id") csak kisbetűt, számot és kötőjelet tartalmazhat (2–32 jel).');
+      if (b.title != null && (typeof b.title !== 'string' || !b.title.trim())) errs.push('A "title" nem lehet üres.');
+      const th = b.theme;
+      if (th != null) {
+        if (typeof th !== 'object' || Array.isArray(th)) errs.push('A "theme" legyen objektum.');
+        else {
+          if (th.accent != null && !HEX.test(th.accent)) errs.push('A téma "accent" színe #rrggbb formátumú legyen.');
+          if (th.sky != null && (!Array.isArray(th.sky) || th.sky.length !== 4 || th.sky.some(c => !HEX.test(c)))) errs.push('A téma "sky" mezője pontosan 4 db #rrggbb színt tartalmazzon.');
+          if (th.ground != null && (!Array.isArray(th.ground) || th.ground.length !== 2 || th.ground.some(c => !HEX.test(c)))) errs.push('A téma "ground" mezője pontosan 2 db #rrggbb színt tartalmazzon.');
+        }
+      }
+      if (b.rules != null) {
+        const r = b.rules;
+        if (typeof r !== 'object' || Array.isArray(r)) errs.push('A "rules" legyen objektum.');
+        else {
+          if (r.lives != null && !(Number.isInteger(r.lives) && r.lives >= 1 && r.lives <= 5)) errs.push('A "rules.lives" 1 és 5 közötti egész szám legyen.');
+          if (r.passPct != null && !(Number.isInteger(r.passPct) && r.passPct >= 30 && r.passPct <= 100)) errs.push('A "rules.passPct" 30 és 100 közötti egész szám legyen.');
+        }
+      }
+      const lv = new Set();
+      b.levels.forEach((l, i) => {
+        if (!l || typeof l.id !== 'number' || typeof l.title !== 'string' || !l.title.trim()) errs.push('Szint #' + (i + 1) + ': kell egy számszerű "id" és egy "title".');
+        else { if (lv.has(l.id)) errs.push('Szint #' + (i + 1) + ': ismétlődő azonosító.'); lv.add(l.id); }
+        if (l && l.difficulty != null && !(Number.isInteger(l.difficulty) && l.difficulty >= 1 && l.difficulty <= CURVE.length)) errs.push('Szint #' + (i + 1) + ': a "difficulty" 1 és ' + CURVE.length + ' közötti egész szám legyen.');
+      });
+      const ids = new Set();
+      b.items.forEach((it, i) => {
+        const p = 'Tétel #' + (i + 1) + (it && it.id ? ' (' + it.id + ')' : '') + ': ';
+        if (it && typeof it.id === 'string') { if (ids.has(it.id)) errs.push(p + 'ismétlődő azonosító.'); ids.add(it.id); }
+        validateItem(it, lv).forEach(e => errs.push(p + e));
+      });
+      return errs;
+    }
+    // figyelmeztetések (nem akadályozzák a használatot)
+    function packWarnings(b) {
+      const w = [];
+      (b.levels || []).forEach(l => { const n = (b.items || []).filter(i => i.level === l.id).length; if (n === 0) w.push('A(z) "' + l.title + '" szinthez nincs tétel.'); else if (n < 6) w.push('A(z) "' + l.title + '" szinten csak ' + n + ' tétel van (legalább 6 ajánlott).'); });
+      return w;
+    }
+    return { C, CURVE, MAX_LEVELS, params, difficultyOf, rulesOf, slug, validateItem, packWarnings, mulberry32, shuffle, parseText, tokText, newRun, spawnNext, shoot, choose, miss, useHint, useFifty, useSlow, addLife, isDone, finalize, summary, validateBank };
+  })();
+
+    /* ====================== Korszak-témák (háttér, színek) ======================
+     Egy téma = színpaletta + egy háttérrajzoló függvény. A csomag "theme" mezője kiválaszt egyet (preset),
+     és felülírhatja a színeket (sky, ground, accent). A rajzolók csak a vászonra rajzolnak, nincs külső kép. */
+  const HEXC = /^#[0-9a-fA-F]{6}$/;
+  const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const tri = (c, x1, y1, x2, y2, x3, y3) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.closePath(); c.fill(); };
+  function hills(c, W, G, sy, color, amp, base, f1, f2) {
+    c.fillStyle = color; c.beginPath(); c.moveTo(0, G);
+    for (let x = 0; x <= W; x += 20) c.lineTo(x, G - base * sy - Math.sin(x / f1) * amp - Math.sin(x / f2) * amp * 0.4);
+    c.lineTo(W, G); c.closePath(); c.fill();
+  }
+  function stars(c, W, G, n) { for (let i = 0; i < n; i++) { const x = (i * 197 % 1000) / 1000 * W, y = (i * 137 % 1000) / 1000 * G * 0.55; c.fillStyle = 'rgba(255,255,255,' + (0.25 + (i % 5) * 0.12) + ')'; c.fillRect(x, y, i % 7 === 0 ? 2 : 1.2, i % 7 === 0 ? 2 : 1.2); } }
+  function disc(c, x, y, r, col, glow) {
+    const g = c.createRadialGradient(x, y, r * 0.5, x, y, r * 4); g.addColorStop(0, glow); g.addColorStop(1, glow.replace(/[\d.]+\)$/, '0)'));
+    c.fillStyle = g; c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8); c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+  }
+  const fir = (c, x, base, h, col) => { c.fillStyle = col; for (let k = 0; k < 3; k++) tri(c, x - h * 0.22 * (1 + k * 0.35), base - h * 0.28 * k - h * 0.12, x, base - h * 0.5 - h * 0.28 * k, x + h * 0.22 * (1 + k * 0.35), base - h * 0.28 * k - h * 0.12); c.fillRect(x - 2, base - h * 0.14, 4, h * 0.14); };
+  const palm = (c, x, base, h, col) => {
+    c.strokeStyle = col; c.lineWidth = Math.max(3, h * 0.05); c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x + h * 0.08, base - h * 0.5, x + h * 0.02, base - h); c.stroke();
+    c.lineWidth = 2.2; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(x + h * 0.02, base - h); c.quadraticCurveTo(x + h * 0.02 + k * h * 0.13, base - h - h * 0.16, x + h * 0.02 + k * h * 0.2, base - h + h * (0.1 + Math.abs(k) * 0.035)); c.stroke(); }
+  };
+
+  const SCENERY = {
+    roma(c, W, G, sy, th) {
+      hills(c, W, G, sy, '#2b2142', 18, 40, 140, 57);
+      const cw = Math.min(W * 0.52, 560), cx0 = W * 0.6 - cw / 2, ch = Math.min(G * 0.42, 210 * sy), top = G - ch, tiers = 3, th2 = ch / 3.6;
+      c.fillStyle = '#3b2b40';
+      c.beginPath(); c.moveTo(cx0, G); c.lineTo(cx0, top);
+      c.lineTo(cx0 + cw * 0.62, top); c.lineTo(cx0 + cw * 0.66, top + th2 * 0.5); c.lineTo(cx0 + cw * 0.74, top + th2 * 0.6);
+      c.lineTo(cx0 + cw * 0.78, top + th2 * 1.3); c.lineTo(cx0 + cw * 0.9, top + th2 * 1.5); c.lineTo(cx0 + cw, top + th2 * 2.2); c.lineTo(cx0 + cw, G); c.closePath(); c.fill();
+      c.save(); c.clip();
+      c.fillStyle = '#4a3650'; for (let t = 0; t <= tiers; t++) c.fillRect(cx0, top + th2 * 0.6 + t * th2 - 3, cw, 4);
+      const n = Math.max(6, Math.round(cw / 42)), aw = cw / n;
+      for (let t = 0; t < tiers; t++) {
+        const y0 = top + th2 * 0.6 + t * th2 + th2 * 0.18, h = th2 * 0.7;
+        for (let i = 0; i < n; i++) {
+          const x = cx0 + i * aw + aw * 0.22, w = aw * 0.56, lit = ((i * 7 + t * 3) % 9) === 0;
+          c.fillStyle = lit ? 'rgba(255,170,90,.55)' : '#1b1426';
+          c.beginPath(); c.moveTo(x, y0 + h); c.lineTo(x, y0 + w / 2); c.arc(x + w / 2, y0 + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w, y0 + h); c.closePath(); c.fill();
+        }
+      }
+      for (let i = 0; i < n * 2; i++) { c.fillStyle = '#2a1f33'; c.fillRect(cx0 + i * aw / 2 + aw * 0.2, top + th2 * 0.2, aw * 0.12, th2 * 0.25); }
+      c.restore();
+      const tw = Math.min(W * 0.26, 250), tx = Math.max(8, W * 0.04), colH = Math.min(G * 0.3, 120 * sy), base = G;
+      c.fillStyle = '#4b3b55'; c.fillRect(tx - 10, base - 12, tw + 20, 12); c.fillRect(tx - 5, base - 20, tw + 10, 8);
+      const cols = 6, cg = tw / cols;
+      for (let i = 0; i < cols; i++) {
+        const x = tx + i * cg + cg * 0.25, w = cg * 0.5, g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#5e4b69'); g.addColorStop(0.5, '#806a8c'); g.addColorStop(1, '#4b3b55');
+        c.fillStyle = g; c.fillRect(x, base - 20 - colH, w, colH); c.fillStyle = '#6b5878'; c.fillRect(x - 3, base - 24 - colH, w + 6, 5);
+      }
+      c.fillStyle = '#5a4766'; c.fillRect(tx - 6, base - 34 - colH, tw + 12, 12);
+      c.fillStyle = '#4b3b55'; c.beginPath(); c.moveTo(tx - 10, base - 34 - colH); c.lineTo(tx + tw / 2, base - 34 - colH - tw * 0.22); c.lineTo(tx + tw + 10, base - 34 - colH); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,220,180,.18)'; c.lineWidth = 1.5; c.stroke();
+      [[0.33, 1], [0.37, 0.8], [0.93, 1.1], [0.97, 0.85], [0.02, 0.7]].forEach(([fx, k]) => { const h = 95 * sy * k; c.fillStyle = '#141a1c'; c.beginPath(); c.ellipse(fx * W, G - h / 2, 14 * k, h / 2, 0, 0, 6.283); c.fill(); });
+    },
+    gorog(c, W, G, sy) {
+      hills(c, W, G, sy, '#3c6a78', 14, 46, 170, 63);
+      // Akropolisz: sziklás domb, rajta oszlopos templom
+      const hw = Math.min(W * 0.56, 620), hx = W * 0.5 - hw / 2 + W * 0.08, hh = Math.min(G * 0.34, 150 * sy);
+      c.fillStyle = '#8a7258'; c.beginPath(); c.moveTo(hx - hw * 0.12, G); c.lineTo(hx + hw * 0.08, G - hh * 0.8); c.lineTo(hx + hw * 0.16, G - hh); c.lineTo(hx + hw * 0.84, G - hh); c.lineTo(hx + hw * 0.92, G - hh * 0.75); c.lineTo(hx + hw * 1.1, G); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(0,0,0,.14)'; for (let i = 0; i < 5; i++) c.fillRect(hx + hw * (0.1 + i * 0.18), G - hh * 0.95, 3, hh * 0.9);
+      const tw = hw * 0.62, tx = hx + hw * 0.19, base = G - hh, colH = Math.min(70 * sy, hh * 0.55), cols = 8, cg = tw / cols;
+      c.fillStyle = '#e9dcc0'; c.fillRect(tx - 8, base - 8, tw + 16, 8); c.fillRect(tx - 4, base - 14, tw + 8, 6);
+      for (let i = 0; i < cols; i++) { const x = tx + i * cg + cg * 0.22, w = cg * 0.56; c.fillStyle = i % 2 ? '#f3e8d0' : '#e2d4b6'; c.fillRect(x, base - 14 - colH, w, colH); c.fillStyle = '#fff4dc'; c.fillRect(x - 2, base - 17 - colH, w + 4, 4); }
+      c.fillStyle = '#f0e4c8'; c.fillRect(tx - 6, base - 27 - colH, tw + 12, 10);
+      c.fillStyle = '#e9dcc0'; tri(c, tx - 8, base - 27 - colH, tx + tw / 2, base - 27 - colH - tw * 0.16, tx + tw + 8, base - 27 - colH);
+      c.fillStyle = '#c9b48c'; tri(c, tx + tw * 0.12, base - 29 - colH, tx + tw / 2, base - 27 - colH - tw * 0.12, tx + tw * 0.88, base - 29 - colH);
+      [[0.06, 0.8], [0.15, 1], [0.9, 1.1], [0.96, 0.8]].forEach(([fx, k]) => { const x = fx * W, h = 46 * sy * k; c.fillStyle = '#5b4a36'; c.fillRect(x - 2, G - h * 0.5, 4, h * 0.5); c.fillStyle = '#4c6a3e'; c.beginPath(); c.ellipse(x, G - h * 0.6, 20 * k, 15 * k, 0, 0, 6.283); c.fill(); c.fillStyle = '#6f8f58'; c.beginPath(); c.ellipse(x + 6 * k, G - h * 0.68, 12 * k, 8 * k, 0, 0, 6.283); c.fill(); });
+    },
+    egyiptom(c, W, G, sy) {
+      hills(c, W, G, sy, '#a6693f', 9, 24, 210, 71);
+      const pyr = (cx, w, h, l, r) => { c.fillStyle = l; tri(c, cx - w / 2, G, cx, G - h, cx, G); c.fillStyle = r; tri(c, cx, G - h, cx + w / 2, G, cx, G); };
+      const s = Math.min(W / 900, 1.3);
+      pyr(W * 0.80, 330 * s, 210 * sy * s, '#e0a45c', '#b9783f');
+      pyr(W * 0.58, 250 * s, 160 * sy * s, '#d99a52', '#a96d38');
+      pyr(W * 0.42, 150 * s, 96 * sy * s, '#cf8f4a', '#9c6232');
+      // obeliszk
+      const ox = W * 0.27, oh = 150 * sy * Math.min(s, 1.1); c.fillStyle = '#c98b4d'; c.fillRect(ox - 9, G - oh, 18, oh); c.fillStyle = '#e8b36a'; tri(c, ox - 9, G - oh, ox, G - oh - 20, ox + 9, G - oh);
+      c.fillStyle = 'rgba(80,40,10,.35)'; for (let i = 0; i < 6; i++) c.fillRect(ox - 4, G - oh + 14 + i * (oh / 7), 8, 3);
+      [[0.06, 120], [0.12, 90], [0.95, 105]].forEach(([fx, h]) => palm(c, fx * W, G, h * sy, '#2c2a1a'));
+    },
+    kozepkor(c, W, G, sy) {
+      hills(c, W, G, sy, '#243a52', 22, 56, 190, 83);
+      hills(c, W, G, sy, '#1c2c3b', 14, 30, 120, 47);
+      const cw = Math.min(W * 0.5, 520), cx0 = W * 0.58 - cw / 2, wallH = Math.min(G * 0.22, 100 * sy);
+      c.fillStyle = '#3d4658'; c.fillRect(cx0, G - wallH, cw, wallH);
+      for (let x = cx0; x < cx0 + cw - 10; x += 22) c.fillRect(x, G - wallH - 10, 12, 10);
+      const tower = (x, w, h) => { c.fillStyle = '#485267'; c.fillRect(x, G - h, w, h); for (let k = 0; k < Math.floor(w / 14); k++) c.fillRect(x + k * 14 + 1, G - h - 11, 9, 11); c.fillStyle = '#2f2236'; tri(c, x - 4, G - h - 11, x + w / 2, G - h - 11 - w * 0.9, x + w + 4, G - h - 11); c.fillStyle = '#1a1424'; c.fillRect(x + w / 2 - 3, G - h * 0.72, 6, 16); };
+      tower(cx0 - 14, 46, wallH * 1.9); tower(cx0 + cw - 32, 46, wallH * 1.7); tower(cx0 + cw * 0.42, 62, wallH * 2.7);
+      c.fillStyle = '#1a1424'; c.beginPath(); c.moveTo(cx0 + cw * 0.46, G); c.lineTo(cx0 + cw * 0.46, G - wallH * 0.55); c.arc(cx0 + cw * 0.5, G - wallH * 0.55, cw * 0.04, Math.PI, 0); c.lineTo(cx0 + cw * 0.54, G); c.closePath(); c.fill();
+      const fx = cx0 + cw * 0.42 + 31, fy = G - wallH * 2.7 - 11 - 62 * 0.9; c.strokeStyle = '#d9d2c2'; c.lineWidth = 2; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx, fy - 30); c.stroke(); c.fillStyle = '#b3402f'; tri(c, fx, fy - 30, fx + 24, fy - 24, fx, fy - 18);
+      [[0.06, 120], [0.11, 90], [0.2, 70], [0.93, 110], [0.98, 80]].forEach(([f, h]) => fir(c, f * W, G, h * sy, '#10201a'));
+    },
+    nomad(c, W, G, sy) {
+      hills(c, W, G, sy, '#35553b', 16, 36, 220, 79); hills(c, W, G, sy, '#274330', 10, 18, 140, 49);
+      const yurt = (x, r) => { c.fillStyle = '#e9e0cc'; c.beginPath(); c.moveTo(x - r, G); c.lineTo(x - r, G - r * 0.65); c.lineTo(x + r, G - r * 0.65); c.lineTo(x + r, G); c.closePath(); c.fill(); c.fillStyle = '#cfc4a8'; tri(c, x - r * 1.12, G - r * 0.65, x, G - r * 1.45, x + r * 1.12, G - r * 0.65); c.fillStyle = '#7a3b2a'; c.fillRect(x - r * 0.62, G - r * 0.62, r * 1.24, 4); c.fillStyle = '#4a2a20'; c.beginPath(); c.moveTo(x - r * 0.22, G); c.lineTo(x - r * 0.22, G - r * 0.38); c.lineTo(x + r * 0.22, G - r * 0.38); c.lineTo(x + r * 0.22, G); c.fill(); };
+      yurt(W * 0.22, 54 * Math.min(sy, 1.2)); yurt(W * 0.38, 44 * Math.min(sy, 1.2)); yurt(W * 0.62, 60 * Math.min(sy, 1.2)); yurt(W * 0.8, 46 * Math.min(sy, 1.2));
+      // tábortűz
+      const fx = W * 0.5, fg = c.createRadialGradient(fx, G - 6, 2, fx, G - 6, 40); fg.addColorStop(0, 'rgba(255,190,80,.85)'); fg.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = fg; c.fillRect(fx - 40, G - 46, 80, 46);
+      c.fillStyle = '#ffcf6a'; tri(c, fx - 7, G, fx, G - 20, fx + 7, G); c.fillStyle = '#ff8a3d'; tri(c, fx - 4, G, fx, G - 12, fx + 4, G);
+      // lándzsák zászlóval
+      [0.1, 0.9].forEach(f => { const x = f * W; c.strokeStyle = '#5b3d25'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, G); c.lineTo(x, G - 130 * sy); c.stroke(); c.fillStyle = '#b3402f'; tri(c, x, G - 130 * sy, x + 34, G - 120 * sy, x, G - 108 * sy); });
+    },
+    modern(c, W, G, sy) {
+      hills(c, W, G, sy, '#2a2a40', 6, 24, 260, 90);
+      const bl = (x, w, h, col) => { c.fillStyle = col; c.fillRect(x, G - h, w, h); for (let yy = G - h + 10; yy < G - 14; yy += 14) for (let xx = x + 6; xx < x + w - 8; xx += 12) { const lit = ((xx * 7 + yy * 13) | 0) % 5 === 0; c.fillStyle = lit ? 'rgba(255,214,120,.8)' : 'rgba(10,12,24,.55)'; c.fillRect(xx, yy, 6, 7); } };
+      const cols = ['#262a40', '#2f3350', '#232638', '#363a58'];
+      let x = -10, i = 0; while (x < W) { const w = 46 + (i * 37 % 40), h = (60 + (i * 53 % 110)) * sy; bl(x, w, h, cols[i % 4]); x += w + 4; i++; }
+      // gyárkémények füsttel
+      [[0.18, 160], [0.22, 130]].forEach(([f, h]) => { const cx = f * W; c.fillStyle = '#3b2f3a'; c.fillRect(cx - 7, G - h * sy, 14, h * sy); c.fillStyle = '#b3402f'; c.fillRect(cx - 7, G - h * sy, 14, 6); c.fillStyle = 'rgba(190,190,205,.28)'; for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(cx + 8 + k * 14, G - h * sy - 14 - k * 16, 10 + k * 5, 0, 6.283); c.fill(); } });
+      // daru
+      const dx = W * 0.8; c.strokeStyle = '#6a5a3a'; c.lineWidth = 3; c.beginPath(); c.moveTo(dx, G); c.lineTo(dx, G - 190 * sy); c.lineTo(dx - 80, G - 190 * sy); c.moveTo(dx - 5, G - 190 * sy); c.lineTo(dx + 50, G - 190 * sy); c.moveTo(dx, G - 190 * sy); c.lineTo(dx - 60, G - 170 * sy); c.stroke();
+    },
+    semleges(c, W, G, sy) {
+      hills(c, W, G, sy, '#2a3550', 34, 110, 260, 97); hills(c, W, G, sy, '#222b44', 24, 70, 180, 61); hills(c, W, G, sy, '#1b2238', 16, 36, 130, 43);
+      [[0.1, 90], [0.16, 70], [0.88, 100], [0.95, 76]].forEach(([f, h]) => fir(c, f * W, G, h * sy, '#0f1424'));
+    }
+  };
+
+  const THEMES = {
+    roma:     { label: 'Római város (esti)', sky: ['#090c20', '#231d47', '#6b3550', '#c8664a'], stars: 90, orb: ['#f6ebcf', 'rgba(255,236,200,.35)', 0.85, 0.2], ground: ['#5a4038', '#2a1e1c'], edge: '#c9805f', pattern: 'brick', card: ['#f8efd8', '#e6d3a6'], accent: '#f2c14e' },
+    gorog:    { label: 'Görög poliszváros', sky: ['#14335a', '#2d6a95', '#86bccd', '#f3d9a4'], stars: 0, orb: ['#fff3cf', 'rgba(255,240,190,.45)', 0.15, 0.22], ground: ['#a8946c', '#6e5d3f'], edge: '#e6d6a8', pattern: 'stone', card: ['#fbf4e2', '#eadfbf'], accent: '#f2c14e' },
+    egyiptom: { label: 'Ókori Egyiptom', sky: ['#1b1330', '#6b3a5c', '#d9774a', '#f7c46a'], stars: 30, orb: ['#ffe9a8', 'rgba(255,220,140,.5)', 0.22, 0.52], ground: ['#c79a52', '#85622f'], edge: '#e8c27a', pattern: 'sand', card: ['#f5e6b8', '#e0c98a'], accent: '#f0b84a' },
+    kozepkor: { label: 'Középkori vár', sky: ['#0e1830', '#2a3f66', '#6f84a3', '#d7c3a3'], stars: 50, orb: ['#e8eefc', 'rgba(210,225,255,.35)', 0.15, 0.2], ground: ['#40603a', '#1f3020'], edge: '#7fa066', pattern: 'grass', card: ['#f4ead2', '#dccfa8'], accent: '#e8b84a' },
+    nomad:    { label: 'Steppe, honfoglalás kora', sky: ['#0b1d3a', '#1e4a7a', '#e8a15c', '#f6d28a'], stars: 40, orb: ['#fff0b8', 'rgba(255,225,150,.5)', 0.78, 0.5], ground: ['#4a6b3a', '#26391f'], edge: '#8fb36a', pattern: 'grass', card: ['#f6edd6', '#e2d3aa'], accent: '#f2c14e' },
+    modern:   { label: 'Modern kor (20. század)', sky: ['#0b1226', '#27355a', '#8a6a7a', '#e0a070'], stars: 40, orb: ['#f2efe6', 'rgba(240,235,220,.3)', 0.82, 0.2], ground: ['#3b3b48', '#1d1d26'], edge: '#d9d1b4', pattern: 'road', card: ['#f2eee3', '#dcd6c3'], accent: '#f2c14e' },
+    semleges: { label: 'Semleges (hegyek)', sky: ['#10162b', '#233157', '#4a5f8a', '#9bb0cf'], stars: 80, orb: ['#eef2ff', 'rgba(220,230,255,.3)', 0.8, 0.2], ground: ['#4b4f63', '#25283a'], edge: '#8e97b8', pattern: 'stone', card: ['#f4efe2', '#e0d8c0'], accent: '#f2c14e' }
+  };
+  const THEME_FALLBACK = 'semleges';
+  // a csomag "theme" mezőjéből a végleges téma (ellenőrzött színekkel)
+  function resolveTheme(th) {
+    const t = (th && typeof th === 'object') ? th : {};
+    const preset = THEMES[t.preset] ? t.preset : THEME_FALLBACK, base = THEMES[preset];
+    const okArr = (a, n) => Array.isArray(a) && a.length === n && a.every(c => HEXC.test(c));
+    const out = Object.assign({}, base, { preset });
+    if (okArr(t.sky, 4)) out.sky = t.sky.slice();
+    if (okArr(t.ground, 2)) out.ground = t.ground.slice();
+    if (typeof t.accent === 'string' && HEXC.test(t.accent)) out.accent = t.accent;
+    if (okArr(t.card, 2)) out.card = t.card.slice();
+    return out;
+  }
+  function drawGround(c, W, H, G, th) {
+    const gg = c.createLinearGradient(0, G, 0, H); gg.addColorStop(0, th.ground[0]); gg.addColorStop(1, th.ground[1]);
+    c.fillStyle = gg; c.fillRect(0, G, W, H - G); c.fillStyle = th.edge; c.fillRect(0, G, W, 2);
+    c.strokeStyle = 'rgba(0,0,0,.30)'; c.lineWidth = 1;
+    if (th.pattern === 'brick' || th.pattern === 'stone') {
+      const bw = th.pattern === 'brick' ? 60 : 84;
+      for (let row = 0, y = G + 2; y < H; row++, y += 14) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); for (let x = (row % 2) * bw / 2; x < W; x += bw) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 14); c.stroke(); } }
+    } else if (th.pattern === 'sand') {
+      c.strokeStyle = 'rgba(90,50,10,.22)'; for (let y = G + 8, k = 0; y < H; y += 11, k++) { c.beginPath(); for (let x = 0; x <= W; x += 16) c.lineTo(x, y + Math.sin(x / 38 + k) * 2.2); c.stroke(); }
+    } else if (th.pattern === 'grass') {
+      c.strokeStyle = 'rgba(190,230,150,.25)'; for (let i = 0; i < W / 7; i++) { const x = (i * 53 % 1000) / 1000 * W, y = G + 6 + (i * 29 % Math.max(10, H - G - 8)); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - 6); c.stroke(); }
+    } else if (th.pattern === 'road') {
+      c.fillStyle = 'rgba(240,230,170,.55)'; const my = G + (H - G) * 0.5; for (let x = 8; x < W; x += 56) c.fillRect(x, my, 28, 3);
+    }
+  }
+  // a teljes háttér kirajzolása egy vászonra
+  function paintBackground(c, W, H, G, sy, th) {
+    const sky = c.createLinearGradient(0, 0, 0, G); [0, 0.45, 0.78, 1].forEach((p, i) => sky.addColorStop(p, th.sky[i]));
+    c.fillStyle = sky; c.fillRect(0, 0, W, G);
+    if (th.stars) stars(c, W, G, th.stars);
+    const mr = 22 * sy; disc(c, W * th.orb[2], G * th.orb[3], mr, th.orb[0], th.orb[1]);
+    (SCENERY[th.preset] || SCENERY.semleges)(c, W, G, sy, th);
+    drawGround(c, W, H, G, th);
+  }
+  // színek a felületen (kiemelés, mondatkártya)
+  function applyTheme(pack) {
+    const th = resolveTheme(pack && pack.theme); const r = document.documentElement.style;
+    r.setProperty('--gold', th.accent); r.setProperty('--parch', th.card[0]);
+    const cm = document.querySelector('meta[name=theme-color]'); if (cm) cm.setAttribute('content', th.sky[0]);
+    return th;
+  }
+
+
+  /* ====================== Korszakcsomagok és állapot ====================== */
+  function normalizePack(p) {
+    p.id = (typeof p.id === 'string' && /^[a-z0-9][a-z0-9-]{1,31}$/.test(p.id)) ? p.id : (Engine.slug(p.title) || 'csomag');
+    p.title = (typeof p.title === 'string' && p.title.trim()) ? p.title.trim() : 'Névtelen csomag';
+    p.shortTitle = (typeof p.shortTitle === 'string' && p.shortTitle.trim()) ? p.shortTitle.trim() : p.title;
+    p.subtitle = typeof p.subtitle === 'string' ? p.subtitle : '';
+    p.source = typeof p.source === 'string' ? p.source : '';
+    if (!p.theme || typeof p.theme !== 'object') p.theme = { preset: THEME_FALLBACK };
+    return p;
+  }
+  const PACKS_EMBEDDED = JSON.parse($('#packs-json').textContent).map(normalizePack);
+  let customPacks = saved.packs.filter(p => p && typeof p === 'object' && !Engine.validateBank(p).length).map(normalizePack);
+  const allPacks = () => [...PACKS_EMBEDDED, ...customPacks];
+  const isBuiltin = (p) => PACKS_EMBEDDED.includes(p);
+  let BANK = PACKS_EMBEDDED[0], THEME = resolveTheme(null);
+  let run = null;
+  let curLevel = 1, curOnly = null, game = null;
+  const ui = { blocked: false, playtest: false };
+  const levelById = (id) => BANK.levels.find(l => l.id === id) || BANK.levels[0];
+  const getMissed = () => { const m = saved.missed[BANK.id]; return Array.isArray(m) ? m.filter(id => BANK.items.some(i => i.id === id)) : []; };
+  const bestKey = (lid) => BANK.id + ':' + lid;
+  function selectPack(id) {
+    BANK = allPacks().find(p => p.id === id) || PACKS_EMBEDDED[0];
+    saved.settings.pack = BANK.id; THEME = applyTheme(BANK); document.title = BANK.title;
+    if (!BANK.levels.some(l => l.id === saved.settings.level)) saved.settings.level = BANK.levels[0].id;
+  }
+  // új csomag felvétele (betöltött fájlból vagy a szerkesztőből); azonosító-ütközést kezel
+  function addCustomPack(b) {
+    normalizePack(b);
+    let note = '';
+    if (PACKS_EMBEDDED.some(p => p.id === b.id)) { let n = 2; while (allPacks().some(p => p.id === b.id + '-' + n)) n++; b.id = b.id + '-' + n; note = ' (az azonosító ütközött egy beépített csomagéval, ezért új azonosítót kapott: ' + b.id + ')'; }
+    const i = customPacks.findIndex(p => p.id === b.id);
+    if (i >= 0) { customPacks[i] = b; note = note || ' (a korábbi, azonos azonosítójú saját csomag frissült)'; } else customPacks.push(b);
+    saved.packs = customPacks; const ok = persist();
+    return { note: note + (ok ? '' : ' – A böngésző nem engedte a mentést, ezért a csomag csak ebben a munkamenetben marad meg; töltsd le JSON-ként.') };
+  }
+  const packJson = (p) => JSON.stringify(p, null, 1);
+
+  /* ====================== HUD ====================== */
+  function updateHud() {
+    if (!run) return;
+    const L = levelById(run.levelId);
+    $('#hudTitle').textContent = curOnly ? 'Ismétlés – tévesztett tételek' : L.title;
+    $('#hudSub').textContent = L.subtitle || '';
+    $('#hudCount').textContent = (isMobile() ? '' : 'Megoldva: ') + run.results.length + '/' + run.queue.length;
+    $('#hudScore').textContent = String(run.score);
+    $('#hudCombo').textContent = Math.min(run.combo, Engine.C.COMBO_MAX) + '×';
+    const calm = game === Calm;
+    $('#hudShieldWrap').hidden = calm;
+    $('#hudShield').textContent = '●'.repeat(run.lives) + '○'.repeat((run.maxLives || Engine.C.LIVES) - run.lives);
+    $('#hudShieldTxt').textContent = 'Pajzs: ' + run.lives + ' / ' + (run.maxLives || Engine.C.LIVES);
+    const bs = $('#bSlow'), bh = $('#bHint');
+    bs.hidden = calm;
+    bs.querySelector('b').textContent = '×' + run.boost.slow; bs.disabled = run.boost.slow <= 0 || ui.blocked;
+    bh.querySelector('b').textContent = '×' + run.boost.hint; bh.disabled = run.boost.hint <= 0 || ui.blocked;
+    const bl = $('#bLaser'), bd = $('#bDouble'); bl.hidden = calm; bd.hidden = calm;
+    bl.querySelector('b').textContent = '×' + run.boost.laser; bl.disabled = run.boost.laser <= 0 || ui.blocked;
+    bd.querySelector('b').textContent = '×' + run.boost.double; bd.disabled = run.boost.double <= 0 || ui.blocked || (game instanceof Arcade && game.doubleT > 0);
+    [['#bSlow', '#mSlow'], ['#bHint', '#mHint'], ['#bLaser', '#mLaser'], ['#bDouble', '#mDouble']].forEach(([a, b]) => {
+      const s = $(a), m = $(b); if (!m) return;
+      m.hidden = s.hidden; m.disabled = s.disabled; m.querySelector('b').textContent = s.querySelector('b').textContent;
+    });
+    $('#bSound').textContent = (isMobile() ? '♪ ' : 'Hang: ') + (saved.settings.sound !== false ? 'be' : 'ki'); $('#bSound').setAttribute('aria-label', 'Hang: ' + (saved.settings.sound !== false ? 'be' : 'ki')); $('#bSound').setAttribute('aria-pressed', String(saved.settings.sound !== false));
+  }
+
+  /* ====================== „Javítás kiválasztása” párbeszédablak ====================== */
+  function sentenceEl(s, fixed) {
+    const box = el('div', { class: 'sent' });
+    s.tokens.forEach((tok, i) => {
+      if (i) box.append(' ');
+      if (tok.err) box.append(el('mark', { class: fixed ? 'fixed' : '' }, Engine.tokText(tok, fixed ? s.item.right : null)));
+      else box.append(tok.t);
+    });
+    return box;
+  }
+  const RESULT_TXT = { corrected: 'Helyes javítás', wrongFix: 'Hibás javítás', lost: 'Elveszett mondat', missed: 'Leérkezett (kihagyva)', unplayed: 'Nem került sorra' };
+
+  function openChoose(s, onDone, feedbackOnly) {
+    const dlg = $('#dlgChoose'), body = $('#chBody');
+    let closed = false;
+    const openedAt = performance.now(); // az ismétlődő Enter/Szóköz ne válaszoljon a megnyíló ablakban
+    const finish = () => { if (closed) return; closed = true; dlg.close(); };
+    const onClose = () => { dlg.removeEventListener('close', onClose); dlg.removeEventListener('cancel', onCancel); document.removeEventListener('keydown', onKey, true); ui.blocked = false; ui.lockUntil = performance.now() + 400; updateHud(); onDone && onDone(); };
+    const onCancel = (e) => e.preventDefault(); // a feladat nem hagyható ki Esc-cel
+    const onKey = (e) => {
+      if (!dlg.open || e.repeat) return;
+      if (s.status === 'choosing') {
+        if (e.key >= '1' && e.key <= '4') { e.preventDefault(); pick(Number(e.key) - 1); }
+        else if (e.key === '5' || e.key.toLowerCase() === 'f') { e.preventDefault(); fifty(); }
+      }
+    };
+    ui.blocked = true; updateHud();
+    dlg.addEventListener('close', onClose); dlg.addEventListener('cancel', onCancel); document.addEventListener('keydown', onKey, true);
+    let msg = null; // {cls, text}
+    let lastEvent = null;
+
+    function fifty() {
+      if (s.status !== 'choosing') return;
+      if (Engine.useFifty(run, s)) { msg = { cls: '', text: '50:50: két rossz lehetőség kiesett. Ennél a mondatnál a helyes javításért felezett pont jár (' + Engine.C.BASE_FIFTY + ' alappont, hibátlan bónusz nélkül).' }; say('Két rossz lehetőség kiesett.'); render(); }
+    }
+    function pick(i) {
+      if (performance.now() - openedAt < 400) return;
+      const ev = Engine.choose(run, s, i); if (ev.kind === 'ignored') return;
+      lastEvent = ev;
+      if (ev.kind === 'wrongChoice') { msg = { cls: 'bad', text: 'Hibás javítás (−' + Engine.C.PEN_CHOICE + ' pont, a kombó megszakadt). Még ' + ev.left + ' kísérleted van.' }; say('Hibás javítás. Még egy kísérleted van.'); Sfx.wrong(); }
+      else if (ev.kind === 'correct') { msg = { cls: 'ok', text: 'Helyes! +' + ev.pts + ' pont' + (ev.first ? ' (hibátlan mondat: +' + Engine.C.FIRST_BONUS + ' bónusz alapon)' : '') + (ev.halved ? ' (50:50 miatt felezett alappont)' : '') + '.' + (ev.award === 'fifty' ? ' Jutalom: ' + Engine.C.STREAK_FOR_FIFTY + ' hibátlan mondat egymás után – kaptál egy 50:50 segítséget.' : '') }; say('Helyes javítás. Plusz ' + ev.pts + ' pont.' + (ev.award === 'fifty' ? ' Kaptál egy 50:50 segítséget.' : '')); Sfx.correct(); game && game.fx && game.fx('good', s); }
+      else if (ev.kind === 'wrongFix') { msg = { cls: 'bad', text: 'Nem sikerült: a helyes javítás a következő.' }; say('Nem sikerült. A helyes javítás: ' + s.item.right); Sfx.fail(); }
+      updateHud(); render();
+    }
+    function render() {
+      const resolved = s.status === 'done';
+      const kids = [el('h2', { id: 'chTitle', text: feedbackOnly ? 'A mondat elveszett' : (resolved ? (s.result === 'corrected' ? 'Helyes javítás' : 'Eredmény') : 'Mi a helyes javítás?') })];
+      kids.push(sentenceEl(s, resolved || feedbackOnly));
+      if (!resolved && !feedbackOnly) {
+        kids.push(el('p', { class: 'note', text: 'A hibás kifejezés: „' + Engine.tokText(s.tokens.find(t => t.err)) + '”. Válaszd ki a helyes javítást' + (isMobile() ? '.' : (run.boost.fifty > 0 ? ' (billentyűk: 1–4; 50:50: 5).' : ' (billentyűk: 1–4).')) }));
+        const grid = el('div', { class: 'options', role: 'group', 'aria-label': 'Válaszlehetőségek' });
+        s.options.forEach((o, i) => {
+          const dis = s.disabled.has(i);
+          grid.append(el('button', { type: 'button', 'data-i': i, disabled: dis, onclick: () => pick(i) }, el('span', { class: 'n', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { text: o + (dis ? ' (kiesett)' : '') })));
+        });
+        kids.push(grid);
+      }
+      if (msg) kids.push(el('div', { class: 'fb ' + msg.cls, role: 'status', text: msg.text }));
+      if (resolved || feedbackOnly) {
+        if (feedbackOnly) kids.push(el('div', { class: 'fb bad', text: 'Három téves lövés után a mondat elveszett. A hibás kifejezés helyesen: „' + s.item.right + '”.' }));
+        kids.push(el('div', { class: 'fb' }, el('b', { text: 'Magyarázat: ' }), s.item.expl, el('div', { class: 'note', text: 'Forrás: ' + s.item.src })));
+      }
+      const btns = el('div', { class: 'dlgbtns' });
+      if (!resolved && !feedbackOnly) { if (run.boost.fifty > 0 && !s.fiftyUsed) btns.append(el('button', { class: 'btn', type: 'button', id: 'chFifty', title: 'Két rossz válasz kiesik, de a mondat felezett pontot ér', onclick: fifty }, '50:50 (', String(run.boost.fifty), ') – felezett pont')); }
+      else btns.append(el('button', { class: 'btn primary', type: 'button', id: 'chNext', onclick: finish }, 'Tovább'));
+      kids.push(btns);
+      body.replaceChildren(...kids);
+      const f = (!resolved && !feedbackOnly) ? body.querySelector('.options button:not([disabled])') : $('#chNext');
+      if (f) f.focus();
+    }
+    render();
+    dlg.showModal();
+    if (feedbackOnly) say('A mondat elveszett. A helyes javítás: ' + s.item.right);
+    else say('Találat! Válaszd ki a helyes javítást.');
+  }
+
+  /* ====================== Hang (WebAudio, szintetizált – nincs külső fájl) ====================== */
+  const Sfx = {
+    ctx: null,
+    on() { return saved.settings.sound !== false; },
+    ensure() {
+      if (!this.on()) return null;
+      try {
+        if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; this.ctx = new AC(); }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      } catch (e) { return null; }
+    },
+    tone(freq, dur, type, vol, slideTo, delay) {
+      const c = this.ensure(); if (!c) return;
+      const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.03);
+    },
+    noise(dur, vol, freq) {
+      const c = this.ensure(); if (!c) return;
+      const n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+      const s = c.createBufferSource(); s.buffer = b;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq || 800;
+      const g = c.createGain(); g.gain.value = vol || 0.25;
+      s.connect(f).connect(g).connect(c.destination); s.start();
+    },
+    shot() { this.noise(0.28, 0.32, 650); this.tone(150, 0.2, 'sine', 0.22, 45); },
+    hit() { buzz(18); this.tone(660, 0.12, 'triangle', 0.14); this.tone(990, 0.2, 'triangle', 0.12, null, 0.08); },
+    wrong() { buzz(45); this.tone(240, 0.22, 'square', 0.05, 110); },
+    land() { buzz([70, 40, 70]); this.noise(0.45, 0.38, 280); this.tone(70, 0.4, 'sine', 0.28, 38); },
+    correct() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.11, null, i * 0.07)); },
+    fail() { this.tone(330, 0.22, 'sawtooth', 0.05, 220); this.tone(220, 0.3, 'sawtooth', 0.05, 150, 0.16); },
+    tick() { this.tone(880, 0.05, 'triangle', 0.06); },
+    pickup() { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.12, 'square', 0.05, null, i * 0.05)); },
+    laser() { this.tone(1400, 0.35, 'sawtooth', 0.07, 260); this.noise(0.2, 0.12, 2500); },
+    power() { this.tone(300, 0.4, 'triangle', 0.12, 900); }
+  };
+
+  /* ====================== Ágyús (arcade) mód ====================== */
+  const MAX_ANGLE = 75 * Math.PI / 180;
+  class Arcade {
+    constructor() {
+      this.cv = $('#cv'); this.ctx = this.cv.getContext('2d');
+      this.keys = { left: false, right: false, shift: false, rotL: false, rotR: false };
+      this.active = false; this.frame = this.frame.bind(this); this.angle = 0; this.recoil = 0; this.wheelRot = 0;
+      this.aim = { s: null, ti: -1, x: 0, y: 0 }; this.pointer = { x: 0, y: 0, active: false };
+      this.mob = false; this.lock = null; this.tp = null; this.pad = null;
+    }
+    init() {
+      addEventListener('resize', () => { if (this.active) this.resize(); });
+      addEventListener('keydown', (e) => this.onKey(e, true));
+      addEventListener('keyup', (e) => this.onKey(e, false));
+      // egér: a cső követi a mutatót; kattintás = tűz. Érintés: húzással célzás, koppintás = célzás + tűz.
+      // telefonos elrendezés: húzás = az ágyú mozgatása, koppintás = szó kijelölése (a tüzelés a TŰZ gombbal történik)
+      this.cv.addEventListener('pointermove', (e) => {
+        if (!this.active || ui.blocked) return;
+        if (this.tp && e.pointerId === this.tp.id) {
+          const tp = this.tp, r = this.cv.getBoundingClientRect();
+          if (!tp.moved && Math.hypot(e.clientX - tp.x0, e.clientY - tp.y0) > 10) tp.moved = true;
+          if (tp.moved) this.dragBy((e.clientX - tp.lx) * (this.W / r.width));
+          tp.lx = e.clientX; e.preventDefault(); return;
+        }
+        if (e.pointerType === 'mouse' || e.buttons) this.aimAt(this.pt(e));
+      });
+      this.cv.addEventListener('pointerdown', (e) => {
+        if (!this.active || ui.blocked) return;
+        if (e.pointerType !== 'mouse' && isMobile()) { this.tp = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, moved: false }; try { this.cv.setPointerCapture(e.pointerId); } catch (_) { /* nem kritikus */ } e.preventDefault(); return; }
+        this.aimAt(this.pt(e)); this.fire(); e.preventDefault();
+      });
+      const endTouch = (e) => { if (this.tp && e.pointerId === this.tp.id) { if (!this.tp.moved && e.type === 'pointerup' && this.active && !ui.blocked) this.tapSelect(this.pt(e)); this.tp = null; } };
+      this.cv.addEventListener('pointerup', endTouch); this.cv.addEventListener('pointercancel', endTouch);
+      this.cv.addEventListener('contextmenu', (e) => e.preventDefault());
+      // húzósáv (a hüvelykujj alatt): az ágyú az ujj mozgását követi
+      const pad = $('#dragpad');
+      pad.addEventListener('pointerdown', (e) => { if (!this.active || ui.blocked) return; this.pad = { id: e.pointerId, lx: e.clientX }; try { pad.setPointerCapture(e.pointerId); } catch (_) { /* nem kritikus */ } e.preventDefault(); });
+      pad.addEventListener('pointermove', (e) => { if (!this.pad || e.pointerId !== this.pad.id || !this.active || ui.blocked) return; const w = Math.max(120, pad.getBoundingClientRect().width); this.dragBy((e.clientX - this.pad.lx) * (this.W / w)); this.pad.lx = e.clientX; e.preventDefault(); });
+      const endPad = (e) => { if (this.pad && e.pointerId === this.pad.id) this.pad = null; };
+      pad.addEventListener('pointerup', endPad); pad.addEventListener('pointercancel', endPad);
+      const hold = (id, k) => { const b = $(id); const on = (v) => (e) => { this.keys[k] = v; e.preventDefault(); }; b.addEventListener('pointerdown', on(true)); b.addEventListener('pointerup', on(false)); b.addEventListener('pointerleave', on(false)); b.addEventListener('pointercancel', on(false)); };
+      hold('#tLeft', 'left'); hold('#tRight', 'right');
+      $('#tFire').addEventListener('pointerdown', (e) => { this.fire(); e.preventDefault(); });
+    }
+    pt(e) { const r = this.cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (this.W / r.width), y: (e.clientY - r.top) * (this.H / r.height) }; }
+    pivot() { return { x: this.cannonX, y: this.cannonY - 18 }; }
+    muzzle() { const p = this.pivot(), L = this.barrelLen - this.recoil * 9; return { x: p.x + Math.sin(this.angle) * L, y: p.y - Math.cos(this.angle) * L }; }
+    dragBy(dx) { const x0 = this.cannonX; this.cannonX = clamp(this.cannonX + dx, 34, this.W - 34); this.wheelRot += (this.cannonX - x0) / 13; }
+    // koppintás: a legközelebbi szó (vagy láda) kijelölése, ujjnyi tűréssel
+    tapSelect(q) {
+      if (!this.run) return;
+      let best = null, bd = 1e9;
+      for (const cr of this.crates) { const d = Math.hypot(q.x - (cr.x + cr.sway), q.y - cr.y); if (d < 46 && d < bd) { bd = d; best = { crate: cr }; } }
+      for (const s of this.run.sentences) {
+        if (s.status !== 'live') continue;
+        s.tokens.forEach((t, i) => {
+          if (t.shot) return;
+          const x0 = s.x + s.pad + t.rx - 4, y0 = s.y + s.padY + t.ry, x1 = x0 + t.rw + 8, y1 = y0 + s.lh;
+          const d = Math.hypot(Math.max(x0 - q.x, 0, q.x - x1), Math.max(y0 - q.y, 0, q.y - y1));
+          if (d < 30 && d < bd) { bd = d; best = { s, ti: i }; }
+        });
+      }
+      this.lock = best; if (best) Sfx.tick();
+    }
+    // automatikus célzás telefonon: a kijelölt szó, különben a legalsó mondat ágyúhoz legközelebbi szava
+    touchAim(dt) {
+      const live = this.run.sentences.filter(s => s.status === 'live'); let tg = null;
+      if (this.lock) {
+        if (this.lock.crate) { const cr = this.lock.crate; if (this.crates.includes(cr)) tg = { x: cr.x + cr.sway, y: cr.y }; else this.lock = null; }
+        else if (live.includes(this.lock.s) && !this.lock.s.tokens[this.lock.ti].shot) tg = this.tokCenter(this.lock.s, this.lock.ti);
+        else this.lock = null;
+      }
+      if (!tg && live.length) {
+        const s = live.reduce((a, b) => (b.y + b.bh > a.y + a.bh ? b : a)); let bt = -1, bd = 1e9;
+        s.tokens.forEach((t, i) => { if (t.shot) return; const c = this.tokCenter(s, i), d = Math.abs(c.x - this.cannonX) - c.y * 0.001; if (d < bd) { bd = d; bt = i; } });
+        if (bt >= 0) tg = this.tokCenter(s, bt);
+      }
+      if (tg) {
+        const p = this.pivot(), ta = clamp(Math.atan2(tg.x - p.x, p.y - tg.y), -MAX_ANGLE, MAX_ANGLE);
+        this.angle += (ta - this.angle) * Math.min(1, dt * 16); this.pointer = { x: tg.x, y: tg.y, active: true };
+      } else { this.angle *= 0.9; this.pointer.active = false; }
+    }
+    aimAt(q) { const p = this.pivot(); this.angle = clamp(Math.atan2(q.x - p.x, p.y - q.y), -MAX_ANGLE, MAX_ANGLE); this.pointer = { x: q.x, y: q.y, active: true }; }
+    onKey(e, down) {
+      if (!this.active) return;
+      const k = e.key;
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A') { this.keys.left = down; if (down) e.preventDefault(); }
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { this.keys.right = down; if (down) e.preventDefault(); }
+      else if (k === 'q' || k === 'Q') { this.keys.rotL = down; }
+      else if (k === 'e' || k === 'E') { this.keys.rotR = down; }
+      else if (k === 'Shift') this.keys.shift = down;
+      else if (down && !e.repeat && !ui.blocked) {
+        if (k === ' ' || k === 'Spacebar') { e.preventDefault(); this.fire(); }
+        else if (k === 'w' || k === 'W' || k === 'ArrowUp') { e.preventDefault(); this.angle = 0; this.pointer.active = false; }
+        else if (k === '1') useSlow();
+        else if (k === '2') useHint();
+        else if (k === '3') this.useLaser();
+        else if (k === '4') this.useDouble();
+        else if (k === 'p' || k === 'P' || k === 'Escape') openPause();
+      }
+    }
+    start(r) {
+      this.run = r; this.active = true; this.t = 0; this.sinceSpawn = 1e9; this.projectiles = []; this.particles = []; this.smoke = []; this.rings = []; this.floats = []; this.crates = []; this.beams = []; this.crateTimer = 10 + Math.random() * 5; this.doubleT = 0;
+      this.fireCd = 0; this.slowT = 0; this.shake = 0; this.flash = 0; this.recoil = 0; this.angle = 0; this.lock = null; this.tp = null; this.pad = null;
+      this.keys = { left: false, right: false, shift: false, rotL: false, rotR: false };
+      this.params = r.params; this.speed = clamp(Number(saved.settings.speed) || 1, 0.5, 1.2);
+      $('#cv').hidden = false; $('#calm').hidden = true;
+      this.resize(); this.cannonX = this.W / 2;
+      this.last = performance.now(); cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(this.frame);
+    }
+    stop() { this.active = false; cancelAnimationFrame(this.raf); }
+    resize() {
+      const r = this.cv.getBoundingClientRect(); this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.W = Math.max(300, r.width); this.H = Math.max(260, r.height);
+      this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
+      this.sx = clamp(this.W / 1000, 0.55, 1.3); this.sy = clamp(this.H / 600, 0.7, 1.4);
+      this.groundY = this.H - 62; this.cannonY = this.H - 30; this.barrelLen = 50;
+      this.mob = isMobile();
+      this.fs = this.mob ? clamp(Math.min(this.W / 23, this.H / 17), 14, 19) : clamp(this.W / 46, 14, 22);
+      if (this.cannonX != null) this.cannonX = clamp(this.cannonX, 30, this.W - 30);
+      if (this.run) this.run.sentences.forEach(s => { this.layout(s); s.x = clamp(s.x, 8, Math.max(8, this.W - s.bw - 8)); });
+      this.buildBg();
+    }
+    /* ---------- statikus háttér (átméretezéskor rajzolódik újra) ---------- */
+    buildBg() {
+      const b = document.createElement('canvas'); b.width = this.cv.width; b.height = this.cv.height;
+      const c = b.getContext('2d'); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      paintBackground(c, this.W, this.H, this.groundY, this.sy, THEME);
+      this.bg = b;
+    }
+    layout(s) {
+      const c = this.ctx; c.font = '600 ' + this.fs + 'px "Segoe UI",system-ui,sans-serif';
+      const pad = this.mob ? 14 : 20, gap = c.measureText(' ').width + 4, lh = this.fs * 1.6, maxW = Math.min(this.W - 24, 880) - pad * 2;
+      let x = 0, line = 0, widest = 0;
+      s.tokens.forEach(tok => {
+        const w = c.measureText(Engine.tokText(tok)).width + 8;
+        if (x > 0 && x + w > maxW) { line++; x = 0; }
+        tok.rx = x; tok.ry = line * lh; tok.rw = w; x += w + gap; widest = Math.max(widest, x - gap);
+      });
+      s.pad = pad; s.padY = 10; s.lh = lh; s.gap = gap; s.bw = Math.min(maxW, widest) + pad * 2; s.bh = (line + 1) * lh + s.padY * 2;
+    }
+    initSentence(s) {
+      this.layout(s);
+      s.x = 8 + Math.random() * Math.max(1, this.W - s.bw - 16); s.y = -s.bh * 0.55;
+      s.vx = (Math.random() < 0.5 ? -1 : 1) * this.params.zig * this.sx; s.travel = 0; s.turnAt = 140 + Math.random() * 160;
+    }
+    fire() {
+      if (!this.active || ui.blocked || this.fireCd > 0 || performance.now() < (ui.lockUntil || 0)) return;
+      this.fireCd = 0.32; this.aim = this.computeAim();
+      const m = this.muzzle(), v = 1050 * this.sy, dx = Math.sin(this.angle), dy = -Math.cos(this.angle);
+      const tg = this.aim && this.aim.crate ? { crate: this.aim.crate } : (this.aim && this.aim.s ? { s: this.aim.s, ti: this.aim.ti } : null); // a lövedék a célzott szót követi
+      this.projectiles.push({ x: m.x, y: m.y, vx: dx * v, vy: dy * v, trail: [], target: tg });
+      this.recoil = 1; this.flash = 0.09;
+      for (let i = 0; i < (reduceMotion ? 3 : 10); i++) { const a = this.angle + (Math.random() - 0.5) * 0.9, sp = 120 + Math.random() * 220; this.particles.push({ x: m.x, y: m.y, vx: Math.sin(a) * sp, vy: -Math.cos(a) * sp, life: 0.35, max: 0.35, c: i % 2 ? '#ffd27a' : '#ff8a3d', g: 0 }); }
+      for (let i = 0; i < (reduceMotion ? 2 : 6); i++) this.smoke.push({ x: m.x + dx * 6, y: m.y + dy * 6, vx: dx * (30 + Math.random() * 40) + (Math.random() - 0.5) * 30, vy: dy * (30 + Math.random() * 40) - 15, r: 5 + Math.random() * 4, life: 1.1, max: 1.1 });
+      Sfx.shot();
+    }
+    tokenAt(s, x, y) {
+      const lx = x - s.x - s.pad, ly = y - s.y - s.padY;
+      for (let i = 0; i < s.tokens.length; i++) {
+        const t = s.tokens[i]; if (t.shot) continue;
+        if (ly >= t.ry - 2 && ly <= t.ry + s.lh + 2 && lx >= t.rx - s.gap / 2 && lx <= t.rx + t.rw + s.gap / 2) return i;
+      }
+      return -1;
+    }
+    tokCenter(s, ti) { const t = s.tokens[ti]; return { x: s.x + s.pad + t.rx + t.rw / 2, y: s.y + s.padY + t.ry + s.lh / 2 }; }
+    // célzóvonal: hol metszi először a lövés iránya egy mondat szavát
+    raycast() {
+      const m = this.muzzle(), dx = Math.sin(this.angle), dy = -Math.cos(this.angle);
+      const cands = this.run ? this.run.sentences.filter(s => s.status === 'live') : [];
+      let x = m.x, y = m.y;
+      for (let d = 0; d < 2400; d += 5) {
+        x = m.x + dx * d; y = m.y + dy * d;
+        if (y < -10 || x < -10 || x > this.W + 10) break;
+        for (const cr of this.crates || []) if (Math.abs(x - (cr.x + cr.sway)) < 20 && Math.abs(y - cr.y) < 20) return { s: null, ti: -1, crate: cr, x, y };
+        for (const s of cands) if (x >= s.x && x <= s.x + s.bw && y >= s.y && y <= s.y + s.bh) { const ti = this.tokenAt(s, x, y); if (ti >= 0) return { s, ti, x, y }; }
+      }
+      return { s: null, ti: -1, x, y };
+    }
+    // célpont: egérrel/érintéssel a mutató alatti szó; billentyűzettel a cső irányában elsőként eltalált szó
+    computeAim() {
+      if (this.pointer.active && this.run) {
+        const q = this.pointer;
+        for (const cr of this.crates || []) if (Math.hypot(q.x - (cr.x + cr.sway), q.y - cr.y) < 34) return { s: null, ti: -1, crate: cr, x: cr.x + cr.sway, y: cr.y };
+        for (const s of this.run.sentences) {
+          if (s.status !== 'live' || q.x < s.x || q.x > s.x + s.bw || q.y < s.y || q.y > s.y + s.bh) continue;
+          const ti = this.tokenAt(s, q.x, q.y);
+          if (ti >= 0) { const c = this.tokCenter(s, ti); return { s, ti, x: c.x, y: c.y + s.lh * 0.3 }; }
+        }
+      }
+      return this.raycast();
+    }
+    addFloat(x, y, text, color) { this.floats.push({ x, y, text, color, life: 1.4 }); }
+    burst(x, y, colors, n) { if (reduceMotion) n = Math.min(n, 4); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 60 + Math.random() * 180; this.particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.8, max: 0.8, c: colors[i % colors.length], g: 220 }); } }
+    fx(kind) { if (kind === 'good') { const m = this.muzzle(); this.burst(m.x, m.y - 10, ['#5fd39a', '#f2c14e'], 16); } }
+    frame(ts) {
+      if (!this.active) return;
+      const dt = Math.min(0.05, (ts - this.last) / 1000); this.last = ts;
+      if (!ui.blocked) this.update(dt);
+      this.draw();
+      if (this.active) this.raf = requestAnimationFrame(this.frame);
+    }
+    update(dt) {
+      const r = this.run, p = this.params; this.t += dt;
+      if (this.slowT > 0) this.slowT -= dt;
+      const f = (this.slowT > 0 ? 0.35 : 1) * this.speed;
+      // ágyú mozgatása és a cső forgatása
+      const dir = (this.keys.right ? 1 : 0) - (this.keys.left ? 1 : 0), sp = (this.keys.shift ? 950 : 540) * this.sx;
+      const x0 = this.cannonX; this.cannonX = clamp(this.cannonX + dir * sp * dt, 34, this.W - 34); this.wheelRot += (this.cannonX - x0) / 13;
+      const rot = (this.keys.rotR ? 1 : 0) - (this.keys.rotL ? 1 : 0);
+      if (rot) { this.angle = clamp(this.angle + rot * 1.9 * dt, -MAX_ANGLE, MAX_ANGLE); this.pointer.active = false; }
+      this.recoil = Math.max(0, this.recoil - dt * 5); this.flash = Math.max(0, this.flash - dt);
+      this.fireCd = Math.max(0, this.fireCd - dt);
+      if (this.doubleT > 0) { this.doubleT -= dt; if (this.doubleT <= 0) { this.doubleT = 0; updateHud(); } }
+      r.pointMult = this.doubleT > 0 ? 2 : 1;
+      // ejtőernyős ellátmányláda
+      if (r.sentences.length) this.crateTimer -= dt;
+      if (this.crateTimer <= 0 && !this.crates.length) { this.crates.push({ x: 70 + Math.random() * Math.max(10, this.W - 140), y: -70, phase: Math.random() * 6, sway: 0 }); this.crateTimer = 15 + Math.random() * 8; }
+      for (let i = this.crates.length - 1; i >= 0; i--) {
+        const c = this.crates[i]; c.y += 36 * this.sy * (this.slowT > 0 ? 0.5 : 1) * dt; c.phase += dt * 1.8; c.sway = Math.sin(c.phase) * 26;
+        const cx = c.x + c.sway;
+        if (c.y + 14 >= this.cannonY - 40 && Math.abs(cx - this.cannonX) < 46) { this.crates.splice(i, 1); this.collect(cx, c.y, 'elkaptad'); continue; }
+        if (c.y > this.groundY + 4) { this.crates.splice(i, 1); this.burst(cx, this.groundY, ['#b08a55', '#e9cf93'], 10); }
+      }
+      // új mondat
+      this.sinceSpawn += dt * 1000;
+      const present = r.sentences.length;
+      if (r.spawned < r.queue.length && present < ((this.mob && this.W < 520) ? Math.min(p.maxC, 2) : p.maxC) && (present === 0 ? this.sinceSpawn > 700 : this.sinceSpawn >= p.spawn / this.speed)) {
+        const s = Engine.spawnNext(r); this.initSentence(s); this.sinceSpawn = 0;
+      }
+      for (const s of r.sentences.slice()) {
+        if (s.status !== 'live') continue;
+        s.y += p.fall * this.sy * f * dt; const dx = s.vx * f * dt; s.x += dx; s.travel += Math.abs(dx);
+        if (s.x < 8) { s.x = 8; s.vx = Math.abs(s.vx); }
+        if (s.x > this.W - s.bw - 8) { s.x = Math.max(8, this.W - s.bw - 8); s.vx = -Math.abs(s.vx); }
+        if (s.travel > s.turnAt) { s.vx = -s.vx; s.travel = 0; s.turnAt = 140 + Math.random() * 160; }
+        s.trail = s.trail || []; if (s.lastTrailY == null || s.y - s.lastTrailY > 9) { s.trail.push({ x: s.x + s.bw / 2, y: s.y + s.bh }); s.lastTrailY = s.y; if (s.trail.length > 26) s.trail.shift(); }
+        if (s.y + s.bh >= this.groundY) {
+          Engine.miss(r, s); this.shake = reduceMotion ? 0 : 10; this.burst(s.x + s.bw / 2, this.groundY, ['#ff7a7a', '#e07a5f', '#f2c14e'], 22);
+          this.rings.push({ x: s.x + s.bw / 2, y: this.groundY, r: 10, life: 0.6, max: 0.6, c: '255,122,122' });
+          this.addFloat(clamp(s.x + s.bw / 2, 100, this.W - 100), this.groundY - 24, 'A mondat leért: −1 pajzs', '#ff9d9d');
+          say('A mondat leért. Egy pajzsot vesztettél. Hibás kifejezés: ' + s.tokens.find(t => t.err).t + ', helyesen: ' + s.item.right);
+          Sfx.land(); updateHud();
+        }
+      }
+      // lövedékek (kis lépésekben, a célzott irányban)
+      for (let i = this.projectiles.length - 1; i >= 0; i--) {
+        const pr = this.projectiles[i], v = Math.hypot(pr.vx, pr.vy);
+        if (pr.target && pr.target.crate) {
+          const cr = pr.target.crate;
+          if (!this.crates.includes(cr)) pr.target = null;
+          else { const ddx = cr.x + cr.sway - pr.x, ddy = cr.y - pr.y, dd = Math.hypot(ddx, ddy) || 1; pr.vx = ddx / dd * v; pr.vy = ddy / dd * v; }
+        } else if (pr.target && (pr.target.s.status !== 'live' || pr.target.s.tokens[pr.target.ti].shot)) pr.target = null;
+        if (pr.target && !pr.target.crate) { const tc = this.tokCenter(pr.target.s, pr.target.ti), ddx = tc.x - pr.x, ddy = tc.y - pr.y, dd = Math.hypot(ddx, ddy) || 1; pr.vx = ddx / dd * v; pr.vy = ddy / dd * v; }
+        const ux = pr.vx / v, uy = pr.vy / v;
+        let remaining = v * dt, hit = null, gone = false;
+        pr.trail.push({ x: pr.x, y: pr.y }); if (pr.trail.length > 10) pr.trail.shift();
+        while (remaining > 0 && !hit && !gone) {
+          const st = Math.min(8, remaining); pr.x += ux * st; pr.y += uy * st; remaining -= st;
+          if (pr.y < -30 || pr.x < -30 || pr.x > this.W + 30) { gone = true; break; }
+          for (let ci = this.crates.length - 1; ci >= 0; ci--) { const cr = this.crates[ci], cx = cr.x + cr.sway; if (Math.abs(pr.x - cx) < 22 && Math.abs(pr.y - cr.y) < 22) { this.crates.splice(ci, 1); this.collect(cx, cr.y, 'lelőtted'); } }
+          if (pr.target && pr.target.crate) continue;
+          if (pr.target) {
+            const s = pr.target.s, tk = s.tokens[pr.target.ti], tx = s.x + s.pad + tk.rx, ty = s.y + s.padY + tk.ry;
+            if (pr.x >= tx - 4 && pr.x <= tx + tk.rw + 4 && pr.y >= ty - 4 && pr.y <= ty + s.lh + 4) hit = { s, ti: pr.target.ti };
+            continue;
+          }
+          const cands = r.sentences.filter(s => s.status === 'live').sort((a, b) => b.y - a.y);
+          for (const s of cands) {
+            if (pr.x >= s.x && pr.x <= s.x + s.bw && pr.y >= s.y && pr.y <= s.y + s.bh) { const ti = this.tokenAt(s, pr.x, pr.y); if (ti >= 0) { hit = { s, ti }; break; } }
+          }
+        }
+        if (gone) { this.projectiles.splice(i, 1); continue; }
+        if (hit) { this.projectiles.splice(i, 1); this.onShot(hit.s, hit.ti); }
+      }
+      this.particles = this.particles.filter(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += (q.g || 0) * dt; q.vx *= 0.98; q.life -= dt; return q.life > 0; });
+      this.smoke = this.smoke.filter(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.96; q.vy = q.vy * 0.96 - 12 * dt; q.r += 18 * dt; q.life -= dt; return q.life > 0; });
+      this.rings = this.rings.filter(q => { q.r += 160 * dt; q.life -= dt; return q.life > 0; });
+      this.beams = this.beams.filter(q => { q.life -= dt; return q.life > 0; });
+      this.floats = this.floats.filter(q => { q.y -= 36 * dt; q.life -= dt; return q.life > 0; });
+      this.shake = Math.max(0, this.shake - 26 * dt);
+      if (this.mob) this.touchAim(dt);
+      this.aim = this.computeAim();
+      if (Engine.isDone(r) && !ui.blocked) this.end();
+    }
+    onShot(s, ti) {
+      const r = this.run, ev = Engine.shoot(r, s, ti), c = this.tokCenter(s, ti), word = Engine.tokText(s.tokens[ti]);
+      if (ev.kind === 'errorHit') {
+        this.burst(c.x, c.y, ['#5fd39a', '#f2c14e', '#ffffff'], 26); this.rings.push({ x: c.x, y: c.y, r: 6, life: 0.5, max: 0.5, c: '242,193,78' });
+        this.addFloat(c.x, c.y - 14, 'Találat! ✓', '#7be3b0'); Sfx.hit();
+        updateHud();
+        openChoose(s, () => this.afterResolve());
+      } else if (ev.kind === 'wrongShot') {
+        this.burst(c.x, c.y, ['#ff7a7a', '#b08a55'], 12); if (!reduceMotion) this.shake = 5;
+        this.addFloat(c.x, c.y - 14, '✗ −' + Engine.C.PEN_SHOT + ' · nem ez a hibás', '#ff9d9d'); Sfx.wrong();
+        say('Téves lövés: „' + word + '” nem a hibás kifejezés. Még ' + ev.left + ' téves lövés engedhető meg ennél a mondatnál.'); updateHud();
+      } else if (ev.kind === 'lost') {
+        this.burst(c.x, c.y, ['#ff7a7a'], 16); Sfx.fail(); updateHud();
+        openChoose(s, () => this.afterResolve(), true);
+      }
+    }
+    // ládából kapott jutalom (véletlen)
+    collect(x, y, how) {
+      const r = this.run, roll = Math.random();
+      let txt;
+      if (roll < 0.20) { r.boost.laser++; txt = '+1 Lézer'; }
+      else if (roll < 0.38) { r.boost.slow++; txt = '+1 Lassítás'; }
+      else if (roll < 0.54) { r.boost.hint++; txt = '+1 Tipp'; }
+      else if (roll < 0.68) { r.boost.double++; txt = '+1 Dupla pont'; }
+      else if (roll < 0.84) { r.boost.fifty++; txt = '+1 50:50 (felezett pontért)'; }
+      else if (Engine.addLife(r)) { txt = '+1 Pajzs'; }
+      else { r.boost.fifty++; txt = '+1 50:50 (felezett pontért)'; }
+      this.burst(x, y, ['#f2c14e', '#ffffff', '#8ab4ff'], 22); this.rings.push({ x, y, r: 8, life: 0.5, max: 0.5, c: '138,180,255' });
+      this.addFloat(clamp(x, 80, this.W - 80), y - 20, '🎁 ' + txt, '#bcd3ff'); Sfx.pickup();
+      say('Ellátmányláda (' + how + '): ' + txt + '.'); updateHud();
+    }
+    useLaser() {
+      const r = this.run; if (!this.active || ui.blocked || !r || r.boost.laser <= 0) return;
+      const a = this.computeAim();
+      if (!a.s) { this.addFloat(this.cannonX, this.cannonY - 80, 'Célozz egy szóra a lézerhez!', '#bcd3ff'); say('A lézerhez előbb célozz egy szóra.'); return; }
+      r.boost.laser--; const m = this.muzzle(), c = this.tokCenter(a.s, a.ti);
+      this.beams.push({ x1: m.x, y1: m.y, x2: c.x, y2: c.y, life: 0.35, max: 0.35 }); this.flash = 0.12; Sfx.laser();
+      updateHud(); this.onShot(a.s, a.ti);
+    }
+    useDouble() {
+      const r = this.run; if (!this.active || ui.blocked || !r || r.boost.double <= 0 || this.doubleT > 0) return;
+      r.boost.double--; this.doubleT = 15; r.pointMult = 2; Sfx.power();
+      this.addFloat(this.W / 2, this.H / 2, '2× PONT – 15 mp', '#f2c14e'); say('Dupla pont 15 másodpercig: a helyes javítás kétszeres pontot ér.'); updateHud();
+    }
+    afterResolve() { updateHud(); if (Engine.isDone(this.run)) this.end(); }
+    end() { if (!this.active) return; this.stop(); finishRun(); }
+    /* ---------- rajzolás ---------- */
+    rr(x, y, w, h, r) { const c = this.ctx; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    draw() {
+      const c = this.ctx, W = this.W, H = this.H;
+      c.setTransform(1, 0, 0, 1, 0, 0); if (this.bg) c.drawImage(this.bg, 0, 0); else { c.fillStyle = '#12141f'; c.fillRect(0, 0, this.cv.width, this.cv.height); }
+      c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      c.save();
+      if (this.shake > 0) c.translate((Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake);
+      if (this.run) this.run.sentences.forEach(s => { if (!s.trail) return; s.trail.forEach((p, i) => { c.fillStyle = 'rgba(242,193,78,' + (0.08 + 0.4 * i / s.trail.length) + ')'; c.beginPath(); c.arc(p.x, p.y, 1.5 + 2 * i / s.trail.length, 0, 6.283); c.fill(); }); });
+      if (this.run) this.run.sentences.forEach(s => this.drawSentence(s));
+      this.crates.forEach(cr => this.drawCrate(cr));
+      this.drawAim();
+      this.beams.forEach(q => { const a = q.life / q.max; c.save(); c.strokeStyle = 'rgba(138,200,255,' + a + ')'; c.lineWidth = 9 * a + 2; c.shadowColor = '#8ab4ff'; c.shadowBlur = 18; c.beginPath(); c.moveTo(q.x1, q.y1); c.lineTo(q.x2, q.y2); c.stroke(); c.strokeStyle = 'rgba(255,255,255,' + a + ')'; c.lineWidth = 2; c.stroke(); c.restore(); });
+      // füst
+      this.smoke.forEach(q => { c.fillStyle = 'rgba(210,205,215,' + (0.32 * q.life / q.max) + ')'; c.beginPath(); c.arc(q.x, q.y, q.r, 0, 6.283); c.fill(); });
+      // lövedékek csóvával
+      this.projectiles.forEach(p => {
+        p.trail.forEach((t, i) => { c.fillStyle = 'rgba(255,190,90,' + (i / p.trail.length * 0.45) + ')'; c.beginPath(); c.arc(t.x, t.y, 2 + i * 0.35, 0, 6.283); c.fill(); });
+        const g = c.createRadialGradient(p.x - 2, p.y - 2, 1, p.x, p.y, 7); g.addColorStop(0, '#fff6d8'); g.addColorStop(0.5, '#f2b54e'); g.addColorStop(1, '#8a5a1e');
+        c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, 6.5, 0, 6.283); c.fill();
+      });
+      this.drawCannon();
+      this.rings.forEach(q => { c.strokeStyle = 'rgba(' + q.c + ',' + (q.life / q.max) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(q.x, q.y, q.r, 0, 6.283); c.stroke(); });
+      this.particles.forEach(q => { c.globalAlpha = clamp(q.life / q.max, 0, 1); c.fillStyle = q.c; c.fillRect(q.x - 2, q.y - 2, 4, 4); }); c.globalAlpha = 1;
+      c.restore();
+      c.font = '700 15px "Segoe UI",system-ui,sans-serif'; c.textAlign = 'center';
+      this.floats.forEach(q => { c.globalAlpha = clamp(q.life, 0, 1); c.fillStyle = '#0c0e18'; c.fillText(q.text, q.x + 1, q.y + 1); c.fillStyle = q.color; c.fillText(q.text, q.x, q.y); }); c.globalAlpha = 1; c.textAlign = 'left';
+      if (this.mob && this.t < 8) { const a = clamp(8 - this.t, 0, 1); c.globalAlpha = a; c.font = '700 13px "Segoe UI",system-ui,sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(10,12,22,.7)'; const tw = Math.min(W - 16, 330); this.rr(W / 2 - tw / 2, this.groundY - 40, tw, 26, 13); c.fill(); c.fillStyle = '#ffe08a'; c.fillText('Húzd az ágyút · koppints a szóra · TŰZ', W / 2, this.groundY - 22); c.textAlign = 'left'; c.globalAlpha = 1; }
+      if (this.slowT > 0) { c.fillStyle = 'rgba(138,180,255,.10)'; c.fillRect(0, 0, W, H); c.fillStyle = '#bcd3ff'; c.font = '700 14px "Segoe UI",system-ui,sans-serif'; c.fillText('LASSÍTÁS ' + Math.ceil(this.slowT) + ' mp', 12, 22); }
+      if (this.doubleT > 0) { c.fillStyle = '#f2c14e'; c.font = '800 16px "Segoe UI",system-ui,sans-serif'; c.fillText('2× PONT ' + Math.ceil(this.doubleT) + ' mp', 12, this.slowT > 0 ? 44 : 22); }
+    }
+    drawAim() {
+      const c = this.ctx, m = this.muzzle(), a = this.aim || { x: m.x, y: 0 };
+      const ex = a.x, ey = a.y;
+      c.save(); c.strokeStyle = (a.s || a.crate) ? 'rgba(255,224,138,.85)' : 'rgba(255,224,138,.35)'; c.lineWidth = (a.s || a.crate) ? 2 : 1.5; c.setLineDash([7, 7]); c.lineDashOffset = -this.t * 40;
+      c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(ex, ey); c.stroke(); c.setLineDash([]);
+      if (a.s) { c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(ex, ey, 3.5, 0, 6.283); c.fill(); }
+      if (a.crate) { c.strokeStyle = '#bcd3ff'; c.lineWidth = 2; c.beginPath(); c.arc(a.crate.x + a.crate.sway, a.crate.y, 26, 0, 6.283); c.stroke(); }
+      c.restore();
+    }
+    drawCrate(cr) {
+      const c = this.ctx, x = cr.x + cr.sway, y = cr.y, tilt = Math.cos(cr.phase) * 0.12;
+      c.save(); c.translate(x, y); c.rotate(tilt);
+      // ejtőernyő
+      c.strokeStyle = 'rgba(240,230,210,.8)'; c.lineWidth = 1;
+      [-14, -5, 5, 14].forEach(o => { c.beginPath(); c.moveTo(o * 0.7, -14); c.lineTo(o * 2.4, -52); c.stroke(); });
+      const stripes = ['#e07a5f', '#f3e9d0', '#e07a5f', '#f3e9d0', '#e07a5f', '#f3e9d0'];
+      for (let i = 0; i < 6; i++) { c.fillStyle = stripes[i]; c.beginPath(); c.moveTo(0, -52); c.arc(0, -52, 38, Math.PI + i * Math.PI / 6, Math.PI + (i + 1) * Math.PI / 6); c.closePath(); c.fill(); }
+      c.strokeStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(0, -52, 38, Math.PI, 0); c.stroke();
+      // láda
+      const g = c.createLinearGradient(-16, -16, 16, 16); g.addColorStop(0, '#c9944e'); g.addColorStop(1, '#7a4f22');
+      c.fillStyle = g; c.fillRect(-16, -16, 32, 30); c.strokeStyle = '#4a2e12'; c.lineWidth = 2; c.strokeRect(-16, -16, 32, 30);
+      c.beginPath(); c.moveTo(-16, -16); c.lineTo(16, 14); c.moveTo(16, -16); c.lineTo(-16, 14); c.stroke();
+      c.fillStyle = '#ffe08a'; c.font = '800 16px "Segoe UI",system-ui,sans-serif'; c.textAlign = 'center'; c.fillText('?', 0, 5); c.textAlign = 'left';
+      c.restore();
+    }
+    drawCannon() {
+      const c = this.ctx, cx = this.cannonX, cy = this.cannonY, p = this.pivot();
+      c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(cx, cy + 20, 44, 7, 0, 0, 6.283); c.fill();
+      // cső (forgatva, visszarúgással)
+      c.save(); c.translate(p.x, p.y); c.rotate(this.angle); c.translate(0, this.recoil * 9);
+      const L = this.barrelLen, g = c.createLinearGradient(-12, 0, 12, 0);
+      g.addColorStop(0, '#6b4a1c'); g.addColorStop(0.35, '#e8c26a'); g.addColorStop(0.6, '#c99a3f'); g.addColorStop(1, '#5a3c14');
+      c.fillStyle = g; c.beginPath(); c.moveTo(-13, 10); c.lineTo(-8, -L); c.lineTo(8, -L); c.lineTo(13, 10); c.closePath(); c.fill();
+      c.fillStyle = '#8a6224'; c.fillRect(-11, -L * 0.45, 22, 5); c.fillRect(-9.5, -L + 6, 19, 4);
+      c.fillStyle = g; c.fillRect(-11, -L - 5, 22, 7);
+      c.fillStyle = '#2a1a08'; c.beginPath(); c.ellipse(0, -L - 5, 7, 2.5, 0, 0, 6.283); c.fill();
+      c.fillStyle = '#c99a3f'; c.beginPath(); c.arc(0, 13, 7, 0, 6.283); c.fill();
+      if (this.flash > 0) { const fg = c.createRadialGradient(0, -L - 14, 2, 0, -L - 14, 26); fg.addColorStop(0, 'rgba(255,250,210,1)'); fg.addColorStop(0.4, 'rgba(255,170,60,.8)'); fg.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = fg; c.beginPath(); c.arc(0, -L - 14, 26, 0, 6.283); c.fill(); }
+      c.restore();
+      // talp (fa)
+      const wg = c.createLinearGradient(0, cy - 16, 0, cy + 10); wg.addColorStop(0, '#9a6a3a'); wg.addColorStop(1, '#5a3a1e');
+      c.fillStyle = wg; c.beginPath(); c.moveTo(cx - 34, cy + 10); c.lineTo(cx + 34, cy + 10); c.lineTo(cx + 20, cy - 14); c.lineTo(cx - 20, cy - 14); c.closePath(); c.fill();
+      c.strokeStyle = '#3a2412'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(p.x, p.y, 5, 0, 6.283); c.fill();
+      // küllős kerekek (gördülnek)
+      [-24, 24].forEach(o => {
+        const wx = cx + o, wy = cy + 9, R = 13;
+        c.fillStyle = '#4a2e16'; c.beginPath(); c.arc(wx, wy, R, 0, 6.283); c.fill();
+        c.strokeStyle = '#d9a94e'; c.lineWidth = 3; c.beginPath(); c.arc(wx, wy, R - 1.5, 0, 6.283); c.stroke();
+        c.strokeStyle = '#b07f35'; c.lineWidth = 1.6;
+        for (let k = 0; k < 6; k++) { const an = this.wheelRot + k * Math.PI / 3; c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx + Math.cos(an) * (R - 2), wy + Math.sin(an) * (R - 2)); c.stroke(); }
+        c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(wx, wy, 3, 0, 6.283); c.fill();
+      });
+    }
+    drawSentence(s) {
+      const c = this.ctx; if (s.y + s.bh < -2) return;
+      const x = s.x, y = s.y, w = s.bw, h = s.bh, roll = 11;
+      // pergamen-tekercs
+      c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 16; c.shadowOffsetY = 6;
+      const pg = c.createLinearGradient(0, y, 0, y + h); pg.addColorStop(0, THEME.card[0]); pg.addColorStop(1, THEME.card[1]);
+      c.fillStyle = pg; c.fillRect(x + roll / 2, y, w - roll, h); c.restore();
+      c.strokeStyle = 'rgba(120,90,40,.35)'; c.lineWidth = 1; c.strokeRect(x + roll / 2, y + 0.5, w - roll, h - 1);
+      [x, x + w - roll].forEach(rx => {
+        const rg = c.createLinearGradient(rx, 0, rx + roll, 0); rg.addColorStop(0, '#8a6630'); rg.addColorStop(0.45, '#e9cf93'); rg.addColorStop(1, '#7a5626');
+        c.fillStyle = rg; this.rr(rx, y - 5, roll, h + 10, 5); c.fill();
+        c.fillStyle = '#5a3c14'; c.fillRect(rx + roll / 2 - 2, y - 9, 4, 4); c.fillRect(rx + roll / 2 - 2, y + h + 5, 4, 4);
+      });
+      if (s.status === 'choosing') { c.strokeStyle = '#f2c14e'; c.lineWidth = 3; c.strokeRect(x + roll / 2 - 2, y - 2, w - roll + 4, h + 4); }
+      c.font = '600 ' + this.fs + 'px "Segoe UI",system-ui,sans-serif'; c.textBaseline = 'alphabetic';
+      const showHint = s.hint && s.hintUntil > this.t;
+      const aimed = this.aim && this.aim.s === s ? this.aim.ti : -1;
+      s.tokens.forEach((t, i) => {
+        const tx = x + s.pad + t.rx, ty = y + s.padY + t.ry, txt = Engine.tokText(t);
+        if (i === aimed) { c.fillStyle = 'rgba(242,193,78,.38)'; this.rr(tx - 2, ty + 2, t.rw - 4, s.lh - 4, 6); c.fill(); c.strokeStyle = '#c9902a'; c.lineWidth = 1.5; c.stroke(); }
+        if (t.shot) { c.fillStyle = 'rgba(255,122,122,.22)'; this.rr(tx - 2, ty + 2, t.rw - 4, s.lh - 4, 6); c.fill(); }
+        c.fillStyle = t.shot ? '#9a8562' : '#2a2118'; c.fillText(txt, tx + 2, ty + s.lh * 0.72);
+        if (t.shot) c.fillRect(tx + 2, ty + s.lh * 0.52, t.rw - 8, 2);
+        if ((showHint || s.status === 'choosing') && t.err) { c.save(); c.setLineDash([5, 4]); c.strokeStyle = s.status === 'choosing' ? '#c0392b' : '#d19a1a'; c.lineWidth = 2.5; this.rr(tx - 2, ty + 2, t.rw - 4, s.lh - 4, 6); c.stroke(); c.restore(); }
+      });
+      if (s.wrongShots > 0) { c.fillStyle = '#8d2f2f'; c.font = '700 12px "Segoe UI",system-ui,sans-serif'; c.fillText('✗'.repeat(s.wrongShots), x + w - roll - 8 - 12 * s.wrongShots, y + h - 4); }
+    }
+  }
+  /* ====================== Nyugodt (olvasó) mód ====================== */
+  const Calm = {
+    active: false,
+    start(r) {
+      this.run = r; this.active = true; $('#cv').hidden = true; $('#calm').hidden = false; this.fill(); this.render(true); updateHud();
+    },
+    stop() { this.active = false; },
+    fill() { while (this.run.spawned < this.run.queue.length && this.run.sentences.length < 2) Engine.spawnNext(this.run); },
+    render(focus) {
+      const r = this.run, box = $('#calm');
+      const kids = [el('p', { class: 'note', style: 'max-width:900px;width:100%;margin:0' }, (isMobile() ? 'Koppints arra a szóra vagy kifejezésre, amelyet hibásnak tartasz. A téves szó lelövése −' : 'Kattints arra a szóra vagy kifejezésre, amelyet hibásnak tartasz (Tab/Shift+Tab a lépkedéshez, Enter vagy Szóköz a kijelöléshez). A téves szó lelövése −'), String(Engine.C.PEN_SHOT), ' pont; mondatonként legfeljebb ', String(Engine.C.MAX_WRONG_SHOTS), ' téves lövés engedhető meg.')];
+      r.sentences.forEach((s) => {
+        const idx = r.queue.findIndex(i => i.id === s.id) + 1;
+        const words = el('div', { class: 'words', role: 'group', 'aria-label': idx + '. mondat szavai' });
+        s.tokens.forEach((t, i) => {
+          const b = el('button', { type: 'button', class: 'word', disabled: t.shot, onclick: () => this.shot(s, i) }, Engine.tokText(t), t.shot ? el('span', { class: 'mk', 'aria-hidden': 'true', text: '✗' }) : null);
+          if (t.shot) b.setAttribute('aria-label', Engine.tokText(t) + ' – már lelőtted (nem a hibás kifejezés)');
+          if (s.hint && t.err) { b.style.outline = '3px dashed #d19a1a'; b.setAttribute('aria-label', Engine.tokText(t) + ' – tipp: ez a gyanús kifejezés'); }
+          words.append(b);
+        });
+        kids.push(el('article', { class: 'card', 'aria-label': idx + '. mondat' }, el('div', { class: 'meta' }, el('span', { text: idx + '. mondat / ' + r.queue.length }), el('span', { class: 'wl', text: 'Téves lövés: ' + s.wrongShots + '/' + Engine.C.MAX_WRONG_SHOTS })), words));
+      });
+      box.replaceChildren(...kids);
+      if (focus) { const f = box.querySelector('.word:not([disabled])'); if (f) f.focus(); }
+    },
+    shot(s, i) {
+      if (performance.now() < (ui.lockUntil || 0)) return; // dupla Enter/Szóköz elleni védelem
+      const r = this.run, word = Engine.tokText(s.tokens[i]), ev = Engine.shoot(r, s, i);
+      if (ev.kind === 'wrongShot') {
+        say('Téves lövés: „' + word + '” nem a hibás kifejezés. Még ' + ev.left + ' téves lövés engedhető meg.'); Sfx.wrong(); updateHud();
+        this.render(false);
+        const card = [...$('#calm').querySelectorAll('.card')].find(c => c.getAttribute('aria-label') === (r.queue.findIndex(q => q.id === s.id) + 1) + '. mondat');
+        if (card) { const btns = [...card.querySelectorAll('.word')]; const nxt = btns.slice(i + 1).find(b => !b.disabled) || btns.find(b => !b.disabled); if (nxt) nxt.focus(); }
+      } else if (ev.kind === 'errorHit') { Sfx.hit(); updateHud(); openChoose(s, () => this.after()); }
+      else if (ev.kind === 'lost') { updateHud(); openChoose(s, () => this.after(), true); }
+    },
+    after() {
+      this.fill(); updateHud();
+      if (Engine.isDone(this.run)) { this.stop(); finishRun(); return; }
+      this.render(true);
+    },
+    fx() {}
+  };
+
+  /* ====================== Boosterek, szünet ====================== */
+  function useSlow() { if (!(game instanceof Arcade) || !run || ui.blocked) return; if (Engine.useSlow(run)) { game.slowT = 8; say('Lassítás: 8 másodpercig lassabban esnek a mondatok.'); updateHud(); } }
+  function useHint() {
+    if (!run || ui.blocked) return;
+    const s = Engine.useHint(run);
+    if (s) {
+      if (game instanceof Arcade) { s.hintUntil = game.t + 5; say('Tipp: a legalsó mondat hibás kifejezése 5 másodpercig kiemelve.'); }
+      else { say('Tipp: a hibás kifejezés kiemelve.'); Calm.render(false); }
+      updateHud();
+    }
+  }
+  function openPause() { if (!run || ui.blocked) return; ui.blocked = true; updateHud(); $('#dlgPause').showModal(); $('#pResume').focus(); }
+
+  /* ====================== Képernyők ====================== */
+  function show(which) {
+    $('#screenStart').hidden = which !== 'start'; $('#screenReport').hidden = which !== 'report'; $('#screenEditor').hidden = which !== 'editor';
+    const g = which === 'game'; $('#hud').hidden = !g; $('#stage').hidden = !g; $('#footerbar').hidden = !g;
+  }
+  function startRun(levelId, onlyIds) {
+    const st = saved.settings;
+    const r = Engine.newRun(BANK, levelId, { n: onlyIds ? 0 : Number(st.n) || 0, onlyIds: onlyIds || null });
+    if (!r.queue.length) { const m = $('#bankMsg'); m.className = 'msg err'; m.textContent = 'Ehhez a szinthez nincs tétel a csomagban.'; return; }
+    if (game && game.stop) game.stop();
+    run = r; curLevel = levelId; curOnly = onlyIds || null; ui.blocked = false;
+    game = st.mode === 'calm' ? Calm : arcade;
+    show('game');
+    $('#helpTxt').textContent = game === Calm
+      ? 'Kattints a hibás szóra, vagy Tab + Enter · Szünet: Esc / gomb · Tipp: 2'
+      : 'Ágyú mozgatása: A / D vagy ← / → (+Shift) · Célzás: egér (vagy Q / E, W = egyenesen fel) · Tűz: kattintás vagy Szóköz · Lassítás: 1 · Tipp: 2 · Lézer: 3 · 2× pont: 4 · Szünet: P / Esc';
+    $('#touch').style.display = ''; if (game === Calm) $('#touch').style.display = 'none';
+    updateHud();
+    say(levelById(levelId).title + ' elindult.');
+    // az elrendezés a megjelenítés után mérhető
+    requestAnimationFrame(() => { game.start(run); updateHud(); });
+  }
+  function finishRun() {
+    Engine.finalize(run);
+    const sm = Engine.summary(run);
+    // mentés: ismétlési lista és legjobb pont
+    if (!ui.playtest) {
+      const ml = Array.isArray(saved.missed[BANK.id]) ? saved.missed[BANK.id] : (saved.missed[BANK.id] = []);
+      run.results.forEach(s => { const i = ml.indexOf(s.id); if (s.result === 'corrected') { if (i >= 0) ml.splice(i, 1); } else if (s.result !== 'unplayed') { if (i < 0) ml.push(s.id); } });
+      if (!curOnly) { const k = bestKey(curLevel); if (!(saved.best[k] >= sm.score)) { saved.best[k] = sm.score; saved.bestAcc[k] = sm.contentAcc; } }
+      persist();
+    }
+    renderReport(sm); show('report'); window.scrollTo(0, 0);
+    const h = $('#repTitle'); if (h) { h.tabIndex = -1; h.focus(); }
+    say('A kör véget ért. Tartalmi pontosság: ' + sm.contentAcc + ' százalék, pontszám: ' + sm.score + '.');
+  }
+  function renderReport(sm) {
+    const L = levelById(curLevel), body = $('#reportBody'), levels = BANK.levels.map(l => l.id).sort((a, b) => a - b);
+    const next = levels.find(id => id > curLevel);
+    const kids = [];
+    kids.push(el('h1', { id: 'repTitle', text: (curOnly ? 'Ismétlés – ' : '') + (sm.livesLeft <= 0 ? 'Elfogytak a pajzsok' : (sm.passed ? 'Kör teljesítve' : 'Még gyakorolj')) }));
+    kids.push(el('p', { class: 'lead', text: curOnly ? 'Tévesztett tételek ismétlése' : L.title }));
+    const kp = (v, l) => el('div', { class: 'kpi' }, el('b', { text: String(v) }), el('span', { text: l }));
+    kids.push(el('div', { class: 'kpis' },
+      kp(sm.contentAcc + '%', 'Tartalmi pontosság (' + sm.corrected + '/' + sm.total + ' mondat helyesen kijavítva)'),
+      kp(sm.findAcc == null ? '–' : sm.findAcc + '%', 'Hibakeresési pontosság (a szóra leadott lövések közül a hibás szóra mentek)'),
+      kp(sm.score, 'Pontszám' + (curOnly || ui.playtest ? '' : ' (legjobb: ' + (saved.best[bestKey(curLevel)] || 0) + ')')),
+      kp(sm.maxCombo + '×', 'Leghosszabb kombó')));
+    kids.push(el('p', { class: 'msg', text: 'A „teljesítve” feltétele: legalább ' + (run.passPct || Engine.C.PASS_PCT) + '% tartalmi pontosság és legalább egy megmaradt pajzs. A pontszám a tudást jutalmazza: magasságbónusz nincs, a próbálgatás pontlevonással jár.' }));
+    const row = el('div', { class: 'row' });
+    if (ui.playtest) {
+      row.append(el('button', { class: 'btn primary', type: 'button', onclick: () => toMenu() }, 'Vissza a szerkesztőbe'));
+      kids.push(row);
+    } else {
+    if (!curOnly && next != null) row.append(el('button', { class: 'btn' + (sm.passed ? ' primary' : ''), type: 'button', onclick: () => startRun(next) }, 'Következő szint'));
+    row.append(el('button', { class: 'btn' + (!sm.passed || next == null || curOnly ? ' primary' : ''), type: 'button', onclick: () => startRun(curLevel, curOnly) }, curOnly ? 'Újra ugyanezek a tételek' : 'Szint újra'));
+    const bad = run.results.filter(s => s.result !== 'corrected' && s.result !== 'unplayed').map(s => s.id);
+    if (bad.length) row.append(el('button', { class: 'btn', type: 'button', onclick: () => { curLevel = run.levelId; startRun(run.levelId, bad); } }, 'Tévesztett tételek gyakorlása (' + bad.length + ')'));
+    row.append(el('button', { class: 'btn', type: 'button', onclick: () => exportCsv() }, 'Eredmények letöltése (CSV)'));
+    row.append(el('button', { class: 'btn', type: 'button', onclick: () => toMenu() }, 'Főmenü'));
+    kids.push(row);
+    }
+    kids.push(el('h2', { text: 'A kör mondatai és a javítókulcs' }));
+    run.results.forEach((s) => {
+      const err = s.tokens.find(t => t.err);
+      const full = el('div');
+      s.tokens.forEach((t, i) => { if (i) full.append(' '); if (t.err) { full.append(el('s', { text: Engine.tokText(t) }), ' → ', el('span', { class: 'fix', text: Engine.tokText(t, s.item.right) })); } else full.append(t.t); });
+      kids.push(el('article', { class: 'item ' + s.result },
+        el('div', { class: 'st ' + s.result, text: (s.result === 'corrected' ? '✓ ' : s.result === 'unplayed' ? '– ' : '✗ ') + RESULT_TXT[s.result] + (s.wrongShots ? ' · téves lövés: ' + s.wrongShots : '') + (s.wrongChoices ? ' · téves javítás: ' + s.wrongChoices : '') + ' · hibatípus: ' + s.item.type }),
+        full,
+        el('div', { text: s.item.expl }),
+        el('div', { class: 'src', text: 'Forrás: ' + s.item.src })));
+    });
+    body.replaceChildren(...kids);
+  }
+  function exportCsv() {
+    const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const head = ['Szint', 'Tétel', 'Hibatípus', 'Eredmény', 'Téves lövés', 'Téves javítás', 'Hibás mondat', 'Helyes javítás', 'Forrás'];
+    const rows = run.results.map(s => [levelById(s.item.level).title, s.id, s.item.type, RESULT_TXT[s.result], s.wrongShots, s.wrongChoices, s.item.text.replace(/[«»]/g, '"'), s.item.right, s.item.src].map(esc).join(';'));
+    download(BANK.id + '-eredmeny.csv', '﻿' + [head.map(esc).join(';'), ...rows].join('\r\n'), 'text/csv;charset=utf-8');
+  }
+  function download(name, text, type) {
+    const a = el('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function toMenu() { if (game && game.stop) game.stop(); run = null; if (ui.playtest) { Editor.endPlaytest(); return; } show('start'); renderStart(); const h = $('#h1'); h.tabIndex = -1; h.focus(); }
+
+  /* ====================== Kezdőképernyő ====================== */
+  function renderStart() {
+    const st = saved.settings;
+    updateRotHint();
+    // korszakválasztó
+    const pk = $('#packList'); pk.replaceChildren();
+    allPacks().forEach(p => {
+      const th = resolveTheme(p.theme), inp = el('input', { type: 'radio', name: 'pack', value: p.id }); inp.checked = p === BANK;
+      const card = el('label', { class: 'pkcard' + (inp.checked ? ' sel' : ''), style: 'background:linear-gradient(180deg,' + th.sky[0] + ' 0%,' + th.sky[1] + ' 45%,' + th.sky[3] + ' 130%)' }, inp,
+        el('span', { class: 't', text: p.shortTitle }),
+        el('span', { class: 's', text: p.items.length + ' tétel · ' + p.levels.length + ' szint' + (isBuiltin(p) ? '' : ' · saját') }));
+      inp.addEventListener('change', () => { selectPack(p.id); persist(); renderStart(); const c = $('#packList input:checked'); if (c) c.focus(); });
+      pk.append(card);
+    });
+    $('#packSec').hidden = false;
+    $('#h1').textContent = BANK.shortTitle; $('#h1sub').textContent = BANK.subtitle || 'Történelmi Ágyús Játék';
+    const lead = $('#startLead');
+    lead.replaceChildren('Felülről mondatok ereszkednek, mindegyikben egyetlen ', el('b', { text: 'hibás kifejezés' }), '. Találd el az ágyúval, mielőtt a mondat leér a földre, majd válaszd ki a helyes javítást.' + (BANK.lead ? ' ' + BANK.lead : '') + (BANK.source ? ' A tételek forrása: ' + BANK.source + '.' : ''));
+    const HOW_MOB = [
+      'Húzd az ujjadat balra-jobbra a játéktéren vagy az alsó húzósávon: az ágyú követi. A cső magától a legalsó mondat felé fordul; a célzott szó kiemelve látszik.',
+      'Koppints a gyanús szóra, hogy az ágyú arra célozzon, majd nyomd meg a TŰZ gombot. Utána válaszd ki a helyes javítást négy lehetőség közül; a kör végén javítókulcs jelenik meg.',
+      'Kapd el az ejtőernyős ládákat (gurítsd alájuk az ágyút) vagy koppints rájuk és lődd le őket. Az alsó gombsorral Lassítást, Tippet, Lézert és 2× pontot aktiválhatsz.'
+    ];
+    document.querySelectorAll('.howto .hcard p, #arcadeTxt').forEach((p, i) => {
+      if (p.dataset.desk == null) p.dataset.desk = p.innerHTML;
+      if (!isMobile()) p.innerHTML = p.dataset.desk;
+      else p.textContent = p.id === 'arcadeTxt' ? 'A mondatok lefelé esnek. Húzd az ágyút, koppints a hibásnak vélt szóra, majd nyomd meg a TŰZ gombot; utána válaszd ki a helyes javítást. Állva és fekve is játszható.' : HOW_MOB[i];
+    });
+    const lv = $('#levelList'); lv.replaceChildren();
+    if (!BANK.levels.some(l => l.id === st.level)) st.level = BANK.levels[0].id;
+    const baseFall = Engine.CURVE[0].fall;
+    $('#lvTitle').textContent = BANK.levels.length + (BANK.levels.length === 1 ? ' szint' : ' egyre gyorsuló szint');
+    let top = null;
+    BANK.levels.forEach(l => {
+      const n = BANK.items.filter(i => i.level === l.id).length;
+      const bs = saved.best[bestKey(l.id)], ba = saved.bestAcc[bestKey(l.id)];
+      if (bs > 0 && (!top || bs > top.s)) top = { s: bs, a: ba };
+      const inp = el('input', { type: 'radio', name: 'level', value: l.id }); inp.checked = l.id === st.level;
+      const card = el('label', { class: 'lvcard' + (inp.checked ? ' sel' : '') }, inp,
+        el('span', { class: 't', text: l.title }),
+        el('span', { class: 'era', text: (l.era || '') + (l.era && l.book ? ' · ' : '') + (l.book || '') }),
+        el('span', { class: 'sub', text: (l.subtitle || '') }),
+        el('span', { class: 'ft' },
+          el('span', { text: 'Sebesség: ' + Math.round(Engine.params(BANK, l.id).fall / baseFall * 100) + '%' }),
+          el('span', { text: n + ' tétel' }),
+          el('span', { class: 'rc', text: bs > 0 ? 'Rekord: ' + bs + ' pont' + (ba != null ? ' · ' + ba + '%' : '') : 'Még nincs rekord' })));
+      inp.addEventListener('change', () => { st.level = l.id; persist(); lv.querySelectorAll('.lvcard').forEach(c => c.classList.toggle('sel', c.querySelector('input').checked)); });
+      lv.append(card);
+    });
+    $('#recLine').textContent = top ? 'Legjobb: ' + top.s + ' pont' + (top.a != null ? ' · ' + top.a + '% pontosság' : '') : '';
+    document.querySelectorAll('input[name=mode]').forEach(i => { i.checked = i.value === st.mode; });
+    $('#speed').value = st.speed; $('#speedVal').textContent = Number(st.speed).toFixed(1) + '×';
+    $('#speedRow').hidden = st.mode === 'calm';
+    $('#nSent').value = String(st.n);
+    const valid = getMissed();
+    $('#repN').textContent = String(valid.length); $('#bRepeat').disabled = valid.length === 0;
+    const per = BANK.levels.map(l => BANK.items.filter(i => i.level === l.id).length).join(' + ');
+    $('#bankInfo').textContent = 'Aktuális csomag: ' + BANK.title + ' – ' + BANK.items.length + ' tétel (' + per + ')' + (isBuiltin(BANK) ? ', beépített.' : ', saját csomag.');
+    $('#bReset').disabled = isBuiltin(BANK);
+    const w = Engine.packWarnings(BANK); $('#bankWarn').textContent = w.length ? 'Figyelmeztetés: ' + w.join(' ') : '';
+  }
+  // Forgatási tipp: telefonon, álló helyzetben, ágyús módnál ajánlja a fekvő helyzetet (elrejthető; fekvő helyzetben magától eltűnik)
+  let rotHintClosed = false;
+  function updateRotHint() {
+    const h = $('#rotHint'); if (!h) return;
+    h.hidden = rotHintClosed || !(isMobile() && innerHeight > innerWidth && saved.settings.mode !== 'calm');
+  }
+  function bindStart() {
+    const st = saved.settings;
+    document.querySelectorAll('input[name=mode]').forEach(i => i.addEventListener('change', () => { st.mode = i.value; $('#speedRow').hidden = st.mode === 'calm'; persist(); updateRotHint(); }));
+    $('#rotX').addEventListener('click', () => { rotHintClosed = true; updateRotHint(); });
+    $('#speed').addEventListener('input', (e) => { st.speed = Number(e.target.value); $('#speedVal').textContent = st.speed.toFixed(1) + '×'; persist(); });
+    $('#nSent').addEventListener('change', (e) => { st.n = Number(e.target.value); persist(); });
+    $('#bStart').addEventListener('click', () => { Sfx.ensure(); startRun(Number(st.level)); });
+    $('#bRepeat').addEventListener('click', () => { const ids = getMissed(); if (!ids.length) return; const first = BANK.items.find(i => i.id === ids[0]); startRun(first.level, ids); });
+    $('#bRules').addEventListener('click', openRules);
+    $('#bLoad').addEventListener('click', () => $('#fileIn').click());
+    $('#fileIn').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const msg = $('#bankMsg');
+        try {
+          const b = JSON.parse(String(rd.result)); const errs = Engine.validateBank(b);
+          if (errs.length) { msg.className = 'msg err'; msg.textContent = 'A csomag hibás (' + errs.length + ' probléma). Első hibák: ' + errs.slice(0, 5).join(' | '); return; }
+          const r = addCustomPack(b); selectPack(b.id); persist(); renderStart(); msg.className = 'msg ok'; msg.textContent = 'Betöltve: ' + f.name + ' – ' + b.items.length + ' tétel' + r.note + '.';
+        } catch (err) { msg.className = 'msg err'; msg.textContent = 'A fájl nem olvasható JSON: ' + err.message; }
+        $('#fileIn').value = '';
+      };
+      rd.readAsText(f, 'utf-8');
+    });
+    $('#bDl').addEventListener('click', () => download(BANK.id + '.json', packJson(BANK), 'application/json'));
+    $('#bReset').addEventListener('click', () => {
+      if (isBuiltin(BANK)) return;
+      if (!confirm('Biztosan törlöd a(z) „' + BANK.title + '” saját csomagot ebből a böngészőből? (Előtte érdemes letölteni JSON-ként.)')) return;
+      const id = BANK.id; customPacks = customPacks.filter(p => p.id !== id); saved.packs = customPacks; delete saved.missed[id];
+      Object.keys(saved.best).filter(k => k.startsWith(id + ':')).forEach(k => { delete saved.best[k]; delete saved.bestAcc[k]; });
+      selectPack(PACKS_EMBEDDED[0].id); persist(); renderStart(); $('#bankMsg').className = 'msg ok'; $('#bankMsg').textContent = 'A saját csomag törölve.';
+    });
+    $('#bEdit').addEventListener('click', () => Editor.open(BANK));
+    $('#bNew').addEventListener('click', () => Editor.open(null));
+  }
+  function openRules() {
+    const C = Engine.C, d = $('#dlgRules'), rl = Engine.rulesOf(BANK);
+    $('#rulesBody').replaceChildren(
+      el('h2', { id: 'rTitle', text: 'Szabályok' }),
+      el('p', { text: 'Minden mondatban egyetlen kifejezés tárgyi hibás. A feladat: 1) megtalálni és lelőni a hibás kifejezést; 2) kiválasztani a helyes javítást négy lehetőség közül.' }),
+      el('ul', {},
+        isMobile() ? el('li', { text: 'Telefonon: az ágyút az ujjad húzásával (a játéktéren vagy az alsó húzósávon) mozgathatod. A cső automatikusan a legalsó mondat felé fordul; egy szóra koppintva arra célozhatsz. A TŰZ gomb lő. Az alsó gombsor (fekvő helyzetben a felső sáv) a boostereket tartalmazza.' }) : null,
+        el('li', { text: 'Téves lövés (nem a hibás kifejezés): −' + C.PEN_SHOT + ' pont, a kombó megszakad. Egy mondatnál ' + C.MAX_WRONG_SHOTS + ' téves lövés után a mondat elvész (nincs pont, de a javítókulcsban látható).' }),
+        el('li', { text: 'Helyes javítás: ' + C.BASE + ' pont × kombó (legfeljebb ' + C.COMBO_MAX + '×); +' + C.FIRST_BONUS + ' alappont, ha a mondatnál nem volt téves lövés és téves javítás. Téves javítás: −' + C.PEN_CHOICE + ' pont; mondatonként ' + C.MAX_WRONG_CHOICES + ' kísérlet van.' }),
+        el('li', { text: 'Ágyús módban az ágyú balra-jobbra gurul (A/D vagy nyilak, érintésen húzással), a csövet az egérrel (érintésen koppintással) vagy a Q/E billentyűkkel lehet célra fordítani; a célzóvonal kiemeli a célzott szót. Kattintás vagy Szóköz: tűz.' }),
+        el('li', { text: 'Ha egy mondat leér, elveszítesz egy pajzsot (összesen ' + rl.lives + '). A javítás kiválasztása közben a játék áll, ezért a javítás nem reflexpróba. Magasságbónus nincs: a gyors, de olvasatlan lövés nem jár előnnyel.' }),
+        el('li', { text: 'Boosterek (kezdéskor): Lassítás ×1 (8 mp), Tipp ×2 (kiemeli a hibás kifejezést), Lézer ×1 (azonnal eltalálja a célzott szót, takarástól függetlenül). A Lassítás, a Lézer és a 2× pont csak ágyús módban van.' }),
+        el('li', { text: '50:50 (két rossz válasz kiesik): kezdéskor nincs, csak megszerezve használható. Szerezhető ellátmányládából (ágyús mód) és ' + C.STREAK_FOR_FIFTY + ' hibátlan mondatért egymás után (mindkét módban; egyszerre legfeljebb 1 tartalék). Aki használja, az adott mondatért felezett alappontot kap (' + C.BASE_FIFTY + ' a ' + C.BASE + ' helyett), hibátlan bónusz nélkül.' }),
+        el('li', { text: 'Ejtőernyős ellátmányláda: ágyús módban időnként leereszkedik egy láda. Ha az ágyúval alá gurulsz és elkapod, vagy lelövöd, véletlen jutalmat ad: Lézer, Lassítás, Tipp, 2× pont (15 mp-ig dupla pont a helyes javításért), 50:50 (felezett pontért) vagy +1 Pajzs (ha teli, 50:50).' }),
+        el('li', { text: 'A kör végén tartalmi pontosság (a helyesen kijavított mondatok aránya), hibakeresési pontosság és javítókulcs jelenik meg forrásmegjelöléssel; a „teljesítve” feltétele legalább ' + rl.passPct + '% tartalmi pontosság és egy megmaradt pajzs. A tévesztett tételek automatikusan az ismétlési listára kerülnek.' }),
+        el('li', { text: 'Mentés: a beállítások, a rekordok, az ismétlési lista és a saját csomagok ebben a böngészőben maradnak meg (ha a böngésző engedi). A hang a felső sávban kikapcsolható.' })),
+      el('p', { class: 'note', text: 'A tételek a csomag forrásának megfogalmazását követik; vitás esetben a forrásmegjelölés és a tanári útmutató ellenőrizendő állításai az irányadók.' }),
+      el('div', { class: 'dlgbtns' }, el('button', { class: 'btn primary', type: 'button', onclick: () => d.close() }, 'Bezárás')));
+    d.showModal();
+  }
+
+    /* ====================== Csomag-szerkesztő ======================
+     Egy korszakcsomag (tételek, szintek, téma, szabályok) szerkesztése a játékon belül, kód nélkül.
+     A munka vázlatként automatikusan megmarad a böngészőben; mentéskor a csomag ellenőrzése lefut. */
+  const Editor = (() => {
+    let dirty = false, draft = null, sel = null, filt = 'all', query = '', origId = null, keep = null, saveTimer = 0, notice = '';
+    const body = () => $('#editorBody');
+    const TYPES = ['évszám', 'szám', 'személy', 'fogalom', 'intézmény', 'ok-okozat', 'esemény'];
+    const clone = (o) => JSON.parse(JSON.stringify(o));
+    const levelSet = () => new Set(draft.levels.map(l => l.id));
+    const cur = () => draft.items.find(i => i.id === sel) || null;
+    const itemErrs = (it) => Engine.validateItem(it, levelSet());
+    const blank = () => ({ format: 'agyus-jatek-csomag', formatVersion: 2, id: 'uj-csomag', title: 'Új korszakcsomag', shortTitle: 'Új korszak', subtitle: 'Történelmi Ágyús Játék', source: '', theme: { preset: 'semleges' }, rules: { lives: 3, passPct: 60 }, levels: [{ id: 1, title: '1. szint: ', subtitle: '', era: '', book: '', difficulty: 1 }], items: [] });
+    const uniqueId = (base) => { let id = base, n = 2; while (allPacks().some(p => p.id === id)) id = base + '-' + (n++); return id; };
+
+    function open(pack) {
+      if (pack) {
+        draft = clone(pack); origId = pack.id; notice = '';
+        if (isBuiltin(pack)) { draft.id = uniqueId(Engine.slug(pack.id + '-sajat')); draft.title = pack.title + ' (saját)'; draft.shortTitle = pack.shortTitle + ' (saját)'; notice = 'A beépített csomag másolatát szerkeszted; az eredeti változatlan marad.'; origId = null; }
+      } else { draft = blank(); origId = null; draft.id = uniqueId('uj-csomag'); notice = ''; }
+      draft.rules = Object.assign({ lives: 3, passPct: 60 }, draft.rules || {});
+      draft.theme = (draft.theme && typeof draft.theme === 'object') ? draft.theme : { preset: THEME_FALLBACK };
+      dirty = false;
+      sel = draft.items.length ? draft.items[0].id : null; filt = 'all'; query = '';
+      const dr = saved.drafts && saved.drafts[origId || '_uj'];
+      show('editor'); render();
+      if (dr && dr.draft) offerDraft(dr);
+      const h = $('#edTitle'); if (h) { h.tabIndex = -1; h.focus(); }
+      window.scrollTo(0, 0); const sc = $('#screenEditor'); if (sc) sc.scrollTop = 0;
+    }
+    function offerDraft(dr) {
+      const box = $('#edNotice'); if (!box) return;
+      box.replaceChildren('Van korábbi, mentetlen vázlat ehhez a csomaghoz. ',
+        el('button', { class: 'btn small', type: 'button', onclick: () => { draft = clone(dr.draft); sel = draft.items.length ? draft.items[0].id : null; filt = 'all'; query = ''; render(); dirty = true; setNotice('A vázlat betöltve.'); } }, 'Vázlat betöltése'), ' ',
+        el('button', { class: 'btn small', type: 'button', onclick: () => { delete saved.drafts[origId || '_uj']; persist(); box.textContent = ''; } }, 'Vázlat eldobása'));
+    }
+    const setNotice = (t) => { notice = t; const b = $('#edNotice'); if (b) b.textContent = t; };
+    function touch() {
+      dirty = true; clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { saved.drafts[origId || '_uj'] = { draft: clone(draft), at: Date.now() }; persist(); }, 500);
+      refreshStatus(); renderList(); refreshPreview(); refreshItemErrs(); drawThemePrev();
+    }
+    const field = (label, input, hint) => el('label', {}, label, input, hint ? el('small', { text: hint }) : null);
+    function textInput(label, get, set, o = {}) {
+      const i = el(o.area ? 'textarea' : 'input', Object.assign({ id: o.id }, o.area ? { rows: o.rows || 3 } : { type: o.type || 'text' }, o.attrs || {}));
+      i.value = get(); i.addEventListener('input', () => { set(i.value); touch(); });
+      return field(label, i, o.hint);
+    }
+
+    /* ---------- fő felépítés ---------- */
+    function render() {
+      const d = draft;
+      const kids = [];
+      kids.push(el('h1', { id: 'edTitle', text: 'Csomag-szerkesztő' }));
+      kids.push(el('p', { class: 'lead', text: 'Korszakcsomag készítése és szerkesztése: tételek, szintek, háttér és szabályok. A munka vázlatként automatikusan megmarad ebben a böngészőben; a „Mentés és használat” gomb ellenőrzi a csomagot, és felveszi a korszakválasztóba.' }));
+      kids.push(el('div', { class: 'edstat' },
+        el('div', { id: 'edStat', class: 'msg', role: 'status' }),
+        el('div', { class: 'edrow' },
+          el('button', { class: 'btn primary', id: 'edSave', type: 'button', onclick: save }, 'Mentés és használat'),
+          el('button', { class: 'btn', id: 'edDl', type: 'button', onclick: () => download(Engine.slug(d.id) + '.json', packJson(cleaned()), 'application/json') }, 'Letöltés (JSON)'),
+          el('button', { class: 'btn', id: 'edExit', type: 'button', onclick: exit }, 'Kilépés'))));
+      kids.push(el('div', { id: 'edNotice', class: 'msg', role: 'status', text: notice }));
+
+      // csomag adatai
+      const themeSel = el('select', { id: 'edPreset' }, ...Object.keys(THEMES).map(k => el('option', { value: k, text: THEMES[k].label })));
+      themeSel.value = THEMES[d.theme.preset] ? d.theme.preset : THEME_FALLBACK;
+      themeSel.addEventListener('change', () => { d.theme = { preset: themeSel.value }; render2Colors(); touch(); });
+      const cv = el('canvas', { id: 'edThemePrev', width: 480, height: 150, 'aria-label': 'A kiválasztott háttér előnézete', role: 'img', style: 'width:100%;max-width:480px;border-radius:10px;border:1px solid var(--line)' });
+      kids.push(el('fieldset', {}, el('legend', { text: 'A csomag adatai' }),
+        el('div', { class: 'edgrid' },
+          textInput('Cím', () => d.title, v => { d.title = v; }, { id: 'edT' }),
+          textInput('Rövid cím (a korszakválasztón)', () => d.shortTitle || '', v => { d.shortTitle = v; }, { id: 'edShort' }),
+          textInput('Alcím', () => d.subtitle || '', v => { d.subtitle = v; }),
+          textInput('Azonosító (kisbetű, szám, kötőjel)', () => d.id, v => { d.id = v.trim(); }, { id: 'edId', hint: 'A mentett eredmények és az ismétlési lista ehhez kötődnek.' }),
+          textInput('Forrás (a kezdőképernyőn jelenik meg)', () => d.source || '', v => { d.source = v; }, { id: 'edSource' }),
+          textInput('Bevezető mondat (nem kötelező)', () => d.lead || '', v => { if (v.trim()) d.lead = v; else delete d.lead; }),
+          field('Pajzsok száma (1–5)', el('input', { type: 'number', min: 1, max: 5, id: 'edLives', value: d.rules.lives, oninput: (e) => { d.rules.lives = Math.round(Number(e.target.value)) || 3; touch(); } })),
+          field('Teljesítéshez szükséges tartalmi pontosság, % (30–100)', el('input', { type: 'number', min: 30, max: 100, id: 'edPass', value: d.rules.passPct, oninput: (e) => { d.rules.passPct = Math.round(Number(e.target.value)) || 60; touch(); } }))),
+        el('div', { class: 'edgrid', style: 'margin-top:10px' },
+          field('Háttér (téma)', themeSel),
+          el('div', {}, cv)),
+        el('details', { style: 'margin-top:8px' }, el('summary', { text: 'Haladó: egyedi színek' }),
+          el('div', { id: 'edColors', class: 'edgrid', style: 'margin-top:8px' }))));
+
+      // szintek
+      const lvBox = el('div', { id: 'edLevels' });
+      kids.push(el('fieldset', {}, el('legend', { text: 'Szintek (legfeljebb ' + Engine.MAX_LEVELS + ')' }), lvBox,
+        el('div', { class: 'edrow', style: 'margin-top:8px' }, el('button', { class: 'btn small', id: 'edAddLevel', type: 'button', onclick: addLevel }, 'Új szint'))));
+
+      // tételek
+      kids.push(el('fieldset', {}, el('legend', { text: 'Tételek' }),
+        el('div', { class: 'edrow' },
+          el('label', { class: 'edrow' }, 'Szint: ', el('select', { id: 'edFilt', onchange: (e) => { filt = e.target.value === 'all' ? 'all' : Number(e.target.value); renderList(); } })),
+          el('label', { class: 'edrow' }, 'Keresés: ', el('input', { id: 'edQ', type: 'search', value: query, style: 'min-height:38px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px', oninput: (e) => { query = e.target.value; renderList(); } })),
+          el('button', { class: 'btn small', id: 'edAddItem', type: 'button', onclick: addItem }, 'Új tétel'),
+          el('span', { id: 'edCount', class: 'note' })),
+        el('div', { id: 'edList', class: 'editems', role: 'group', 'aria-label': 'A csomag tételei' })));
+      kids.push(el('div', { id: 'edItem' }));
+      body().replaceChildren(...kids);
+      render2Colors(); renderLevels(); fillFilter(); renderList(); renderItem(); refreshStatus(); drawThemePrev();
+    }
+    // egyedi színek mezői
+    function colorInput(label, get, set) { const i = el('input', { type: 'color', value: get() }); i.addEventListener('input', () => { set(i.value); touch(); }); return field(label, i); }
+    function render2Colors() {
+      const box = $('#edColors'); if (!box) return;
+      const th = resolveTheme(draft.theme), t = draft.theme;
+      const setArr = (name, idx, v, n) => { const base = resolveTheme(draft.theme)[name].slice(); base[idx] = v; t[name] = base; };
+      box.replaceChildren(
+        ...['Égbolt – felül', 'Égbolt – közép', 'Égbolt – lent', 'Horizont'].map((l, i) => colorInput(l, () => th.sky[i], v => setArr('sky', i, v))),
+        colorInput('Talaj – felül', () => th.ground[0], v => setArr('ground', 0, v)),
+        colorInput('Talaj – alul', () => th.ground[1], v => setArr('ground', 1, v)),
+        colorInput('Kiemelő szín', () => th.accent, v => { t.accent = v; }),
+        el('div', {}, el('button', { class: 'btn small', type: 'button', onclick: () => { draft.theme = { preset: draft.theme.preset }; render2Colors(); touch(); } }, 'Színek alaphelyzetbe')));
+    }
+    function drawThemePrev() {
+      const cv = $('#edThemePrev'); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      try { paintBackground(c, W, H, Math.round(H * 0.74), 0.6, resolveTheme(draft.theme)); } catch (e) { c.clearRect(0, 0, W, H); }
+    }
+
+    /* ---------- szintek ---------- */
+    function renderLevels() {
+      const box = $('#edLevels'); const d = draft;
+      box.replaceChildren(...d.levels.map((l, idx) => {
+        const used = d.items.some(i => i.level === l.id);
+        const dif = el('select', { 'aria-label': 'Nehézség' }, ...Engine.CURVE.map((c, k) => el('option', { value: k + 1, text: (k + 1) + ' – ' + Math.round(c.fall / Engine.CURVE[0].fall * 100) + '%' })));
+        dif.value = String(Engine.difficultyOf(d, l.id)); dif.addEventListener('change', () => { l.difficulty = Number(dif.value); touch(); });
+        const inp = (lab, k, ph) => { const i = el('input', { type: 'text', value: l[k] || '', placeholder: ph || '' }); i.addEventListener('input', () => { if (k === 'title' || i.value.trim()) l[k] = i.value; else delete l[k]; touch(); fillFilter(true); }); return el('label', {}, lab, i); };
+        return el('div', { class: 'edlv', role: 'group', 'aria-label': (idx + 1) + '. szint' },
+          inp('Szint címe', 'title'), inp('Alcím', 'subtitle'), inp('Időszak', 'era', 'pl. Kr. e. 8–5. sz.'), inp('Forrás (pl. oldalszám)', 'book'),
+          el('label', {}, 'Nehézség (sebesség)', dif),
+          el('button', { class: 'btn small', type: 'button', disabled: used || d.levels.length < 2, title: used ? 'Előbb töröld vagy helyezd át a szint tételeit.' : 'Szint törlése', onclick: () => { d.levels.splice(idx, 1); renderLevels(); fillFilter(); touch(); } }, 'Törlés'));
+      }));
+      $('#edAddLevel').disabled = d.levels.length >= Engine.MAX_LEVELS;
+    }
+    function addLevel() {
+      const d = draft; if (d.levels.length >= Engine.MAX_LEVELS) return;
+      const id = Math.max(0, ...d.levels.map(l => l.id)) + 1;
+      d.levels.push({ id, title: (d.levels.length + 1) + '. szint: ', subtitle: '', era: '', book: '', difficulty: Math.min(Engine.CURVE.length, d.levels.length + 1) });
+      renderLevels(); fillFilter(); touch();
+    }
+
+    /* ---------- tételek listája ---------- */
+    function fillFilter(keepVal) {
+      const f = $('#edFilt'); if (!f) return; const v = keepVal ? f.value : String(filt);
+      f.replaceChildren(el('option', { value: 'all', text: 'Összes' }), ...draft.levels.map(l => el('option', { value: l.id, text: l.title || ('Szint ' + l.id) })));
+      f.value = [...f.options].some(o => o.value === v) ? v : 'all'; filt = f.value === 'all' ? 'all' : Number(f.value);
+      const lv = $('#edItem select#edLevel'); if (lv) fillLevelSel(lv);
+    }
+    function visibleItems() {
+      const q = query.trim().toLowerCase();
+      return draft.items.filter(i => (filt === 'all' || i.level === filt) && (!q || (i.id + ' ' + (i.text || '') + ' ' + (i.right || '') + ' ' + (i.type || '')).toLowerCase().includes(q)));
+    }
+    function renderList() {
+      const box = $('#edList'); if (!box) return; const top = box.scrollTop, ls = levelSet(), vis = visibleItems();
+      box.replaceChildren(...vis.map(it => {
+        const bad = Engine.validateItem(it, ls).length > 0;
+        const b = el('button', { type: 'button', 'aria-current': it.id === sel ? 'true' : null, class: it.id === sel ? 'cur' : '', onclick: () => { sel = it.id; renderList(); renderItem(); const f = $('#edItem'); if (f) f.scrollIntoView({ block: 'nearest' }); } },
+          el('span', { class: 'id', text: it.id }), el('span', { class: 'ty', text: it.type || '–' }),
+          el('span', { class: 'tx', text: String(it.text || '(üres mondat)').replace(/[«»]/g, '“') }),
+          el('span', { class: bad ? 'bad' : 'ok', 'aria-label': bad ? 'hibás' : 'rendben', text: bad ? '✗' : '✓' }));
+        return b;
+      }));
+      if (!vis.length) box.append(el('div', { class: 'note', style: 'padding:10px', text: 'Nincs találat. Az „Új tétel” gombbal vehetsz fel újat.' }));
+      box.scrollTop = top;
+      const c = $('#edCount'); if (c) c.textContent = vis.length + ' / ' + draft.items.length + ' tétel';
+    }
+    function autoId(levelId) {
+      const pre = (draft.id[0] || 't').toUpperCase(); let n = 1; const used = new Set(draft.items.map(i => i.id));
+      while (used.has(pre + (levelId * 100 + n))) n++; return pre + (levelId * 100 + n);
+    }
+    function addItem() {
+      const lid = filt === 'all' ? draft.levels[0].id : filt;
+      const it = { id: autoId(lid), level: lid, type: '', text: '', right: '', distractors: ['', '', ''], expl: '', src: draft.source ? draft.source.replace(/\s*\(.*$/, '') + ', ' : '' };
+      draft.items.push(it); sel = it.id; renderList(); renderItem(); touch();
+      const t = $('#edTx'); if (t) t.focus();
+    }
+
+    /* ---------- egy tétel szerkesztése ---------- */
+    function fillLevelSel(s) { const v = s.value; s.replaceChildren(...draft.levels.map(l => el('option', { value: l.id, text: l.title || ('Szint ' + l.id) }))); const it = cur(); s.value = String(it ? it.level : v); }
+    function hints(it) {
+      const h = [], d = it.distractors || [], all = [it.right, ...d].map(x => String(x || '').trim());
+      if (all.every(Boolean)) {
+        const num = all.map(x => /^[\d\s.,–-]+$/.test(x)), nn = num.filter(Boolean).length;
+        if (nn > 0 && nn < 4) h.push('A válaszok jellege eltér (szám és szöveg keveredik): a helyes válasz így könnyebben kitalálható.');
+        const L = all.map(x => x.length), mx = Math.max(...L), mn = Math.min(...L);
+        if (mx > 3 * Math.max(mn, 3) && mx > 14) h.push('A válaszok hossza erősen eltér: a leghosszabb válasz gyakran a helyes, ezt érdemes kiegyenlíteni.');
+      }
+      if (typeof it.text === 'string' && it.text.length > 180) h.push('A mondat hosszú (' + it.text.length + ' jel): ágyús módban sok helyet foglal el.');
+      if (!String(it.src || '').trim()) h.push('Nincs forrásmegjelölés: a javítókulcsban üresen jelenik meg.');
+      return h;
+    }
+    function renderItem() {
+      const box = $('#edItem'); if (!box) return; const it = cur();
+      if (!it) { box.replaceChildren(el('p', { class: 'note', text: 'Válassz ki egy tételt a listából, vagy vegyél fel újat.' })); return; }
+      const sty = 'width:100%';
+      const lvSel = el('select', { id: 'edLevel' }); fillLevelSel(lvSel); lvSel.addEventListener('change', () => { it.level = Number(lvSel.value); touch(); });
+      const typeIn = el('input', { type: 'text', id: 'edType', list: 'edTypes', value: it.type || '' }); typeIn.addEventListener('input', () => { it.type = typeIn.value; touch(); });
+      const dl = el('datalist', { id: 'edTypes' }, ...[...new Set([...TYPES, ...draft.items.map(i => i.type).filter(Boolean)])].map(t => el('option', { value: t })));
+      const tx = el('textarea', { id: 'edTx', rows: 3 }); tx.value = it.text || ''; tx.addEventListener('input', () => { it.text = tx.value; touch(); });
+      const mark = () => {
+        const a = tx.selectionStart, b = tx.selectionEnd; if (a == null || b == null || a === b) { setNotice('Előbb jelöld ki a mondatban a hibás kifejezést (egérrel vagy ujjal), utána nyomd meg a gombot.'); return; }
+        const clean = tx.value.replace(/[«»]/g, ''); const a2 = a - (tx.value.slice(0, a).match(/[«»]/g) || []).length, b2 = b - (tx.value.slice(0, b).match(/[«»]/g) || []).length;
+        tx.value = clean.slice(0, a2) + '«' + clean.slice(a2, b2).trim() + '»' + clean.slice(b2); it.text = tx.value; setNotice(''); touch();
+      };
+      const unmark = () => { tx.value = tx.value.replace(/[«»]/g, ''); it.text = tx.value; touch(); };
+      const dIn = (k) => { const i = el('input', { type: 'text', id: 'edD' + k, value: (it.distractors && it.distractors[k]) || '' }); i.addEventListener('input', () => { it.distractors = (it.distractors || ['', '', '']).slice(); it.distractors[k] = i.value; touch(); }); return field((k + 1) + '. rossz válasz', i); };
+      const rIn = el('input', { type: 'text', id: 'edRight', value: it.right || '' }); rIn.addEventListener('input', () => { it.right = rIn.value; touch(); });
+      const idIn = el('input', { type: 'text', id: 'edItemId', value: it.id }); idIn.addEventListener('change', () => { const v = idIn.value.trim(); if (v && !draft.items.some(x => x !== it && x.id === v)) { it.id = v; sel = v; } else idIn.value = it.id; touch(); });
+      const ex = el('textarea', { id: 'edExpl', rows: 2 }); ex.value = it.expl || ''; ex.addEventListener('input', () => { it.expl = ex.value; touch(); });
+      const sr = el('input', { type: 'text', id: 'edSrc', value: it.src || '' }); sr.addEventListener('input', () => { it.src = sr.value; touch(); });
+      box.replaceChildren(el('fieldset', { class: 'edf' }, el('legend', { text: 'Tétel szerkesztése – ' + it.id }),
+        dl,
+        el('div', { class: 'edgrid' }, field('Szint', lvSel), field('Hibatípus', typeIn), field('Azonosító', idIn)),
+        el('label', { style: 'margin-top:8px' }, 'Mondat – a hibás kifejezést « » jelek közé kell tenni', tx),
+        el('div', { class: 'edrow', style: 'margin:6px 0' },
+          el('button', { class: 'btn small', id: 'edMark', type: 'button', onclick: mark }, 'A kijelölt szöveg legyen a hibás kifejezés'),
+          el('button', { class: 'btn small', type: 'button', onclick: unmark }, 'Jelölés törlése')),
+        el('div', { id: 'edPrev', class: 'edprev', 'aria-live': 'polite' }),
+        el('div', { class: 'edgrid' }, field('Helyes javítás', rIn), dIn(0), dIn(1), dIn(2)),
+        el('label', { style: 'margin-top:8px' }, 'Magyarázat (a javítókulcsban jelenik meg)', ex),
+        el('label', { style: 'margin-top:8px' }, 'Forrás (pl. tankönyv, oldalszám)', sr),
+        el('div', { id: 'edItemErr' }),
+        el('div', { class: 'edrow', style: 'margin-top:10px' },
+          el('button', { class: 'btn', id: 'edPlay', type: 'button', onclick: playtest }, 'Kipróbálás a játékban'),
+          el('button', { class: 'btn', id: 'edCopy', type: 'button', onclick: copyItem }, 'Másolat készítése'),
+          el('button', { class: 'btn', id: 'edDel', type: 'button', onclick: delItem }, 'Tétel törlése'))));
+      refreshPreview(); refreshItemErrs();
+    }
+    function refreshPreview() {
+      const box = $('#edPrev'), it = cur(); if (!box || !it) return;
+      try {
+        const toks = Engine.parseText(it.text || ''), wrong = toks.find(t => t.err), full = (fix) => toks.map(t => t.err ? el(fix ? 'mark' : 'mark', { class: fix ? 'fixed' : '' }, Engine.tokText(t, fix ? (it.right || '…') : null)) : t.t);
+        const mk = (arr) => arr.flatMap((n, i) => i ? [' ', n] : [n]);
+        box.replaceChildren(el('div', {}, el('small', { text: 'A diák ezt látja: ' }), ...mk(full(false))), el('div', {}, el('small', { text: 'Javítva: ' }), ...mk(full(true))));
+        if (wrong) box.setAttribute('data-ok', '1');
+      } catch (e) { box.replaceChildren(el('small', { text: 'Az előnézet akkor jelenik meg, ha a mondatban pontosan egy « » jelölés van.' })); }
+    }
+    function refreshItemErrs() {
+      const box = $('#edItemErr'), it = cur(); if (!box || !it) return;
+      const errs = itemErrs(it), hs = hints(it);
+      box.replaceChildren(
+        ...errs.map(e => el('div', { class: 'ederr', text: '✗ ' + e })),
+        ...(errs.length ? [] : [el('div', { class: 'msg ok', text: '✓ A tétel rendben van.' })]),
+        ...hs.map(h => el('div', { class: 'msg warn', text: '! ' + h })));
+    }
+    function copyItem() {
+      const it = cur(); if (!it) return; const c = clone(it); c.id = autoId(it.level);
+      draft.items.splice(draft.items.indexOf(it) + 1, 0, c); sel = c.id; renderList(); renderItem(); touch(); setNotice('Másolat készült: ' + c.id + '. Módosítsd a mondatot és a válaszokat.');
+    }
+    function delItem() {
+      const it = cur(); if (!it) return; if (!confirm('Biztosan törlöd a(z) ' + it.id + ' tételt?')) return;
+      const i = draft.items.indexOf(it); draft.items.splice(i, 1); const nx = draft.items[Math.min(i, draft.items.length - 1)]; sel = nx ? nx.id : null;
+      renderList(); renderItem(); touch(); setNotice('Tétel törölve.');
+    }
+
+    /* ---------- állapot, mentés, kilépés, kipróbálás ---------- */
+    function refreshStatus() {
+      const box = $('#edStat'); if (!box) return;
+      const errs = Engine.validateBank(draft), w = Engine.packWarnings(draft);
+      box.className = 'msg ' + (errs.length ? 'err' : 'ok');
+      box.textContent = draft.items.length + ' tétel · ' + draft.levels.length + ' szint · ' + (errs.length ? errs.length + ' hiba: ' + errs.slice(0, 3).join(' | ') + (errs.length > 3 ? ' …' : '') : 'a csomag érvényes') + (w.length ? ' · ' + w.length + ' figyelmeztetés' : '');
+    }
+    function cleaned() {
+      const c = clone(draft); c.format = 'agyus-jatek-csomag'; c.formatVersion = 2;
+      c.id = (c.id || '').trim(); c.title = (c.title || '').trim(); c.shortTitle = (c.shortTitle || '').trim() || c.title;
+      c.items.forEach(i => { i.text = (i.text || '').trim(); i.right = (i.right || '').trim(); i.distractors = (i.distractors || []).map(x => String(x).trim()); i.type = (i.type || '').trim() || 'egyéb'; i.expl = (i.expl || '').trim(); i.src = (i.src || '').trim(); });
+      return c;
+    }
+    function save() {
+      const c = cleaned(), errs = Engine.validateBank(c);
+      if (errs.length) { refreshStatus(); setNotice('A csomag még nem menthető: ' + errs.slice(0, 5).join(' | ')); return; }
+      const r = addCustomPack(c); selectPack(c.id); delete saved.drafts[origId || '_uj']; persist();
+      clearTimeout(saveTimer); ui.playtest = false; show('start'); renderStart();
+      const m = $('#bankMsg'); m.className = 'msg ok'; m.textContent = 'A csomag mentve és kiválasztva: ' + c.title + ' (' + c.items.length + ' tétel)' + r.note + '.';
+      const h = $('#h1'); h.tabIndex = -1; h.focus(); window.scrollTo(0, 0);
+    }
+    function exit() {
+      clearTimeout(saveTimer); if (dirty) { saved.drafts[origId || '_uj'] = { draft: clone(draft), at: Date.now() }; persist(); }
+      ui.playtest = false; show('start'); renderStart();
+      const m = $('#bankMsg'); m.className = 'msg'; m.textContent = dirty ? 'Kilépés a szerkesztőből: a nem mentett változtatások vázlatként megmaradtak, a szerkesztő legközelebb felajánlja a folytatást.' : '';
+    }
+    function playtest() {
+      const it = cur(); if (!it) return;
+      const tmp = clone(draft); tmp.items = [clone(it)];
+      const errs = Engine.validateBank(tmp); if (errs.length) { setNotice('A tétel még nem próbálható ki: ' + errs.slice(0, 3).join(' | ')); return; }
+      normalizePack(tmp); keep = BANK; BANK = tmp; THEME = applyTheme(tmp); ui.playtest = true;
+      Sfx.ensure(); startRun(it.level, [it.id]);
+    }
+    function endPlaytest() {
+      if (keep) { BANK = keep; THEME = applyTheme(BANK); document.title = BANK.title; keep = null; }
+      ui.playtest = false; show('editor'); render(); window.scrollTo(0, 0);
+      const h = $('#edTitle'); if (h) { h.tabIndex = -1; h.focus(); }
+    }
+    return { open, endPlaytest, get draft() { return draft; }, render, cleaned };
+  })();
+
+
+  /* ====================== Indítás ====================== */
+  const arcade = new Arcade(); arcade.init();
+  $('#bSlow').addEventListener('click', useSlow);
+  $('#bHint').addEventListener('click', useHint);
+  $('#bLaser').addEventListener('click', () => { if (game instanceof Arcade) game.useLaser(); });
+  $('#bDouble').addEventListener('click', () => { if (game instanceof Arcade) game.useDouble(); });
+  $('#mSlow').addEventListener('click', useSlow);
+  $('#mHint').addEventListener('click', useHint);
+  $('#mLaser').addEventListener('click', () => { if (game instanceof Arcade) game.useLaser(); });
+  $('#mDouble').addEventListener('click', () => { if (game instanceof Arcade) game.useDouble(); });
+  // elrendezés követése: forgatás, címsor eltűnése/megjelenése, a böngészősáv átméretezése
+  addEventListener('resize', () => { const was = document.documentElement.classList.contains('mobile'); applyMobile(); if (was !== isMobile() && !$('#screenStart').hidden) renderStart(); updateRotHint(); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (arcade.active) arcade.resize(); }).observe($('#stage'));
+  // háttérbe tett lap: automatikus szünet (a mondatok ne érjenek le, amíg a játékos nincs ott)
+  document.addEventListener('visibilitychange', () => { if (document.hidden && run && game === arcade && arcade.active && !ui.blocked && !document.querySelector('dialog[open]')) openPause(); });
+  $('#bPause').addEventListener('click', openPause);
+  $('#bSound').addEventListener('click', () => { saved.settings.sound = saved.settings.sound === false; persist(); updateHud(); if (saved.settings.sound) Sfx.hit(); });
+  $('#dlgPause').addEventListener('close', () => { ui.blocked = false; updateHud(); });
+  $('#pResume').addEventListener('click', () => $('#dlgPause').close());
+  $('#pRestart').addEventListener('click', () => { $('#dlgPause').close(); startRun(curLevel, curOnly); });
+  $('#pMenu').addEventListener('click', () => { $('#dlgPause').close(); toMenu(); });
+  addEventListener('keydown', (e) => { if (game === Calm && Calm.active && (e.key === 'Escape') && !ui.blocked && !document.querySelector('dialog[open]')) { e.preventDefault(); openPause(); } });
+  selectPack(saved.settings.pack || PACKS_EMBEDDED[0].id); bindStart(); renderStart(); show('start');
+  window.__romaTest = { Engine, get run() { return run; }, get game() { return game; }, arcade, Calm, get bank() { return BANK; }, ui, Packs: { all: allPacks, select: selectPack, add: addCustomPack, THEMES, resolveTheme, paintBackground, get theme() { return THEME; }, get saved() { return saved; } }, Editor };
+})();
+
+</script>
+
+</body></html>

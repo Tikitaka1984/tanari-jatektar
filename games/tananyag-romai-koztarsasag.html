@@ -1,0 +1,1109 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Római Köztársaság</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Elrendezés: kezdőlap (leckék + pályák), lecke- és pályanézet; tirpuszvörös fejléc aranyszínű csíkkal, fasces-hero, kő- és terrakottatónusok. */
+:root{
+  --bg:#F7F2EA; --panel:#FFFFFF; --panel2:#F1E8DB; --fg:#251A16; --muted:#665549; --line:#DACBB8;
+  --accent:#9B2D20; --on-accent:#FFFFFF; --head:#6B1D14; --red:#8A3B12; --gold:#A8741A;
+  --sea:#5E1A14; --on-sea:#FFFFFF; --sea-line:#C9973F; --hero-gold:#E9C46A;
+  --ok:#2F7A46; --bad:#B03A2E; --okbg:#E1F0E5; --badbg:#F8E1DC;
+  --c1:#9B2D20; --c2:#2F5D7C; --c3:#A8741A; --c4:#665549;
+  --disp:'Fraunces','Georgia','Times New Roman',serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17110E; --panel:#241A16; --panel2:#2F231D; --fg:#F2E8DD; --muted:#BBAA9A; --line:#46372E;
+    --accent:#E58A76; --on-accent:#2A0E09; --head:#F4B8A8; --red:#EBA06A; --gold:#EDC25A;
+    --sea:#2B0F0B; --on-sea:#FFFFFF; --sea-line:#C9973F; --hero-gold:#E9C46A;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#E58A76; --c2:#8FBBDD; --c3:#EDC25A; --c4:#BBAA9A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#17110E; --panel:#241A16; --panel2:#2F231D; --fg:#F2E8DD; --muted:#BBAA9A; --line:#46372E;
+    --accent:#E58A76; --on-accent:#2A0E09; --head:#F4B8A8; --red:#EBA06A; --gold:#EDC25A;
+    --sea:#2B0F0B; --on-sea:#FFFFFF; --sea-line:#C9973F; --hero-gold:#E9C46A;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#E58A76; --c2:#8FBBDD; --c3:#EDC25A; --c4:#BBAA9A;
+    color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0; padding-inline:clamp(16px,4vw,32px); background:var(--bg); color:var(--fg); font-family:var(--body); font-size:17px; line-height:1.5}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.wrap{max-width:960px; margin-inline:auto; width:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1{font-family:var(--disp); font-weight:700; font-size:clamp(2.3rem,7vw,3.8rem); line-height:1.02}
+h2{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.12; color:var(--head)}
+h3{font-size:1.1rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+/* fejléc */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--sea)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px}
+.brand{background:none; border:0; padding:6px 0; cursor:pointer; font-family:var(--disp); font-weight:700; font-size:1.3rem; letter-spacing:.04em; color:var(--on-sea)}
+.stat{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.pill{display:inline-flex; gap:6px; align-items:center; padding:4px 12px; border:1px solid var(--line); background:var(--panel); border-radius:999px; font-weight:700; font-size:.92rem; font-variant-numeric:tabular-nums}
+.pill.xp{border-color:var(--gold)}
+.tricolor{display:flex; height:6px}
+.tricolor i{flex:1}
+.tricolor i:nth-child(1){background:var(--fr)} .tricolor i:nth-child(2){background:var(--fw)} .tricolor i:nth-child(3){background:var(--fg2)}
+
+/* hero */
+.hero{margin-top:18px; background:var(--sea); color:var(--on-sea); border-radius:6px; padding:clamp(18px,4vw,32px); display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; align-items:center; border:4px solid var(--sea-line)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.hero p{max-width:48ch}
+.hero .eyebrow{font-family:var(--disp); font-style:italic; letter-spacing:.06em; color:var(--hero-gold); font-size:1.05rem}
+.hero svg{width:100%; max-width:230px; height:auto; justify-self:center}
+.meter{height:10px; background:rgba(255,255,255,.2); border-radius:5px; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--hero-gold); width:0; transition:width .4s}
+
+/* szakaszok, csempék */
+.sec{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.secnum{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:1.1rem; margin-right:8px; vertical-align:4px; font-family:var(--body)}
+.map{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:12px}
+.tile{display:grid; grid-template-columns:44px 1fr; gap:12px; text-align:left; padding:12px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; min-width:0}
+.tile:hover{border-color:var(--accent); background:var(--panel2)}
+.tile .no{width:44px; height:44px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.25rem}
+.tile.done .no{background:var(--gold); color:#14201A}
+.tile .tt{font-weight:700; line-height:1.2}
+.tile .tg{font-size:.9rem; color:var(--muted)}
+.tile .st{margin-top:4px; display:flex; gap:2px}
+.ltile .no{border-radius:10px; background:var(--panel2); color:var(--accent); border:2px solid var(--accent)}
+.ltile.done .no{background:var(--ok); color:var(--on-accent); border-color:var(--ok)}
+.ltile .lstate{font-weight:700}
+.ltile.done .lstate{color:var(--ok)}
+.star{width:18px; height:18px}
+.star path{fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round}
+.star.on path{fill:var(--gold)}
+.ico{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-4px; margin-right:6px}
+
+/* gombok */
+.btn{min-height:46px; padding:8px 18px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.small{min-height:38px; padding:4px 12px; font-size:.92rem}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.back{margin-top:14px}
+
+/* pálya- és leckenézet */
+.lvhead{display:flex; gap:14px; align-items:flex-start; margin:14px 0 18px}
+.lvno{flex:none; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.4rem}
+.lsno{border-radius:10px}
+.lvhead p{margin-top:4px}
+.eyebrow-s{font-family:var(--disp); font-style:italic; color:var(--red); font-size:1rem}
+.game{display:flex; flex-direction:column; gap:14px; min-width:0}
+.pbar{height:8px; background:var(--line); border-radius:4px; overflow:hidden}
+.pbar span{display:block; height:100%; background:var(--accent); transition:width .25s}
+.pmeta{display:flex; justify-content:space-between; gap:10px; font-size:.9rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pcard{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:clamp(18px,4vw,30px); min-height:130px; display:flex; align-items:center; justify-content:center; text-align:center; animation:pop .25s ease-out}
+.pq{font-size:clamp(1.15rem,3vw,1.45rem); font-weight:600; line-height:1.35; text-wrap:balance}
+@keyframes pop{from{transform:translateY(8px) scale(.98); opacity:0} to{transform:none; opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.ctx{margin:0; background:var(--panel2); border-left:5px solid var(--red); border-radius:0 6px 6px 0; padding:12px 16px; font-family:var(--disp); font-size:1.08rem}
+.ctx b{font-family:var(--body)}
+.popts{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{padding:14px 16px; min-height:54px; border:2px solid var(--line); background:var(--panel); border-radius:8px; cursor:pointer; font-weight:700; text-align:center; min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.bad{border-color:var(--bad); background:var(--badbg)}
+.opt:disabled{cursor:default; color:var(--fg)}
+.pfb{border-radius:6px; padding:12px 16px; display:flex; flex-direction:column; gap:10px}
+.pfb.ok{background:var(--okbg); border:1px solid var(--ok)}
+.pfb.bad{background:var(--badbg); border:1px solid var(--bad)}
+.verdict{padding:10px 14px; border-radius:6px; font-weight:600}
+.verdict.ok{background:var(--okbg)} .verdict.bad{background:var(--badbg)}
+
+/* eredmény */
+.result{text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; padding-block:10px}
+.result .stars{display:flex; gap:6px}
+.result .star{width:48px; height:48px}
+.big{font-variant-numeric:tabular-nums; font-weight:700}
+.fact{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; text-align:left; max-width:62ch}
+.fact h3{margin-bottom:6px; color:var(--red)}
+.done-badge{width:64px; height:64px; border-radius:50%; background:var(--ok); color:var(--on-accent); display:grid; place-items:center; font-size:2rem; font-weight:700}
+
+/* sorrend-rakó */
+.pool{display:flex; flex-wrap:wrap; gap:10px}
+.ocard{padding:10px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; text-align:left; max-width:100%; min-width:0}
+.ocard[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; counter-reset:sl}
+.slot{counter-increment:sl; min-height:96px; padding:10px; border:2px dashed var(--line); border-radius:6px; background:transparent; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:4px; min-width:0}
+.slot::before{content:counter(sl) "."; font-family:var(--disp); font-weight:700; color:var(--red)}
+.slot.full{border-style:solid; background:var(--panel)}
+.slot.ok{border-color:var(--ok); background:var(--okbg)}
+.slot .yr{font-weight:700; color:var(--accent)}
+
+/* tanulás */
+.goals{background:var(--panel2); border-radius:8px; padding:14px 16px}
+.goals h3{margin-bottom:6px; color:var(--head)}
+.goals ul,.ls-body ul,.fact ul,.pc ul{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px}
+.ls-card{background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:8px; padding:clamp(16px,4vw,26px); display:flex; flex-direction:column; gap:16px; animation:pop .25s ease-out; min-width:0}
+.ls-h{font-family:var(--disp); font-size:clamp(1.35rem,3.5vw,1.75rem); color:var(--head)}
+.ls-body{font-size:1.08rem; line-height:1.6; max-width:68ch; display:flex; flex-direction:column; gap:10px}
+.ls-body b{color:var(--head)}
+.ls-vis{min-width:0}
+.ls-terms{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.term{background:var(--panel2); border-radius:6px; padding:6px 10px; font-size:.92rem}
+.term b{color:var(--accent)}
+.ls-dots{display:flex; gap:6px; align-items:center}
+.ls-dots i{flex:1; height:8px; border-radius:4px; background:var(--line)}
+.ls-dots i.done{background:var(--accent)}
+.ls-dots i.now{background:var(--red)}
+.ls-dots i.q{flex:.5; background:transparent; outline:2px dashed var(--muted); outline-offset:-2px}
+.ls-nav{justify-content:space-between}
+.flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.flow-b{flex:1 1 140px; background:var(--panel2); border:2px solid var(--accent); border-radius:8px; padding:10px 12px; font-weight:600; text-align:center; min-width:0}
+.flow-b small{display:block; color:var(--red); font-weight:700}
+.flow-ar{font-size:1.4rem; color:var(--accent); font-weight:700}
+@media (max-width:520px){.flow{flex-direction:column; align-items:stretch} .flow-ar{transform:rotate(90deg); text-align:center}}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px}
+.pc > div{border-radius:8px; padding:12px 14px; border:2px solid var(--line); background:var(--panel2); display:flex; flex-direction:column; gap:6px; min-width:0}
+.pc .pro{border-color:var(--ok); background:var(--okbg)}
+.pc .con{border-color:var(--bad); background:var(--badbg)}
+.pc .neu{border-color:var(--accent)}
+.tip{border-left:5px solid var(--gold); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0}
+.quote{border-left:5px solid var(--red); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0; font-family:var(--disp); font-size:1.1rem}
+.quote small{display:block; font-family:var(--body); font-size:.85rem; color:var(--muted); margin-top:4px}
+.groups{display:flex; flex-wrap:wrap; gap:8px}
+.grp{padding:8px 12px; border-radius:999px; font-weight:700; font-size:.92rem; border:2px solid var(--accent); background:var(--panel2)}
+.grp.out{border-color:var(--bad); background:var(--badbg)}
+
+/* napi idővonal */
+.day{display:flex; flex-direction:column; gap:0; border-left:4px solid var(--accent); margin-left:10px}
+.day .ev{position:relative; padding:4px 0 14px 22px}
+.day .ev::before{content:''; position:absolute; left:-11px; top:6px; width:18px; height:18px; border-radius:50%; background:var(--panel); border:4px solid var(--accent)}
+.day .ev.red::before{border-color:var(--red)}
+.day .tm{font-family:var(--disp); font-style:italic; color:var(--red); font-weight:700}
+
+/* 12 pont nyomtatvány */
+.sheet{background:var(--panel); border:1px solid var(--line); box-shadow:0 2px 0 var(--line); padding:clamp(16px,4vw,28px); max-width:560px; margin-inline:auto; font-family:var(--disp); width:100%}
+.sheet h4{text-align:center; font-size:clamp(1.3rem,4vw,1.7rem); letter-spacing:.04em; margin-bottom:4px}
+.sheet .sub{text-align:center; font-style:italic; color:var(--muted); margin-bottom:12px; font-size:.95rem}
+.sheet ol{margin:0; padding-left:2em; display:flex; flex-direction:column; gap:4px; font-size:1.06rem}
+.sheet li{padding:2px 6px; border-radius:3px; transition:background .2s, opacity .2s}
+.sheet .motto{text-align:center; font-weight:700; letter-spacing:.06em; margin-top:12px; font-size:1.15rem}
+.sheet.filt li{opacity:.3}
+.sheet.filt li.hl{opacity:1}
+.sheet li.cat0.hl{background:color-mix(in srgb,var(--c1) 22%,transparent)}
+.sheet li.cat1.hl{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.sheet li.cat2.hl{background:color-mix(in srgb,var(--c3) 30%,transparent)}
+.chipbar{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.chipbtn{min-height:40px; padding:4px 14px; border:2px solid var(--line); background:var(--panel); border-radius:999px; cursor:pointer; font-weight:700; font-size:.92rem; display:inline-flex; gap:8px; align-items:center}
+.chipbtn[aria-pressed=true]{border-color:var(--accent); background:var(--panel2)}
+.chipbtn i{width:12px; height:12px; border-radius:50%; display:inline-block}
+.tbl-wrap{overflow-x:auto}
+table.st{border-collapse:collapse; width:100%; min-width:520px; font-size:.95rem}
+table.st th,table.st td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+table.st th{font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap}
+.badge.y{background:var(--okbg); color:var(--ok); border:1px solid var(--ok)}
+.badge.p{background:color-mix(in srgb,var(--gold) 18%,transparent); color:var(--gold); border:1px solid var(--gold)}
+.badge.n{background:var(--badbg); color:var(--bad); border:1px solid var(--bad)}
+
+/* kormány */
+.cab{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); gap:10px}
+.mn{display:flex; flex-direction:column; gap:2px; text-align:left; padding:10px 12px; border-radius:6px; border:2px solid var(--line); background:var(--panel); cursor:pointer; border-left-width:8px; min-width:0}
+.mn b{font-size:1rem}
+.mn span{font-size:.88rem; color:var(--muted)}
+.mn.pm{grid-column:1/-1; border-left-width:8px}
+.mn[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.k-lib{border-left-color:var(--k-lib)} .k-cen{border-left-color:var(--k-cen)} .k-kl{border-left-color:var(--k-kl)} .k-pk{border-left-color:var(--k-pk)} .k-kon{border-left-color:var(--k-kon)}
+.klegend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.88rem}
+.klegend span{display:inline-flex; gap:6px; align-items:center}
+.klegend i{width:14px; height:14px; border-radius:3px; display:inline-block}
+.infobox{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-height:60px}
+
+/* államszervezet */
+.state{display:grid; grid-template-columns:1fr; gap:8px; max-width:620px; margin-inline:auto; width:100%}
+.sbox{border:2px solid var(--accent); border-radius:8px; padding:10px 14px; background:var(--panel); text-align:center}
+.sbox b{display:block; font-family:var(--disp); font-size:1.12rem}
+.sbox span{font-size:.9rem; color:var(--muted)}
+.sbox.king{border-color:var(--gold)}
+.sbox.gov{border-color:var(--red)}
+.sarrow{text-align:center; font-size:.85rem; font-weight:700; color:var(--muted)}
+.srow{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sbox.dash{border-style:dashed; border-color:var(--bad)}
+
+/* diagram */
+.charts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px}
+.chart{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.chart svg{width:100%; height:auto}
+.chart h4{font-size:.95rem}
+.chart .cap{font-size:.82rem; color:var(--muted)}
+.ax{stroke:var(--line); stroke-width:1}
+.axt{fill:var(--muted); font:12px var(--body)}
+.lbl{fill:var(--fg); font:700 14px var(--body)}
+
+/* emlékezet idővonal */
+.yl{display:flex; flex-direction:column; gap:8px}
+.yl .y{display:grid; grid-template-columns:64px 1fr; gap:10px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px}
+.yl .y b{font-family:var(--disp); font-size:1.15rem; color:var(--red)}
+.yl .y.hi{border-color:var(--accent); background:var(--panel2)}
+
+/* kártyák */
+.fc{width:100%; min-height:190px; background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:20px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:pop .25s ease-out}
+.fc .t{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,5vw,2.2rem); color:var(--accent)}
+.fc .d{font-size:1.1rem; max-width:46ch}
+.fc .hint{font-size:.85rem; color:var(--muted)}
+
+/* összehasonlítás */
+.cmp{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-top:12px}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}}
+.cside{background:var(--panel); border:2px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+.cside.sz{border-color:var(--c2)} .cside.ko{border-color:var(--c1)}
+.cside h4{font-family:var(--disp); margin-bottom:6px}
+.cmid{align-self:center; justify-self:center; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.82rem; color:var(--muted); text-align:center; max-width:140px}
+.works{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); gap:8px; margin-top:12px}
+.wk{background:var(--panel); border:1px solid var(--line); border-left:6px solid; border-radius:6px; padding:10px 12px; font-weight:600; transition:opacity .2s}
+.wk.c0{border-left-color:var(--c1)} .wk.c1{border-left-color:var(--c2)} .wk.c2{border-left-color:var(--c3)}
+.wk.dimmed{opacity:.25}
+
+/* róma */
+.chainbar{height:6px; background:repeating-linear-gradient(90deg,var(--hero-gold) 0 22px,transparent 22px 28px)}
+.hero svg.heromap{max-width:250px}
+.opt.tall{text-align:left}
+.statrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:10px}
+.stat1{background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; gap:2px}
+.stat1 b{font-family:var(--disp); font-size:1.5rem; color:var(--head); line-height:1.1}
+.stat1 span{font-size:.88rem; color:var(--muted)}
+.pgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px}
+.pcd{background:var(--panel); border:1px solid var(--line); border-top:6px solid var(--accent); border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.pcd h4{display:flex; gap:8px; align-items:center; font-family:var(--disp); font-size:1.05rem}
+.pcd ul{margin:0; padding-left:1.1em; font-size:.94rem; display:flex; flex-direction:column; gap:3px}
+.fasces{display:block; margin-inline:auto; width:100%; max-width:210px; height:auto}
+.fasces .rod{fill:var(--panel2); stroke:var(--accent); stroke-width:2}
+.fasces .band{fill:var(--gold)}
+.fasces .axe{fill:var(--accent); stroke:var(--head); stroke-width:2; stroke-linejoin:round}
+.note{font-size:.9rem; color:var(--muted)}
+@media (max-width:520px){.flow-b{flex:0 0 auto}}
+/* többválasztós */
+.opt.chk{display:flex; gap:12px; align-items:flex-start; text-align:left; font-weight:600}
+.opt.chk i{flex:none; width:22px; height:22px; border-radius:5px; border:2px solid var(--muted); display:grid; place-items:center; font-style:normal; font-weight:700; color:var(--on-accent); margin-top:1px}
+.opt.chk[aria-pressed=true]{border-color:var(--accent); background:var(--panel2)}
+.opt.chk[aria-pressed=true] i{background:var(--accent); border-color:var(--accent)}
+.opt.chk.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.chk.bad{border-color:var(--bad); background:var(--badbg)}
+.opt.chk.miss{border-color:var(--ok); border-style:dashed}
+.popts.one{grid-template-columns:1fr}
+
+@media (max-width:520px){.brand{font-size:1.05rem; white-space:nowrap} .pill{font-size:.8rem; padding:3px 9px}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+.foot{margin-block:30px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button">Római Köztársaság</button>
+    <div class="stat"><span class="pill" id="rankPill"></span><span class="pill xp" id="xpPill"></span></div>
+  </div>
+  <div class="chainbar" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Tananyag és gyakorló · Történelem 9. évfolyam</p>
+        <h1>Római Köztársaság</h1>
+        <p style="margin-top:10px">Hat lecke és tizenkét gyakorló pálya a római köztársaságról: Róma kezdeteiről, a patríciusok és plebejusok küzdelméről, az államszervezetről, a hódításokról és a válságról, valamint Caesar és Augustus koráról. Tanulj lépésről lépésre, aztán gyűjts pontokat, és lépj feljebb a rangokon.</p>
+        <div style="margin-top:12px"><div class="meter"><span id="meterBar"></span></div><p class="small" id="meterTxt" style="margin-top:6px"></p></div>
+      </div>
+      <svg class="heromap" viewBox="0 0 240 240" role="img" aria-label="Fasces: bőrszíjjal összekötött vesszőnyaláb bárddal, a római hatalom jelképe"><circle cx="120" cy="120" r="108" fill="rgba(255,255,255,.07)" stroke="var(--hero-gold)" stroke-width="2.5"/><rect x="78" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="92" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="106" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="120" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="134" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="148" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="162" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,.92)"/><rect x="72" y="84" width="104" height="11" rx="3" fill="var(--hero-gold)"/><rect x="72" y="126" width="104" height="11" rx="3" fill="var(--hero-gold)"/><rect x="72" y="168" width="104" height="11" rx="3" fill="var(--hero-gold)"/><path d="M176 52 L214 38 Q228 74 214 112 L176 98 Z" fill="var(--hero-gold)" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">1</span>Tanulj</h2>
+      <p class="muted">Hat rövid lecke a tankönyvi fejezetek alapján. Olvasd végig a saját tempódban, nézd meg az ábrákat, a végén ellenőrizd magad. Billentyűzeten a ← és → nyilakkal is lapozhatsz.</p>
+      <div class="map" id="lessons"></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">2</span>Gyakorolj</h2>
+      <p class="muted">Tizenkét pálya. Bármelyiket kezdheted, de a legjobb, ha előbb a hozzá tartozó leckét tanulod meg. A pontjaid és csillagaid ezen az eszközön megmaradnak.</p>
+      <div class="map" id="levels"></div>
+    </div>
+    <div class="foot">
+      <p class="small muted">Forrás: a két csatolt tankönyvi fejezet (Történelem 9., „4. A római köztársaság” és „7. A római köztársaság”, II. Államok és birodalmak). Ahol a két könyv eltér (például a házassági tilalom feloldása), a pontosabb évszámot (Kr. e. 445) használtuk. Az athéni összehasonlítás a korábban tanult athéni fejezetre épül.</p>
+      <button class="btn small" type="button" id="resetBtn">Haladás törlése</button>
+    </div>
+  </section>
+
+  <section id="vLesson" hidden>
+    <button class="btn small back" type="button" id="lsBack">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno lsno" id="lsNo"></span><div><p class="eyebrow-s" id="lsPer"></p><h2 id="lsTitle"></h2></div></div>
+    <div class="game" id="lesson"></div>
+  </section>
+
+  <section id="vLevel" hidden>
+    <button class="btn small back" type="button" id="backBtn">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno" id="lvNo"></span><div><h2 id="lvTitle"></h2><p class="muted" id="lvIntro"></p></div></div>
+    <div class="game" id="game" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const $=(s,r)=>(r||document).querySelector(s);
+  const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+  const NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* ---------- mentett haladás ---------- */
+  const KEY='romai-koztarsasag-v1';
+  let S={best:{},stars:{},learn:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.best&&o.stars)S=o}}catch(e){}
+  if(!S.learn)S.learn={};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function totalXP(){let t=0;for(const k in S.best)t+=S.best[k];return t}
+  const RANKS=[[0,'Forum-látogató'],[100,'Plebejus'],[300,'Légiós'],[600,'Néptribunus'],[1000,'Senator'],[1500,'Consul']];
+  function rankOf(x){let r=RANKS[0];RANKS.forEach(k=>{if(x>=k[0])r=k});return r}
+  function nextRank(x){return RANKS.filter(k=>k[0]>x)[0]}
+
+  const ICONS={
+    columns:'<path d="M3 9l9-5 9 5zM4 20h16M6 10v10M10 10v10M14 10v10M18 10v10"/>',
+    bridge:'<path d="M2 16h20M6 8v12M18 8v12M2 12q4 5 4-4M6 8q6 10 12 0M18 8q0 9 4 4"/>',
+    city:'<path d="M3 21V9l5-3v15M8 21V4l7 3v14M15 21v-9l6 2v7M2 21h20"/>',
+    news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/>',
+    calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/>',
+    tags:'<path d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"/>',
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/>',
+    route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+    line:'<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 5v5M12 14v5M18 5v5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    press:'<path d="M6 3h12v5H6zM4 8h16v8H4zM7 16v5h10v-5"/><path d="M8 12h8"/>',
+    people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14.5 20c0-3 1.8-5 4-5s3.5 2 3.5 5"/>',
+    scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 0 3-3V6a2 2 0 0 0-3-2zM7 4a2 2 0 0 0-2 2v2h3"/><path d="M12 9h5M12 13h5"/>',
+    ballot:'<path d="M4 11h16v9H4z"/><path d="M8 11V4h8v7M10 7h4"/>',
+    split:'<path d="M12 3v6M12 9l-7 5M12 9l7 5M5 14v6M19 14v6M12 9v11"/>',
+    map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    lens:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+    flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    cards:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+    trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>'
+  };
+  function icon(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
+  function starSvg(on){return '<svg class="star'+(on?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7 6.1 20.8l1.2-6.5L2.5 9.7l6.6-.9z"/></svg>'}
+  function starsRow(n){return starSvg(n>=1)+starSvg(n>=2)+starSvg(n>=3)}
+
+  /* ---------- játékmotor ---------- */
+  let G=null, keyHandler=null;
+  function finish(L,fact){
+    keyHandler=null;
+    const acc=G.total?G.ok/G.total:1;
+    const stars=acc>=.85?3:(acc>=.6?2:1);
+    const rb=rankOf(totalXP())[1];
+    S.best[L.id]=Math.max(S.best[L.id]||0,G.xp);
+    S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);
+    save();updateTop();
+    const ra=rankOf(totalXP())[1];
+    const nxt=LEVELS[LEVELS.indexOf(L)+1];
+    $('#game').innerHTML='<div class="result"><div class="stars">'+starsRow(stars)+'</div>'+
+      '<h2>'+(stars===3?'Kiváló!':stars===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2>'+
+      '<p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · Szerzett pont: <span class="big">'+G.xp+'</span>'+(S.best[L.id]>G.xp?' (a pálya legjobbja: '+S.best[L.id]+')':'')+'</p>'+
+      (ra!==rb?'<p class="pill xp">Új rang: '+ra+'</p>':'')+
+      '<div class="fact"><h3>Ezt érdemes megjegyezni</h3>'+fact+'</div>'+
+      '<div class="row" style="justify-content:center"><button class="btn" type="button" id="again">Újra</button>'+
+      (nxt?'<button class="btn primary" type="button" id="nextLv">Következő pálya →</button>':'')+
+      '<button class="btn" type="button" id="toMap">Kezdőlap</button></div></div>';
+    $('#again').addEventListener('click',()=>openLevel(L.id));
+    if(nxt)$('#nextLv').addEventListener('click',()=>openLevel(nxt.id));
+    $('#toMap').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- sorrend-rakó ---------- */
+  function runOrder(L,ITEMS,fact,after){
+    const game=$('#game'), N=ITEMS.length;
+    let pool=shuffle(ITEMS.map((x,i)=>i)), slots=new Array(N).fill(null), sel=null, locked=new Array(N).fill(false), attempts=0;
+    function draw(msg){
+      game.innerHTML='<p class="muted">Koppints egy kártyára, majd arra a helyre, ahová szerinted tartozik. Egy kitöltött helyre koppintva visszaveheted a kártyát.</p>'+
+        '<div class="pool" id="pool"></div><div class="slots" id="slots"></div><div class="row"><button class="btn primary" type="button" id="chk">Ellenőrzés</button></div><div id="msg">'+(msg||'')+'</div>';
+      const p=$('#pool');
+      pool.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=ITEMS[i].t;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!pool.length)p.innerHTML='<span class="muted">Minden kártya a helyén van.</span>';
+      const s=$('#slots');
+      slots.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(v!==null?' full':'')+(locked[k]?' ok':'');
+        b.innerHTML=v!==null?'<span>'+ITEMS[v].t+'</span>'+(locked[k]?'<span class="yr">'+ITEMS[v].y+'</span>':''):'';
+        b.addEventListener('click',()=>{
+          if(locked[k])return;
+          if(v!==null){pool.push(v);slots[k]=null;draw();return}
+          if(sel!==null){slots[k]=sel;pool=pool.filter(x=>x!==sel);sel=null;draw()}
+        });s.appendChild(b)});
+      $('#chk').disabled=slots.some(v=>v===null);
+      $('#chk').addEventListener('click',check);
+    }
+    function check(){
+      attempts++;let wrong=0;
+      slots.forEach((v,k)=>{if(v===k)locked[k]=true;else wrong++});
+      if(wrong===0){
+        G.total=N;G.ok=Math.max(0,N+1-attempts);G.xp=Math.max(20,60-(attempts-1)*10);
+        game.innerHTML='<div class="verdict ok">Helyes sorrend! '+(attempts===1?'Elsőre sikerült.':attempts+'. próbálkozásra sikerült.')+'</div>'+
+          '<div class="slots">'+ITEMS.map(x=>'<div class="slot full ok"><span>'+x.t+'</span><span class="yr">'+x.y+'</span></div>').join('')+'</div>'+
+          '<div class="row"><button class="btn primary" type="button" id="done">'+(after?'Jöhetnek a kérdések':'Tovább')+'</button></div>';
+        $('#done').addEventListener('click',()=>{if(after)after();else finish(L,fact)});
+      }else{
+        slots.forEach((v,k)=>{if(!locked[k]&&v!==null){pool.push(v);slots[k]=null}});
+        draw('<div class="verdict bad">'+(N-wrong)+' kártya a helyén van, '+wrong+' nem. A jó helyen lévők rögzültek, a többit rakd újra.</div>');
+      }
+    }
+    draw();
+  }
+
+  /* ---------- kérdéskészítők ---------- */
+  const PH={};
+  const Q=(q,ok,bad,f)=>({q:q,o:[ok].concat(bad),a:0,f:f||''});
+  const FALSE=(bad,good,f)=>({q:'Melyik állítás HAMIS?',o:[bad].concat(good),a:0,f:f||''});
+  const MS=(q,good,bad,f)=>({q:q,o:good.concat(bad),m:good.map((x,i)=>i),f:f||''});
+  const toQ=(it,opts)=>({q:it.q,o:[opts[it.a]].concat(opts.filter((_,i)=>i!==it.a)),a:0,f:it.f||''});
+
+  /* ---------- ábrák ---------- */
+  function flow(items){return '<div class="flow">'+items.map((t,i)=>(i?'<span class="flow-ar" aria-hidden="true">→</span>':'')+'<div class="flow-b">'+t+'</div>').join('')+'</div>'}
+  function chips(arr,cls){return '<div class="groups">'+arr.map(x=>'<span class="grp'+(cls?' '+cls:'')+'">'+x+'</span>').join('')+'</div>'}
+  function stepsVis(list){return h=>{h.innerHTML='<div class="day">'+list.map((x,i)=>'<div class="ev'+(i%2?' red':'')+'"><span class="tm">'+x.y+'</span><div>'+x.t+'</div></div>').join('')+'</div>'}}
+  function statVis(list){return h=>{h.innerHTML='<div class="statrow">'+list.map(x=>'<div class="stat1"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'}}
+  function histVis(list){
+    return h=>{h.innerHTML='<div class="yl">'+list.map(e=>'<div class="y" style="grid-template-columns:104px 1fr"><b style="font-size:1rem">'+e[0]+'</b><span>'+e[1]+'</span></div>').join('')+'</div>'}
+  }
+  function cardsVis(list){
+    return h=>{h.innerHTML='<div class="pgrid">'+list.map(c=>'<div class="pcd" style="border-top-color:'+(c[2]||'var(--accent)')+'"><h4>'+c[0]+'</h4><ul>'+c[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('')+'</div>'}
+  }
+  function cmpVis(a,b,mid){
+    const side=(s,c)=>'<div class="cside" style="border-color:'+c+'"><h4>'+s[0]+'</h4><ul style="margin:0;padding-left:1.1em">'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+    return h=>{h.innerHTML='<div class="cmp">'+side(a,'var(--c1)')+'<div class="cmid">'+(mid||'szemben')+'</div>'+side(b,'var(--c2)')+'</div>'}
+  }
+  function fascesVis(h){
+    let rods='';
+    for(let i=0;i<7;i++){rods+='<rect class="rod" x="'+(46+i*14)+'" y="30" width="10" height="168" rx="5"/>'}
+    h.innerHTML='<svg class="fasces" viewBox="0 0 220 220" role="img" aria-label="Fasces: bőrszíjjal összekötött vesszőnyaláb, amelyből bárd emelkedik ki">'+rods+
+      '<rect class="band" x="40" y="62" width="104" height="10" rx="3"/><rect class="band" x="40" y="108" width="104" height="10" rx="3"/><rect class="band" x="40" y="154" width="104" height="10" rx="3"/>'+
+      '<path class="axe" d="M144 30 L186 16 Q202 52 186 92 L144 78 Z"/><path d="M144 30 L144 78" stroke="var(--head)" stroke-width="3"/></svg>'+
+      '<p class="note" style="text-align:center;margin-top:8px">Egy vessző könnyen törik, a kötegben viszont erős. A bárd a büntető hatalmat jelképezi.</p>';
+  }
+  function stateVis(h){
+    h.innerHTML='<div class="state">'+
+      '<div class="sbox"><b>Népgyűlések</b><span>comitia curiata · centuriata · tributa: hivatalnokokat választanak, törvényekről szavaznak</span></div>'+
+      '<div class="sarrow">↓ megválasztják</div>'+
+      '<div class="srow"><div class="sbox gov"><b>2 consul</b><span>főhatalom békében, hadvezetés háborúban</span></div><div class="sbox gov"><b>Praetorok</b><span>a város rendje, bíráskodás</span></div></div>'+
+      '<div class="srow"><div class="sbox gov"><b>Quaestorok</b><span>pénzügyek</span></div><div class="sbox gov"><b>2 censor</b><span>vagyonbecslés, senatusi névjegyzék</span></div></div>'+
+      '<div class="sbox dash"><b>Dictator</b><span>csak végveszélyben, legfeljebb hat hónapra</span></div>'+
+      '<div class="sarrow">↕ egyetértés, ellenőrzés</div>'+
+      '<div class="sbox king"><b>Senatus (300 fő)</b><span>törvények kezdeményezése, külpolitika, hivatalnokok ellenőrzése</span></div>'+
+      '<div class="sbox"><b>Néptribunusok</b><span>a plebejusok védelmezői, vétójoggal</span></div></div>';
+  }
+  function principatusVis(h){
+    h.innerHTML='<div class="state">'+
+      '<div class="sbox king"><b>Augustus</b><span>több köztársasági tisztség egy személyben</span></div>'+
+      '<div class="sarrow">↑ a valódi hatalom alapja</div>'+
+      '<div class="srow"><div class="sbox gov"><b>Hadsereg</b><span>és a császári testőrség</span></div><div class="sbox gov"><b>Császári hivatalok</b><span>és a császári kincstár adói</span></div></div>'+
+      '<div class="sarrow">↓ a látszat</div>'+
+      '<div class="sbox dash"><b>Köztársasági formák</b><span>senatus, consulok, hivatalnevek: megmaradtak, de a döntés nem náluk volt</span></div></div>';
+  }
+
+  /* ---------- leckék ---------- */
+  const LESSONS=[
+    {id:'r1',t:'Itália és Róma kezdetei',per:'Kr. e. 753 – Kr. e. 510',
+     goals:['miben különbözött Itália természeti környezete a görög földétől','kik voltak a latinok és az etruszkok, és mit vett át Róma az etruszkoktól','hogyan lett a királyságból köztársaság'],
+     steps:[
+      {h:'Itália: félsziget a Földközi-tenger közepén',html:'<p>Itália a Földközi-tengerbe nyúló félsziget, amely a tengert egy <b>nyugati és egy keleti medencére</b> osztja. Fekvése kedvező, mert az ókor fő <b>közlekedési és kereskedelmi útvonalainak központjában</b> van.</p><p>A partvidéke mégis <b>tagolatlan</b>, ezért a hajózásnak kevésbé kedvezett, mint a görög földé. Az itt élő népek számára ezért a <b>szárazföld volt a fontosabb</b>: a nagy medencék (például <b>Etruria</b> és <b>Latium</b>) kiváló földet adtak. Jól termett a gabona, a dombokon a szőlő és az olajfa, és márványban is gazdag volt a vidék.</p>',
+       vis:cardsVis([['Hellász (görög föld)',['tagoltabb partvidék','a hajózásnak kedvezőbb']],['Itália',['tagolatlan partvidék','nagy medencék: Etruria, Latium','gabona, szőlő, olajfa, márvány','a szárazföld a fontosabb']]]),
+       terms:[['Latium','a Tiberis folyótól délre fekvő vidék, a latinok lakóhelye'],['Etruria','Latiumtól északra fekvő vidék, az etruszkok hazája']]},
+      {h:'A latinok és Róma alapítása',html:'<p>A <b>latinok</b> az <b>indoeurópai</b> nyelvcsaládba tartozó nép. A Kr. e. 2. évezred végi nagy népességmozgások idején érkeztek Itáliába, és a <b>Tiberis folyótól délre</b> eső <b>Latiumban</b> telepedtek le.</p><p>A mondai hagyomány szerint <b>Kr. e. 753-ban</b> alapították Rómát a Tiberis menti dombokon. A legenda a Trójából menekült <b>Aeneas</b> leszármazottaihoz, <b>Romulushoz és Remushoz</b> köti az alapítást. A régészet az időpontot igazolta. Romulus és Remus alakja viszont későbbi kiegészítés.</p>',
+       vis:stepsVis([{y:'Kr. e. 2. évezred vége',t:'A latinok (indoeurópai nép) megérkeznek Itáliába, Latiumban telepednek le'},{y:'Kr. e. 753',t:'A hagyomány szerint Róma alapítása a Tiberis menti dombokon'},{y:'Kr. e. 6. század',t:'Róma hét királyából az utolsó három etruszk uralkodó'},{y:'Kr. e. 510 körül',t:'A patríciusok elűzik a királyt: köztársaság jön létre'}]),
+       terms:[['Latinok','indoeurópai nép, ők alapították Rómát'],['Indoeurópai','nyelvcsalád; ide tartoznak a latinok is']]},
+      {h:'Az etruszkok hatása',html:'<p>Róma fejlődésére a <b>Latiumtól északra</b> élő <b>etruszkok</b> hatottak a legjobban. Ők <b>városállamokat</b> alapítottak, és fejlett <b>városi kultúra</b> jellemezte őket. Róma hét királyából az <b>utolsó három etruszk</b> volt (Kr. e. 6. század).</p><p>A római hatalmi jelvények jelentős része <b>etruszk eredetű</b>: a bíborszegélyű tóga, a bőrszíjjal összefogott <b>vesszőnyaláb a bárddal (fasces)</b>, a sassal díszített elefántcsont jogar és a trónszék.</p><p>Az etruszkok a temetésekkor <b>viadalokat</b> tartottak. Ezek mintájára szervezték a rómaiak később – már vallási tartalom nélkül – a <b>gladiátorjátékokat</b>.</p>',
+       vis:fascesVis,
+       terms:[['Fasces','bárddal ékesített vesszőnyaláb, a hatalom jelképe (etruszk eredetű)'],['Etruszkok','Latiumtól északra élő nép, városállamokat alapítottak']]},
+      {h:'A királyok kora és a köztársaság születése',html:'<p>Róma élén a város alapításától királyok álltak. A társadalom vezető rétegét a <b>földbirtokos családok, a patríciusok</b> alkották. Soraikból került ki a királyok tanácsadó testülete, a <b>senatus</b> (a vének tanácsa). Az alsóbb réteg a <b>szabad, de politikai jogok nélküli plebejusok</b> csoportja volt: többségük kis parcellán dolgozó paraszt, de közéjük tartozott a kisszámú kézműves és kereskedő is.</p><p>Az etruszk uralkodók a <b>plebejusokra</b> akartak támaszkodni a patríciusokkal szemben. Válaszul <b>Kr. e. 510 körül</b> a patríciusok <b>elűzték a királyt</b>. Rómában <b>arisztokratikus köztársaság</b> jött létre.</p>',
+       vis:h=>{h.innerHTML='<div class="state"><div class="sbox king"><b>Király</b><span>az utolsó három etruszk volt</span></div><div class="sarrow">↕ a király a plebejusokra támaszkodna</div><div class="srow"><div class="sbox"><b>Patríciusok</b><span>földbirtokos családok; soraikból kerül ki a senatus</span></div><div class="sbox"><b>Plebejusok</b><span>szabadok, de politikai jogok nélkül</span></div></div><div class="sbox dash"><b>Kr. e. 510 körül</b><span>a patríciusok elűzik a királyt: köztársaság</span></div></div>'},
+       terms:[['Patrícius','a földbirtokos, vezető réteg tagja'],['Plebejus','szabad, de kezdetben politikai jogok nélküli római'],['Senatus','a vének tanácsa; a királyok tanácsadó testülete, később a köztársaság legfőbb testülete'],['Köztársaság','az állam élén választott tisztségviselők állnak']]}
+     ],
+     check:[
+      Q('Melyik folyótól délre fekszik Latium, ahol a latinok letelepedtek?','A Tiberistől',['A Pótól','A Dunától','A Rubicontól'],'A latinok a Tiberis menti dombokon alapították Rómát.'),
+      Q('Miért volt Itália népei számára fontosabb a szárazföld a tengernél?','A partvidék tagolatlan volt, a nagy medencék viszont jó földet adtak',['A félszigetnek nem volt tengerpartja','A hegyek miatt lakhatatlan volt a part','A medencékben nem termett gabona'],'A tagolatlan partvidék kevésbé kedvezett a hajózásnak.'),
+      Q('Kb. hány évig álltak királyok Róma élén a hagyomány szerint (Kr. e. 753 – Kr. e. 510 körül)?','Körülbelül 243 évig',['Körülbelül 153 évig','Körülbelül 343 évig','Körülbelül 423 évig'],'753 − 510 = 243.'),
+      Q('Miért űzték el a patríciusok a királyt?','Az etruszk királyok a plebejusokra akartak támaszkodni a patríciusokkal szemben',['A plebejusok elfoglalták a várost','Karthágó megtámadta Rómát','A király megszüntette a senatust'],'Az elűzés után arisztokratikus köztársaság jött létre.')
+     ],
+     sum:['A latinok indoeurópai nép, a Tiberis déli partján, Latiumban éltek; Róma hagyomány szerinti alapítása Kr. e. 753.','Az etruszkoktól átvett jelvények: fasces, bíborszegélyű tóga, jogar, trónszék; a gladiátorjátékok is etruszk mintára indultak.','Kr. e. 510 körül a patríciusok elűzték a királyt: arisztokratikus köztársaság jött létre.'],
+     practice:['kezdet','terms']},
+
+    {id:'r2',t:'Patríciusok és plebejusok',per:'a római társadalom',
+     goals:['kik voltak a patríciusok és a plebejusok','hogyan szerzett Róma földet a háborúkban, és ki jutott hozzá','mit követeltek a plebejusok, és ki maradt ki a politikai jogokból'],
+     steps:[
+      {h:'Két társadalmi réteg',html:'<p>A társadalom alapja a <b>család (familia)</b> volt. A rokon családok alkották a <b>nemzetséget (gens)</b>.</p><p>A <b>patríciusok</b> az ősi, földbirtokos nemzetségek tagjai: ők adták a vezető réteget, és kezdetben csak ők voltak teljes jogú polgárok. A <b>plebejusok</b> a nemzetségekbe nem tartozó, szabad emberek: katonáskodó parasztok, kereskedők és kézművesek. Kezdetben nem voltak politikai jogaik.</p><p>Az athéni társadalomban hasonló szerepet töltött be az <b>eupatridák</b> (nemesség) és a <b>démosz</b> (nép).</p>',
+       vis:h=>{h.innerHTML='<div class="pc"><div class="neu"><h4>Patríciusok</h4><ul><li>földbirtokos nemzetségek</li><li>a vezető réteg</li><li>kezdetben csak ők voltak teljes jogú polgárok</li><li>soraikból kerül ki a senatus</li></ul></div><div class="neu"><h4>Plebejusok</h4><ul><li>szabadok, nemzetség nélkül</li><li>paraszt, kézműves, kereskedő</li><li>kezdetben nincs politikai joguk</li><li>ők adják a nehézfegyverzetű gyalogságot</li></ul></div></div>'},
+       terms:[['Gens','nemzetség: rokon családok közössége'],['Cliens','a patríciusokhoz tartozó szegényebb nemzetségek tagja']]},
+      {h:'Háború, zsákmány, közföld',html:'<p>Róma az etruszk uralom megszűnése után sorozatos háborút vívott: előbb a szomszéd népek ellen, később <b>Itália meghódításáért</b>. A háborúkban jelentős <b>zsákmányt és földet</b> szerzett.</p><p>A legyőzött népektől elvett földek elvileg a római nép tulajdonába kerültek, ezért nevezik őket <b>közföldnek (ager publicus)</b>. Valójában állami földek voltak, amelyeket a <b>római polgárok bérelhettek</b>. Mivel kezdetben csak a patríciusok számítottak polgárnak, ők növelték így a birtokaikat.</p><p>Közben a háborúkban egyre fontosabb lett a plebejusok szerepe: ők adták a hadsereg fő erejét.</p>',
+       vis:h=>{h.innerHTML=flow(['Háborúk Itália meghódításáért','Zsákmány és új földek: közföld (ager publicus)','A földet kezdetben csak a patríciusok bérelték','A plebejusok a katonák, de nincs földjük, jogaik'])},
+       terms:[['Ager publicus','közföld: a legyőzött népektől elvett, állami tulajdonú föld']]},
+      {h:'Mit követeltek a plebejusok?',html:'<p>A plebejusok felismerték a jelentőségüket, és harcot indítottak a hátrányos megkülönböztetés ellen. Három fő követelés volt:</p><ul><li><b>jogegyenlőség</b>: a római polgárjog, és olyan törvények, amelyek nem tesznek különbséget patrícius és plebejus között;</li><li><b>föld</b>: a vagyonosabb plebejusok részesedni akartak a közföldekből;</li><li><b>az adósrabszolgaság eltörlése</b>: ez a szegényebbeket fenyegette.</li></ul>',
+       vis:cardsVis([['Jogegyenlőség',['római polgárjog','egyenlő törvények'],'var(--c1)'],['Földet!',['részesedés a közföldekből','a vagyonosabbak követelése'],'var(--c3)'],['Adósrabszolgaság',['eltörlését kérték','a szegényebbeket fenyegette'],'var(--c2)']]),
+       terms:[['Adósrabszolgaság','aki nem tudta kifizetni tartozását, rabszolgává vált'],['Jogegyenlőség','a törvények nem tesznek különbséget a rétegek között']]},
+      {h:'Kik maradtak ki a politikai jogokból?',html:'<p>A római köztársaság <b>nem volt a mai értelemben vett demokrácia</b>, Athénhoz hasonlóan sem. Nem létezett általános választójog: a <b>nők</b>, a <b>rabszolgák</b> és sokáig a <b>plebejusok</b> sem rendelkeztek politikai jogokkal.</p><p>A népgyűlés résztvevői a hivatalnokok javaslatait nem módosíthatták, csak szavazhattak róluk. A véleményüket legfeljebb nem hivatalos gyűléseken mondhatták el.</p>',
+       vis:h=>{h.innerHTML='<p class="small muted">Politikai jog nélkül:</p>'+chips(['nők','rabszolgák','plebejusok (sokáig)'],'out')+'<p class="small muted" style="margin-top:10px">Kezdetben politikai joggal:</p>'+chips(['patríciusok'])}}
+     ],
+     check:[
+      Q('Kik alkották a korai köztársaságban a vezető réteget?','A földbirtokos nemzetségek, a patríciusok',['A kézművesek és a kereskedők','A rabszolgák','A katonáskodó plebejusok'],'A senatus tagjai is a patríciusok soraiból kerültek ki.'),
+      Q('Mit jelent az ager publicus (közföld)?','A legyőzött népektől elvett, állami tulajdonú föld, amelyet a polgárok bérelhettek',['A patríciusok családi birtoka','A templomok szent földje','A plebejusok közös legelője'],'Kezdetben csak a patríciusok számítottak polgárnak, így ők bérelték.'),
+      Q('Miért volt erős tárgyalási pozíciója a plebejusoknak?','Ők adták a hadsereg fő erejét, a nehézfegyverzetű gyalogságot',['Ők birtokolták a közföldeket','Ők alkották a senatust','Ők választották a consulokat'],'A háborúk csak belső egység mellett lehettek sikeresek.'),
+      Q('Mit követeltek elsősorban a szegényebb plebejusok?','Az adósrabszolgaság eltörlését',['Részesedést a közföldekből','A consuli tisztséget','Helyet a senatusban'],'A közföldekből a vagyonosabb plebejusok akartak részesedni.')
+     ],
+     sum:['Patríciusok: földbirtokos nemzetségek, vezető réteg. Plebejusok: szabad, de kezdetben jogtalan parasztok, kézművesek, kereskedők.','A közföld (ager publicus) a háborúkban szerzett állami föld; kezdetben a patríciusok bérelték.','A plebejusok követelése: jogegyenlőség, föld, az adósrabszolgaság eltörlése.','Nők, rabszolgák és sokáig a plebejusok sem rendelkeztek politikai jogokkal.'],
+     practice:['kinek','ok']},
+
+    {id:'r3',t:'A köztársaság államszervezete',per:'hivatalnokok, senatus, népgyűlések',
+     goals:['milyen elvek szerint működtek a hivatalok','mi volt a consul, a praetor, a quaestor, a censor, a dictator és a néptribunus feladata','mit tudott a senatus, és hogyan működtek a népgyűlések'],
+     steps:[
+      {h:'A hivatalnokok és az elvek',html:'<p>A köztársaságot a polgárok által választott <b>tisztségviselők (magistratusok)</b> irányították. A visszaélések elkerülésére több elv érvényesült:</p><ul><li><b>kollegialitás</b>: semmilyen tisztséget nem tölthetett be egy ember egyedül, általában ketten töltötték be, és egymás döntéseit ellenőrizhették, sőt érvényteleníthették;</li><li><b>egy év</b>: a megbízatás többnyire egy évre szólt, és a következő évre nem lehetett újraválasztani;</li><li><b>nincs fizetés</b>: a hivatalnokok nem kaptak fizetést, ezért csak vagyonos emberek vállalhatták, megvesztegethetőségük esélye így kisebb volt.</li></ul><p>A cél a királyok visszatérésének megakadályozása volt.</p>',
+       vis:h=>{stateVis(h);h.insertAdjacentHTML('beforeend','<div style="margin-top:14px">'+flow(['Választott tisztségviselők','Többen töltik be (kollegialitás)','Megbízatás: egy év','Fizetés nélkül'])+'</div><p class="note" style="margin-top:10px">Athénban is ugyanazt a tisztséget többen töltötték be.</p>')},
+       terms:[['Magistratus','választott tisztségviselő'],['Kollegialitás','a tisztséget legalább ketten töltik be, és ellenőrzik egymást']]},
+      {h:'Consul, praetor, quaestor, censor',html:'<p>Az állam élén <b>két egyenrangú consul</b> állt. Békében ők birtokolták a főhatalmat, háborúban a hadsereget vezették. Az éveket is a nevükkel jelölték. Kezdetben patríciusok lehettek, később az egyik consulnak plebejusnak kellett lennie.</p><p>A <b>praetorok</b> a consulok helyettesei: a város rendjét tartották fenn, és bíráskodtak. A <b>quaestorok</b> a pénzügyekkel foglalkoztak.</p><p>A <b>censorokat</b> Kr. e. 443-ban hozták létre. Ötévente <b>vagyonbecslést</b> végeztek, besorolták a polgárokat az <b>öt vagyoni osztályba</b>, kijelölték a senatus tagjait, adókat vetettek ki, és ellenőrizték a pénzügyeket. Két censort választottak a patríciusok közül.</p>',
+       vis:cardsVis([['Consul',['2 fő, egyenrangúak','békében főhatalom','háborúban hadvezér','nevükkel jelölték az éveket']],['Praetor',['a consulok helyettese','a város rendje','bíráskodás'],'var(--c2)'],['Quaestor',['pénzügyek','számuk a birodalom bővülésével gyorsan nőtt'],'var(--c3)'],['Censor',['vagyonbecslés ötévente','vagyoni osztályokba sorolás','a senatus névjegyzéke','adók, pénzügyek ellenőrzése'],'var(--c4)']]),
+       terms:[['Consul','az állam két egyenrangú vezetője'],['Praetor','a consulok helyettese, bíráskodik'],['Quaestor','pénzügyi tisztviselő'],['Censor','vagyonbecslést végző tisztviselő']]},
+      {h:'Dictator és néptribunus',html:'<p><b>Nagy veszély</b> esetén dictatort neveztek ki. Személyére a <b>senatus tett javaslatot</b>, és a <b>consul nevezte ki</b> (önmagát nem nevezhette ki). A dictator egyedül, a saját belátása szerint dönthetett, mindenki köteles volt engedelmeskedni neki. A tisztséget a veszély elmúltáig, de <b>legfeljebb hat hónapra</b> lehetett betölteni, és ezalatt a többi hivatal nem működött.</p><p>A <b>néptribunusok</b> a plebejusok érdekeit képviselték. Évente választották őket (kezdetben kettőt, később tízet). A <b>személyük és a házuk sérthetetlen</b> volt, és <b>vétójoguk</b> volt: érvényteleníthették a plebejusokat sértő törvényeket és intézkedéseket, sőt a senatus és egymás döntéseit is.</p>',
+       vis:cmpVis(['Dictator',['végveszélyben','a consul nevezi ki, a senatus javaslatára','max. 6 hónap','minden ügyben egyedül dönt']],['Néptribunus',['a plebejusokat védi','évente választják (2, majd 10)','személye sérthetetlen','vétójoga van']],'két rendkívüli hatalom'),
+       terms:[['Dictator','végveszély idejére kinevezett, korlátlan hatalmú vezető'],['Néptribunus','a plebejusok védelmezője, vétójoggal'],['Vétó','tiltó jog: érvénytelenítheti a döntést']]},
+      {h:'A senatus',html:'<p>A <b>senatus</b> tagjai a patríciusok nemzetségfői közül kerültek ki. Létszáma kezdetben 100, a köztársaság idején <b>300 fő</b> volt. Joga volt a <b>törvények kezdeményezésére</b>, a <b>külügyekben való döntésre</b> és a <b>hivatalnokok ellenőrzésére</b>. Sok döntése kötelező volt, a külpolitikára döntő befolyása volt.</p><p>A Kr. e. 1. század elején a létszám <b>600 főre nőtt</b>, a század közepén pedig <b>Julius Caesar 900 főre bővítette</b> a testületet.</p>',
+       vis:statVis([['100','kezdetben'],['300','a köztársaság idején'],['600','a Kr. e. 1. század elején'],['900','Caesar idején']]),
+       terms:[['Senatus','a vének tanácsa, a köztársaság legfőbb tanácsadó testülete']]},
+      {h:'A három népgyűlés',html:'<p>A rómaiak népgyűlései három különböző elv szerint szerveződtek (a név a <i>comitia</i>):</p><ul><li><b>comitia curiata</b>: <b>vérségi elv</b>. A nemzetségekből álló curiák alkották, a patríciusok és a cliensek vettek részt. Befolyása idővel csökkent.</li><li><b>comitia centuriata</b>: <b>vagyoni elv</b>. A polgárokat öt vagyoni osztályba sorolták, és csoportonként (centuriánként) szavaztak. Az első osztálynak több szavazata volt, mint a másik négynek együtt, így a legvagyonosabbak döntöttek. Ez választotta a főhivatalnokokat, és ez hozott törvényeket.</li><li><b>comitia tributa</b>: <b>területi elv</b>. Kezdetben a plebejusok gyűlése, itt választották a néptribunusokat. A Kr. e. 3. századtól törvényeket is hozhatott.</li></ul>',
+       vis:cardsVis([['Comitia curiata',['vérségi elv','patríciusok és cliensek','törvényhozás, háború és béke (kezdetben)'],'var(--c1)'],['Comitia centuriata',['vagyoni elv','öt osztály, csoportonként szavaznak','főhivatalnokok választása, törvényhozás'],'var(--c3)'],['Comitia tributa',['területi elv','plebejusok gyűlése','néptribunusokat választ, később törvényeket hoz'],'var(--c2)']]),
+       terms:[['Comitia','népgyűlés'],['Centuria','vagyoni csoport; a comitia centuriata ezek szerint szavazott']]},
+      {h:'Mennyire volt ez demokratikus?',html:'<p>A köztársaságot az utókor a szabadság és a polgári jogok korának tekinti, de nem volt demokrácia a mai értelemben. A népgyűlés nem módosíthatta a javaslatot, a tisztviselők a senatusnak, nem a népnek tartoztak felelősséggel, és a választásokat gyakran megvesztegetés, utcai erőszak kísérte.</p><p>Összehasonlításul, amit az athéni demokráciáról tanultál:</p>',
+       vis:cmpVis(['Róma',['a hivatalnokok választottak, egy évre','a vagyon szerint súlyozott szavazat (centuriata)','senatus: tapasztalt vezetők tanácsa','dictator végveszélyben, vétó a tribunusoknak']],['Athén',['közvetlen demokrácia, a népgyűlés minden férfi polgárnak nyitva állt','egy polgár – egy szavazat','cserépszavazás (osztrakiszmosz)','a közügyekben való részvételt díjazták (Periklész)']],'összevetés')}
+     ],
+     check:[
+      Q('Mit jelent a kollegialitás elve?','Egy tisztséget több hivatalnok töltött be, és egymást ellenőrizhették',['A hivatalnokok életük végéig viselték a tisztségüket','A tisztségeket sorsolással töltötték be','Csak a katonák választhattak hivatalnokot'],'A hivatalnok a másik döntését akár érvényteleníthette is.'),
+      Q('Ki nevezhette ki a dictatort?','A consul, a senatus javaslatára',['A népgyűlés sorsolással','A néptribunusok','A consul önmagát'],'A consul önmagát nem nevezhette ki.'),
+      Q('Legfeljebb mennyi ideig tölthette be valaki a dictatori tisztséget?','Hat hónapig',['Egy évig','Öt évig','Élete végéig'],'A veszély elmúltáig, de legfeljebb hat hónapig.'),
+      Q('Mi a néptribunus vétójoga?','Érvényteleníthette a plebejusokat sértő törvényeket és intézkedéseket',['Dictatort nevezhetett ki','Összehívhatta a senatust','Megszavazhatta az adókat'],'Sőt a senatus és egymás döntéseit is érvényteleníthették.'),
+      Q('Melyik népgyűlés választotta a főhivatalnokokat és hozott törvényeket a vagyoni osztályok szerint?','A comitia centuriata',['A comitia curiata','Csak a senatus','A comitia tributa kizárólag'],'A centuriata az öt vagyoni osztály szerint szerveződött.')
+     ],
+     sum:['Elvek: kollegialitás, egyéves megbízatás, nincs fizetés.','Consul (2 fő, főhatalom/hadvezetés), praetor (bíráskodás), quaestor (pénzügy), censor (vagyonbecslés, senatusi névjegyzék, Kr. e. 443).','Dictator: végveszélyben, legfeljebb 6 hónap. Néptribunus: a plebejusok védelmezője, sérthetetlen, vétójoga van.','Senatus: 300 fő a köztársaság idején; 600 (Kr. e. 1. sz. eleje), 900 (Caesar).','Népgyűlések: curiata (vérségi), centuriata (vagyoni), tributa (területi).'],
+     practice:['tisztseg','igaz']},
+
+    {id:'r4',t:'A plebejusok küzdelme',per:'Kr. e. 494 – Kr. e. 287',
+     goals:['hogyan érték el a plebejusok a néptribunusi hivatalt','mit változtattak a XII táblás törvények','milyen lépésekben lett teljes a jogegyenlőség, és mi lett az eredmény'],
+     steps:[
+      {h:'Kivonulás a Szent-hegyre (Kr. e. 494)',html:'<p>A plebejusok küzdelme <b>több évszázadon át</b> tartott. Mivel a háborúk csak belső egység mellett lehettek sikeresek, a plebejusok <b>kihasználták, hogy szükség van a katonai erejükre</b>: a város elhagyásával, új város alapításával fenyegetőztek, és <b>kivonultak a Róma melletti Szent-hegyre</b>.</p><p>A senatus meghátrált. A plebejusok saját tisztségviselőket, <b>néptribunusokat</b> választhattak (Kr. e. 494). Az új hivatal a plebejusok érdekeit képviselte.</p><p>A hagyomány szerint egy senator tanmesével próbálta megnyugtatni a kivonulókat: a test tagjai megharagudtak a gyomorra, mert ő csak élvezi, amit a többiek szereznek. Elutasították hát a táplálékot, de a végén az egész test legyengült.</p>',
+       vis:h=>{h.innerHTML=flow(['A háborúkban a plebejusok a hadsereg fő ereje','Kivonulnak a Szent-hegyre','A senatus meghátrál','Megszületik a néptribunusi hivatal (494)'])}},
+      {h:'A XII táblás törvények (Kr. e. 451–450)',html:'<p>A következő cél a törvények <b>írásba foglalása</b> volt, hogy azok patríciusokra és plebejusokra egyaránt vonatkozzanak. Egy patríciusokból és plebejusokból álló bizottság előbb tíz, majd <b>tizenkét táblán</b> foglalta össze a törvényeket.</p><p>A törvények <b>nem tettek különbséget</b> patrícius és plebejus között, kivéve a házasságkötést, amelyet később (Kr. e. 445) engedélyeztek. A büntetések kiszabásánál a <b>vagyoni különbség</b> számított, nem a származás. Másként ítélték meg a rabszolgák és a szabadok tetteit. A törvények szigorúan védték a <b>magántulajdont</b>, az <b>adósrabszolgaság megmaradt</b>.</p><p>A <b>család</b> lett a társadalom alapja (nem a nemzetség), az apának szinte korlátlan hatalma volt a családja felett. Megmaradt a szemet szemért elv is.</p>',
+       vis:h=>{h.innerHTML='<div class="pc"><div class="pro"><h4>Újdonság</h4><ul><li>írott törvények, mindenkire érvényesek</li><li>a származás helyett a vagyon számít a büntetésnél</li><li>a magántulajdon szigorú védelme</li><li>a család a társadalom alapja</li></ul></div><div class="con"><h4>Megmaradt</h4><ul><li>az adósrabszolgaság</li><li>a házassági tilalom (egy ideig)</li><li>a szemet szemért elv (talióelv)</li><li>az apa szinte korlátlan hatalma</li></ul></div></div>'},
+       terms:[['XII táblás törvények','Róma első írott törvénygyűjteménye, Kr. e. 451–450'],['Talióelv','szemet szemért: a bosszú elve a büntetésben'],['Tulliusi alkotmány','a vagyon szerinti felosztás; a hagyomány tévesen Servius Tullius királynak tulajdonította']]},
+      {h:'Lépésről lépésre a jogegyenlőségig',html:'<p>A plebejusok nem egyszerre, hanem <b>fokozatosan</b> érték el a céljaikat. A Kr. e. 3. századra jogilag egyenlők lettek a patríciusokkal.</p>',
+       vis:histVis([['Kr. e. 494','néptribunusi tisztség létrehozása'],['Kr. e. 451–450','a XII táblás törvények megalkotása'],['Kr. e. 445','házasságkötés patríciusok és plebejusok között'],['Kr. e. 367','az egyik consul plebejus legyen'],['Kr. e. 326','az adósrabszolgaság eltörlése'],['Kr. e. 300','a plebejusok viselhetik a legfőbb papi tisztségeket is'],['Kr. e. 287','a plebejus népgyűlés határozatai a senatus jóváhagyása nélkül is érvényesek']])},
+      {h:'Mi lett az eredmény?',html:'<p>A hódítások révén nagyszámú <b>rabszolga</b> áramlott Rómába, így Kr. e. 326-ban megszüntethették az adósrabszolgaságot. <b>Kr. e. 287-től</b> a plebejus népgyűlés határozatai az egész római népre kötelezők lettek, és a patríciusok is képviseltették magukat ezen a területi alapon szerveződő gyűlésen.</p><p>A jogegyenlőség után kezdődött a <b>patríciusok és a vagyonos plebejusok összeolvadása</b>. Két új réteg jött létre: a politikai tisztségeket és a nagybirtokot birtokló <b>nemesség (senatori rend)</b>, valamint a kereskedelmi ügyletekkel foglalkozó <b>lovagrend</b>. Közöttük új politikai harc kezdődött.</p>',
+       vis:h=>{h.innerHTML=flow(['Patríciusok + vagyonos plebejusok összeolvadnak','Nemesség (senatori rend): tisztségek, nagybirtok','Lovagrend (néppárt): kereskedelem','Új politikai harc a két réteg között'])}}
+     ],
+     check:[
+      Q('Hogyan érték el a plebejusok a néptribunusi hivatalt?','Kivonultak a Szent-hegyre, és új város alapításával fenyegetőztek',['Fegyveresen elfoglalták a Capitoliumot','Megölték a consulokat','Megvesztegették a senatust'],'A senatus meghátrált (Kr. e. 494).'),
+      Q('Melyik évhez kötődik az adósrabszolgaság eltörlése?','Kr. e. 326',['Kr. e. 494','Kr. e. 451','Kr. e. 287'],'A hódításokból érkező rabszolgák tették ezt lehetővé.'),
+      Q('Hány évvel a néptribunusi hivatal létrehozása (Kr. e. 494) után készültek el a XII táblás törvények (Kr. e. 451)?','43 évvel',['53 évvel','33 évvel','143 évvel'],'494 − 451 = 43.'),
+      Q('Mi maradt meg a XII táblás törvényekben?','Az adósrabszolgaság',['A patríciusok bírói kiváltsága','A plebejusok kizárása a vagyonszerzésből','A király bírói joga'],'Az adósrabszolgaságot csak Kr. e. 326-ban törölték el.')
+     ],
+     sum:['Kr. e. 494: a Szent-hegyre vonulás után megjelent a néptribunusi hivatal.','Kr. e. 451–450: XII táblás törvények, írott jog; a vagyon (nem a származás) számít, de az adósrabszolgaság megmaradt.','Kr. e. 367 plebejus consul; 326 adósrabszolgaság vége; 300 papi tisztségek; 287 a plebejus népgyűlés határozatai kötelezők.','Az összeolvadás után két új réteg: nemesség és lovagrend.'],
+     practice:['ido','forras']},
+
+    {id:'r5',t:'Hódítások és válság',per:'Kr. e. 3. – Kr. e. 1. század',
+     goals:['hogyan szerzett Róma provinciákat','miért ment tönkre sok római paraszt, és mi lett a következmény','miben állt a hadsereg átalakítása, és miért veszélyeztette a köztársaságot'],
+     steps:[
+      {h:'Karthágó legyőzése, az első provincia',html:'<p>Itália meghódítása után Róma az afrikai <b>Karthágóval</b> vívott három háborút (Kr. e. 3–2. század). Ezek után a <b>Földközi-tenger nyugati medencéjének ura</b> lett, majd a keleti medencére is kiterjesztette a befolyását.</p><p>A Karthágó elleni háborúkban szerezte meg Róma az <b>első provinciáját, Szicíliát</b>. Az <b>Itálián kívüli, meghódított területeket</b> nevezték provinciáknak (tartományoknak). Lakóik <b>adót fizettek</b> Rómának.</p>',
+       vis:stepsVis([{y:'Kr. e. 3. század',t:'Háborúk Karthágóval (három háború: Kr. e. 3–2. század)'},{y:'Karthágó ellen',t:'Szicília: Róma első provinciája'},{y:'Kr. e. 2. század',t:'Róma a nyugati medence ura és a legerősebb hatalom a Mediterráneumban'}]),
+       terms:[['Provincia','Itálián kívüli, meghódított terület; lakói adót fizettek']]},
+      {h:'Nagybirtok és tönkrement parasztok',html:'<p>A hódítások tízezrével hozták Rómába az <b>olcsó rabszolgákat</b>. Ezek munkaerejét a <b>nagybirtokok</b> tudták kihasználni. A hosszú, távoli hadjáratok közben a <b>parasztságot sújtották</b>, mert elvonták a munkaerőt a gazdaságokból.</p><p>Sok paraszt nem bírta a versenyt, eladósodott, majd elveszítette a földjét. Rómába költöztek, ahol az <b>antik proletariátus</b> lettek: műhelyekben dolgoztak vagy alkalmi munkát végeztek. Egy részük az <b>ingyenélő tömeget</b> gyarapította, amelyet napi kedvezményekkel (például ingyengabonával) bárki, bármilyen politikai célra felhasználhatott. Szavazatukat néha eladták is.</p>',
+       vis:h=>{h.innerHTML=flow(['Hódítások: olcsó rabszolgák tízezrével','A nagybirtok megerősödik','A parasztok tönkremennek','Rómába költöznek: proletariátus, ingyengabona'])},
+       terms:[['Nagybirtok','nagy kiterjedésű földbirtok, rabszolgák munkájával'],['Proletariátus','földjét vesztett, Rómában élő szegény városi lakosság']]},
+      {h:'A hadsereg válsága és Marius reformja',html:'<p>A római hadsereg zömét az <b>önmagukat felfegyverző parasztok</b> adták. Ahogy a parasztok tönkrementek, egyre kevesebben voltak a hadra foghatók, és a még felszerelni képesek sem szívesen vettek részt a távoli, hosszú hadjáratokban, mert veszélyeztette az otthoni gazdaságot. A válság Észak-Afrikában vált nyilvánvalóvá.</p><p>A problémát <b>Marius</b> (Kr. e. 2. és 1. század fordulója) oldotta meg, a köztársasági szabályokat áthágva. A <b>vagyontalan polgárokat zsoldért</b> toborozta. A katonák <b>16 évig</b> szolgáltak, felszerelést, zsoldot és ellátást kaptak, a leszerelő <b>veteránok földhöz jutottak</b>. A légiók így sikeresen folytatták a hódításokat.</p><p>Gondold végig: ha a katona megélhetése és földje a hadvezéren múlik, kihez lesz hűségesebb, a köztársasághoz vagy a vezérhez?</p>',
+       vis:h=>{h.innerHTML='<div class="pc"><div class="con"><h4>Régi hadsereg</h4><ul><li>földdel rendelkező parasztok</li><li>saját felszerelés</li><li>a hosszú hadjárat tönkreteszi a gazdaságot</li></ul></div><div class="pro"><h4>Új hadsereg</h4><ul><li>vagyontalan polgárok, zsoldosok</li><li>16 év szolgálat</li><li>felszerelés, zsold, ellátás</li><li>a veteránok földet kapnak</li></ul></div></div>'},
+       terms:[['Légió','a római hadsereg fő egysége'],['Zsoldos','pénzért szolgáló katona'],['Veterán','leszerelt katona']]},
+      {h:'Két politikai erő, polgárháborúk',html:'<p>A gazdasági és társadalmi változások aláásták a köztársaságot. A politikai harc egyre élesebb lett két erő között: a <b>senatori rend</b> a köztársasági hagyományokra hivatkozott, a <b>néppárt</b> a nép védelmezőjének szerepében próbálta megszerezni a tömeg támogatását. Valójában mindkettő a hatalomra tört.</p><p>A harcokban egyre többször <b>áthágták a szabályokat</b> (például több évre töltöttek be hivatalokat), fegyveres leszámolások kezdődtek, és <b>polgárháború</b> alakult ki. Előfordult, hogy polgárokat törvényes ítélet nélkül, önkényesen összeállított <b>feketelisták</b> nyomán gyilkoltak meg. <b>Sulla</b> (Marius ellenfele) például a senatus ülésezése közben hatezer embert mészároltatott le.</p>',
+       vis:cmpVis(['Senatori rend',['a nemesség pártja','a köztársasági hagyományokra hivatkozik']],['Néppárt',['a lovagrendre is támaszkodik','a nép védelmezőjének szerepében lép fel']],'ellenfelek'),
+       terms:[['Polgárháború','római légiók csapnak össze egymással']]},
+      {h:'Spartacus felkelése (Kr. e. 73–71)',html:'<p>A rossz körülmények és a polgárháborúk miatti bizonytalanság <b>rabszolgafelkelésekhez</b> vezetett. Az ókor legjelentősebb lázadása a <b>Spartacus-féle rabszolgafelkelés</b> volt (<b>Kr. e. 73–71</b>). Spartacus mozgalmát már a <b>zsoldosokból álló légiók</b> verték le.</p><p>A légiók élén álló hadvezérek, így <b>Crassus és Pompeius</b> befolyása megnőtt. A senatus tartani kezdett Pompeius túlzott hatalmától, ezért elbocsátott veteránjainak nem adtak földet. Ez tovább gyöngítette a köztársaságot.</p>',
+       vis:stepsVis([{y:'Kr. e. 73–71',t:'Spartacus rabszolgafelkelése'},{y:'Következmény',t:'A győztes hadvezérek, Crassus és Pompeius befolyása nő'},{y:'Következmény',t:'A senatus tart Pompeiustól, veteránjai nem kapnak földet'}])}
+     ],
+     check:[
+      Q('Melyik volt Róma első provinciája?','Szicília',['Hispánia','Gallia','Egyiptom'],'A Karthágó elleni háborúkban szerezte meg.'),
+      Q('Miért mentek tönkre sokan a római parasztok közül?','A hosszú hadjáratok elvonták a munkaerőt, és a nagybirtokok olcsó rabszolgamunkájával nem tudtak versenyezni',['Mert megszüntették a közföldeket','Mert elfoglalták a földjüket az etruszkok','Mert túl magas adót kellett fizetniük a senatusnak'],'Sokan elvesztették a földjüket, és Rómába költöztek.'),
+      Q('Miben állt Marius hadseregreformjának lényege?','Vagyontalan polgárokat toboroztak zsoldért, és a leszerelő veteránok földet kaptak',['Megszüntették a katonai szolgálatot','Csak a patríciusokat sorozták be','Rabszolgákat fegyvereztek fel'],'A katonák 16 évig szolgáltak.'),
+      Q('Hány évig szolgáltak a katonák az új rendszerben?','16 évig',['6 évig','10 évig','25 évig'],'Felszerelést, zsoldot és ellátást kaptak.')
+     ],
+     sum:['Karthágó legyőzése után Róma a nyugati Mediterráneum ura; az első provincia Szicília.','A hódítások rabszolgákat hoztak, a nagybirtok erősödött, a parasztok tönkrementek; kialakult az antik proletariátus.','Marius reformja: zsoldoshadsereg a vagyontalanokból, 16 év szolgálat, veteránoknak föld.','Senatori rend és néppárt harca, polgárháborúk; Spartacus-felkelés Kr. e. 73–71.'],
+     practice:['ok','szam']},
+
+    {id:'r6',t:'Caesar és Augustus',per:'Kr. e. 60 – Kr. u. 1. század',
+     goals:['hogyan került hatalomra Caesar, és mit tett uralma alatt','hogyan lett Octavianusból Augustus','miért mondjuk, hogy a principátus leplezett egyeduralom volt'],
+     steps:[
+      {h:'Caesar útja a hatalomhoz',html:'<p><b>Julius Caesar</b> (Kr. e. 100–44) előkelő patrícius családból származott, de a néppárti politikusokhoz kötődött. Ünnepi játékokat és gladiátorviadalokat rendezett, megnyerte a tömeg rokonszenvét, de eladósodott. Adósságát Hispániában rendezte: magas tisztséget szerzett, és az ottani lakosság kárára gyarapította a vagyonát.</p><p><b>Kr. e. 60-ban</b> kibékítette egymással Pompeiust és Crassust, és titkos szövetséget hozott létre: ez volt az <b>első triumvirátus</b> (három férfi szövetsége). Consulként a társainak kedvező intézkedéseket fogadtatott el, majd helytartó lett, és <b>Galliában</b> hatalmas területet hódított meg. Közben Crassus meghalt, Pompeius pedig a senatushoz közeledett, immár Caesar ellenfeleként.</p>',
+       vis:stepsVis([{y:'Kr. e. 100',t:'Caesar születése'},{y:'Kr. e. 60',t:'Első triumvirátus: Caesar, Pompeius, Crassus'},{y:'Helytartóként',t:'Gallia meghódítása; hadserege ütőképessé válik'},{y:'Kr. e. 49–48',t:'Polgárháború Caesar és Pompeius között'}]),
+       terms:[['Triumvirátus','három férfi hatalmi szövetsége']]},
+      {h:'Caesar egyeduralma',html:'<p>Pompeius és Caesar polgárháborúja (Kr. e. 49–48) után a győztes Caesar <b>teljhatalomra tett szert</b>: <b>örökös dictatorrá</b> választatta magát.</p><p>Az állam hatékony működését segítő intézkedései: földet osztott a veteránoknak, értékálló aranypénzt veretett, bevezette a szökőéveket tartalmazó <b>julián naptárt</b>. Az egyeduralmat erősítő lépései: a senatus létszámát megemelte (hozzá hű provinciabeliekkel egészítette ki), a hivatalokat tartósan saját magához vonta.</p>',
+       vis:h=>{h.innerHTML='<div class="pc"><div class="pro"><h4>Az állam működését segítette</h4><ul><li>föld a veteránoknak</li><li>értékálló aranypénz</li><li>julián naptár (szökőévek)</li></ul></div><div class="con"><h4>Az egyeduralmat erősítette</h4><ul><li>örökös dictator</li><li>a senatus létszámának növelése (900)</li><li>a hivatalok magához vonása</li></ul></div></div>'},
+       terms:[['Julián naptár','Caesar naptára, szökőévekkel']]},
+      {h:'A merénylet és az új polgárháború',html:'<p>Caesar egyeduralma sokakban felháborodást keltett. <b>Kr. e. 44. március 15-én</b> a senatorok egy köztársaságpárti csoportja meggyilkolta.</p><p>Később Caesar unokaöccse, <b>Octavianus</b> véres polgárháborúkban nemcsak Caesar gyilkosait győzte le, hanem korábbi szövetségesét, <b>Antoniust</b> is (<b>Kr. e. 31</b>, actiumi győzelem). A senatus megszavazta számára az <b>„augustus”</b> (fenséges) címet.</p>',
+       vis:stepsVis([{y:'Kr. e. 44. márc. 15.',t:'Caesar meggyilkolása'},{y:'Polgárháborúk',t:'Octavianus legyőzi Caesar gyilkosait'},{y:'Kr. e. 31',t:'Octavianus legyőzi Antoniust (Actium)'},{y:'Ezután',t:'A senatus az „augustus” címet adja neki'}])},
+      {h:'Augustus: a köztársaság látszata',html:'<p>Augustust a <b>köztársaság helyreállítójaként</b> és a <b>Pax Romana (római béke)</b> megteremtőjeként tisztelték. Valójában a köztársaság látszatával leplezett <b>katonai diktatúrát</b> állandósította. Sok köztársasági tisztséget töltött be egy személyben, és a hatalmát a senatus felhatalmazásával indokolta.</p><p>A valódi hatalmának alapja: a <b>hadsereg</b>, a <b>császári testőrség</b>, a növekvő befolyású <b>császári hivatalok</b> és a <b>császári kincstárba befolyó adók</b>. Helyreállította a közbiztonságot, megújította a vallási életet, a birodalom határait pedig a természetes határokhoz akarta igazítani.</p><p>Augustus uralkodásával kezdődött a <b>császárkor</b>: első szakasza (Kr. u. 1–3. század) a <b>principátus</b>, második fele (3–5. század) a nyílt egyeduralom, a <b>dominátus</b>.</p>',
+       vis:principatusVis,
+       terms:[['Principátus','a császárkor első szakasza (Kr. u. 1–3. sz.), a köztársaság látszatával'],['Dominátus','a császárkor második fele (3–5. sz.), nyílt egyeduralom'],['Pax Romana','a római béke']]},
+      {h:'Mit hagyott ránk a köztársaság?',html:'<p>A köztársaság korához köti az utókor a <b>szabadság, az állampolgári jogok és kötelességek harmóniájának</b> gondolatát. Az újkori politikai szókincs egy része is római eredetű (például szenátus, diktátor). A vesszőnyalábról (fasces) kapta a nevét a fasizmus is.</p><p>Tacitus szerint Augustus korában alig maradt valaki, aki a köztársaságot még látta: az idősebbek is a polgárháborúk alatt születtek, ezért nem tiltakoztak a köztársaság látszata ellen.</p>',
+       vis:h=>{h.innerHTML='<div class="quote">„Otthon minden csendes, a hivatalok elnevezése változatlan […] ugyan hány maradt olyan, aki a köztársaságot láthatta?”<small>Tacitus római történetíró, Kr. u. 1–2. század</small></div>'}}
+     ],
+     check:[
+      Q('Kik alkották az első triumvirátust Kr. e. 60-ban?','Caesar, Pompeius és Crassus',['Caesar, Brutus és Cassius','Marius, Sulla és Cato','Spartacus, Crassus és Pompeius'],'A három férfi titkos szövetsége volt.'),
+      Q('Mi történt Kr. e. 44. március 15-én?','Caesart a senatorok egy köztársaságpárti csoportja meggyilkolta',['Octavianus legyőzte Antoniust','Caesar legyőzte Pompeiust','Spartacus felkelése kitört'],'Egyeduralma sokakban felháborodást keltett.'),
+      Q('Hány évvel Caesar halála után győzte le Octavianus Antoniust (Kr. e. 31)?','13 évvel',['12 évvel','14 évvel','23 évvel'],'44 − 31 = 13.'),
+      Q('Mi volt Augustus hatalmának valódi alapja?','A hadsereg, a császári testőrség, a császári hivatalok és az adók',['A népgyűlés szavazata','A néptribunusok vétójoga','A consulok választása'],'A köztársasági formák csak leplezték a katonai diktatúrát.'),
+      Q('Melyik intézkedés fűződik Caesar nevéhez?','A szökőéveket tartalmazó julián naptár bevezetése',['A XII táblás törvények megalkotása','A néptribunusi hivatal létrehozása','Az adósrabszolgaság eltörlése'],'Emellett földet osztott a veteránoknak, és aranypénzt veretett.')
+     ],
+     sum:['Kr. e. 60: első triumvirátus (Caesar, Pompeius, Crassus); Kr. e. 49–48: polgárháború; Caesar örökös dictator.','Kr. e. 44. március 15.: Caesar meggyilkolása; Kr. e. 31: Octavianus legyőzi Antoniust.','Augustus a köztársaság látszatával leplezett egyeduralmat épített: principátus (Kr. u. 1–3. sz.), majd dominátus (3–5. sz.).'],
+     practice:['forras','boss']}
+  ];
+
+  /* ---------- kérdésbankok ---------- */
+  const QC=(ctx,q,ok,bad,f)=>Object.assign(Q(q,ok,bad,f),{ctx:ctx});
+
+  /* 1. kezdetek */
+  const KEZDET=[
+    Q('Melyik nyelvcsaládba tartoznak a latinok?','Az indoeurópai nyelvcsaládba',['A sémi nyelvcsaládba','A finnugor nyelvcsaládba','A török nyelvcsaládba'],'A latinok a Kr. e. 2. évezred végi népvándorlások idején érkeztek Itáliába.'),
+    Q('Mikor alapították Rómát a mondai hagyomány szerint?','Kr. e. 753-ban',['Kr. e. 510-ben','Kr. e. 1000-ben','Kr. e. 494-ben'],'A régészet igazolta ezt az időpontot.'),
+    Q('Honnan menekült Aeneas, akinek leszármazottaihoz a legenda Róma alapítását köti?','Trójából',['Athénból','Karthágóból','Etruriából'],'Romulus és Remus alakja későbbi kiegészítés.'),
+    Q('Melyik nép gyakorolta a legnagyobb hatást Róma fejlődésére a Latiumtól északra?','Az etruszkok',['A szkíták','A perzsák','A karthágóiak'],'Városállamokat alapítottak, és fejlett városi kultúra jellemezte őket.'),
+    Q('Hány királya volt Rómának a hagyomány szerint, és közülük hány etruszk?','Hét király, az utolsó három etruszk volt',['Öt király, mind latin','Hét király, mind etruszk','Három király, mind etruszk'],'Az etruszk uralom a Kr. e. 6. századra esett.'),
+    Q('Melyik római intézmény ered az etruszk temetési viadalokból?','A gladiátorjátékok',['Az olimpiai játékok','A népgyűlés','A cserépszavazás'],'A rómaiak később már vallási tartalom nélkül szervezték meg őket.'),
+    Q('Mi volt a senatus szerepe a királyok korában?','A király tanácsadó testülete volt',['Törvényhozó népgyűlés','A hadsereg vezérkara','A plebejusok képviselete'],'A senatus a vének tanácsa.'),
+    Q('Kik alkották a királyok korában a senatust?','A patríciusok',['A plebejusok','A rabszolgák','Az etruszk hadvezérek'],'A patríciusok a földbirtokos családok.'),
+    Q('Mit jelent a „senatus” szó?','Vének tanácsa',['A nép gyűlése','Hadvezérek tanácsa','Bírák testülete'],'A senatus tagjai a nemzetségfők voltak.'),
+    Q('Milyen államforma jött létre Rómában Kr. e. 510 körül?','Arisztokratikus köztársaság',['Demokrácia','Császárság','Egyeduralom'],'A patríciusok elűzték a királyt.'),
+    Q('Mi jellemezte a plebejusok többségét a királyok korában?','Kis parcellán dolgozó parasztok voltak, politikai jogok nélkül',['Nagybirtokos nemesek voltak','A hadsereg parancsnokai voltak','Papok voltak'],'Köztük volt kisszámú kézműves és kereskedő is.'),
+    Q('Miben különbözött Itália a görög földtől?','A partvidéke tagolatlanabb volt, ezért a szárazföld volt a fontosabb',['A partvidéke tagoltabb volt, mint a görög földé','Nem volt földművelésre alkalmas medencéje','Elszigetelten feküdt az ókori kereskedelmi útvonalaktól'],'Fekvése kedvező volt, de a hajózásnak a görög földnél kevésbé kedvezett.')
+  ];
+
+  /* 2. patrícius vagy plebejus? */
+  const KINEKC=['Patrícius','Plebejus','Mindkét réteg'];
+  const KINEK=[
+    {q:'A korai köztársaságban kizárólag az ő soraikból kerültek ki a consulok.',a:0,f:'Később az egyik consulnak plebejusnak kellett lennie (Kr. e. 367).'},
+    {q:'Szabad emberek, de kezdetben politikai jogok nélkül.',a:1,f:'A plebejusok kezdetben nem rendelkeztek politikai jogokkal.'},
+    {q:'Többségük kis parcellán dolgozó paraszt volt.',a:1,f:'Közéjük tartozott kisszámú kézműves és kereskedő is.'},
+    {q:'Ők adták a római hadsereg fő erejét jelentő nehézfegyverzetű gyalogságot.',a:1,f:'Ezért tudták kikényszeríteni a követeléseiket.'},
+    {q:'Fenyegetésül kivonultak Rómából a Szent-hegyre.',a:1,f:'Kr. e. 494: a senatus meghátrált.'},
+    {q:'Ők választhattak néptribunusokat a saját érdekeik védelmére.',a:1,f:'A néptribunusok vétójoggal rendelkeztek.'},
+    {q:'A köztársaság kezdetén a közföldeket kizárólag ők bérelhették.',a:0,f:'Kezdetben csak a patríciusok voltak római polgárok.'},
+    {q:'A senatus tagjai kezdetben közülük kerültek ki.',a:0,f:'A senatus tagjai a nemzetségfők voltak.'},
+    {q:'Az adósrabszolgaság veszélye elsősorban őket fenyegette.',a:1,f:'Az adósrabszolgaságot Kr. e. 326-ban törölték el.'},
+    {q:'A XII táblás törvények mindkettőjükre érvényesek voltak.',a:2,f:'A törvények nem tettek különbséget patrícius és plebejus között (a házasságkötést kivéve).'},
+    {q:'A censori tisztség megszerzése kárpótlás volt számukra a születési előjogok elvesztéséért.',a:0,f:'Két censort választottak öt évre a patríciusok közül.'},
+    {q:'Ők alkották a nemzetségekből álló, vérségi elven szerveződő népgyűlés (comitia curiata) magját.',a:0,f:'A curiata tagjai a patríciusok és a hozzájuk tartozó cliensek voltak.'},
+    {q:'Az etruszk királyok szívesebben támaszkodtak volna rájuk a másik réteggel szemben.',a:1,f:'Válaszul a patríciusok elűzték a királyt.'},
+    {q:'A Kr. e. 3. századra jogilag egyenlővé váltak.',a:2,f:'A jogegyenlőség után kezdődött a patríciusok és a vagyonos plebejusok összeolvadása.'},
+    {q:'Az összeolvadás után közülük kerültek ki a nemesség (senatori rend) és a lovagrend tagjai.',a:2,f:'A nemesség a tisztségeket és nagybirtokot birtokolta, a lovagrend a kereskedelmet.'}
+  ];
+
+  /* 3. tisztségek */
+  const TISZTC=['Consul','Praetor','Dictator','Censor','Néptribunus'];
+  const TISZT=[
+    {q:'Békében ő birtokolta a főhatalmat, háborúban a hadsereget vezette. Egyszerre ketten töltötték be.',a:0,f:'A consulok egyenrangúak voltak.'},
+    {q:'A nevével jelölték Rómában az éveket.',a:0,f:'Az éveket a consulok neveivel jelölték.'},
+    {q:'A consulok helyettese; a város rendjét tartotta fenn, és bíráskodott.',a:1,f:'A praetori tisztség betöltői az igazságszolgáltatással foglalkoztak.'},
+    {q:'Nagy veszély esetén választották, legfeljebb hat hónapra.',a:2,f:'A veszély elmúltáig, de legfeljebb hat hónapig tartott.'},
+    {q:'A senatus javaslatára a consul nevezte ki. Ezalatt a többi hivatal nem működhetett.',a:2,f:'A consul önmagát nem nevezhette ki.'},
+    {q:'Kr. e. 443-ban hozták létre; ötévente vagyonbecslést végzett.',a:3,f:'A népgyűlés két censort választott a patríciusok közül.'},
+    {q:'Ő állította össze a senatus névjegyzékét.',a:3,f:'A censorok jelölték ki a senatus tagjait.'},
+    {q:'Személye és háza sérthetetlen volt.',a:4,f:'A tribunus személye „szent és sérthetetlen” volt.'},
+    {q:'Megvétózhatta a plebejusokat sértő törvényeket.',a:4,f:'A vétójog a senatus és egymás döntéseire is vonatkozott.'},
+    {q:'A polgárokat öt vagyoni osztályba sorolta.',a:3,f:'A vagyoni besorolás volt a politikai jogok és a katonáskodás alapja.'},
+    {q:'Évente választották; kezdetben kettő volt belőle, később tíz.',a:4,f:'A plebejusok népgyűlésén (comitia tributa) választották őket.'},
+    {q:'Minden ügyben egyedül, a saját belátása szerint dönthetett, mindenki engedelmeskedni tartozott neki.',a:2,f:'Ilyen kivételes hatalmú személyt ritkán választottak.'},
+    {q:'Kivetette az adókat, ellenőrizte a pénzügyeket.',a:3,f:'A censorok feladata volt.'},
+    {q:'Az igazságszolgáltatás ügyeivel foglalkozó tisztségviselő.',a:1,f:'A praetori tisztség betöltői bíráskodtak.'}
+  ];
+
+  /* 4. idősor */
+  const IDO=[
+    {t:'Róma alapítása a hagyomány szerint',y:'Kr. e. 753'},
+    {t:'A király elűzése, a köztársaság kezdete',y:'Kr. e. 510 körül'},
+    {t:'A néptribunusi hivatal létrehozása',y:'Kr. e. 494'},
+    {t:'A XII táblás törvények',y:'Kr. e. 451–450'},
+    {t:'Az adósrabszolgaság eltörlése',y:'Kr. e. 326'},
+    {t:'A plebejus népgyűlés határozatai a senatus jóváhagyása nélkül is érvényesek',y:'Kr. e. 287'},
+    {t:'Spartacus rabszolgafelkelése',y:'Kr. e. 73–71'},
+    {t:'Az első triumvirátus',y:'Kr. e. 60'},
+    {t:'Caesar meggyilkolása',y:'Kr. e. 44'},
+    {t:'Octavianus legyőzi Antoniust',y:'Kr. e. 31'}
+  ];
+  const IDOQ=[
+    Q('Hány év telt el a néptribunusi hivatal létrehozása (Kr. e. 494) és a plebejus népgyűlés határozatainak teljes érvényesülése (Kr. e. 287) között?','207 év',['107 év','217 év','307 év'],'494 − 287 = 207.'),
+    Q('Hány évvel Caesar meggyilkolása előtt kezdődött a Spartacus-felkelés (Kr. e. 73)?','29 évvel',['19 évvel','39 évvel','13 évvel'],'73 − 44 = 29.'),
+    Q('Hány évvel az adósrabszolgaság eltörlése (Kr. e. 326) után nyíltak meg a plebejusok előtt a legfőbb papi tisztségek (Kr. e. 300)?','26 évvel',['16 évvel','36 évvel','39 évvel'],'326 − 300 = 26.'),
+    Q('Melyik esemény történt a Spartacus-felkelés előtt?','A plebejus népgyűlés határozatainak érvényessége a senatus jóváhagyása nélkül',['Az első triumvirátus','Caesar meggyilkolása','Octavianus győzelme Antonius felett'],'Kr. e. 287 korábbi, mint Kr. e. 73.'),
+    Q('Kb. hány évig állt fenn a köztársaság a kezdetétől (Kr. e. 510 körül) az actiumi győzelemig (Kr. e. 31)?','Kb. 480 évig',['Kb. 280 évig','Kb. 380 évig','Kb. 680 évig'],'510 − 31 = 479.')
+  ];
+
+  /* 5. számolás */
+  const SZAM=[
+    Q('Hányszorosa volt a Caesar idején 900 fős senatus a köztársaság 300 fős senatusának?','Háromszorosa',['Kétszerese','Négyszerese','Hatszorosa'],'900 : 300 = 3.'),
+    Q('A senatus létszáma 300-ról a Kr. e. 1. század elejére 600-ra nőtt. Hány fővel nőtt?','300 fővel',['200 fővel','600 fővel','100 fővel'],'600 − 300 = 300.'),
+    Q('Ha minden évben két új consult választottak, és senki sem lett újraválasztva a következő évre, hány consul töltötte be a tisztséget 10 év alatt?','20',['10','5','40'],'2 · 10 = 20.'),
+    Q('A néptribunusok száma kezdetben kettő volt, később tíz. Hány fővel nőtt?','8 fővel',['2 fővel','10 fővel','12 fővel'],'10 − 2 = 8.'),
+    Q('Ha egy katona 20 évesen állt be a hadseregbe, és 16 évig szolgált, hány éves volt leszereléskor?','36 éves',['26 éves','30 éves','46 éves'],'20 + 16 = 36.'),
+    Q('A censorok ötévente végeztek vagyonbecslést. Hányszor kerülhetett erre sor 25 év alatt?','5-ször',['3-szor','4-szer','25-ször'],'25 : 5 = 5.'),
+    Q('Caesar Kr. e. 100-ban született, és Kr. e. 44-ben halt meg. Hány évet élt?','56 évet',['46 évet','66 évet','144 évet'],'100 − 44 = 56.'),
+    Q('Hány év telt el az első triumvirátus (Kr. e. 60) és Caesar meggyilkolása (Kr. e. 44) között?','16 év',['14 év','26 év','60 év'],'60 − 44 = 16.'),
+    Q('Az első vagyoni osztálynak több szavazata volt, mint a többi osztálynak együtt. Összesen öt osztály volt; hány osztály alkotta „a többit”?','4',['3','5','2'],'5 − 1 = 4.'),
+    Q('Hány évvel a XII táblás törvények (Kr. e. 451) után törölték el az adósrabszolgaságot (Kr. e. 326)?','125 évvel',['115 évvel','135 évvel','225 évvel'],'451 − 326 = 125.')
+  ];
+
+  /* 6. hamis állítás */
+  const IGAZ=[
+    FALSE('A consulok életük végéig viselték a tisztségüket.',['Két egyenrangú consul állt az állam élén.','Az éveket a consulok neveivel jelölték.','Békében a consulok birtokolták a főhatalmat, háborúban a hadsereget vezették.'],'A tisztségeket legtöbbször egy évre töltötték be, és a következő évre nem lehetett újraválasztani.'),
+    FALSE('A dictatori tisztséget legfeljebb egy évig lehetett betölteni.',['Nagy veszély esetén nevezték ki a dictatort.','A dictatort a senatus javaslatára a consul nevezte ki.','A dictator ideje alatt a többi hivatal nem működhetett.'],'A dictatort legfeljebb hat hónapra nevezték ki.'),
+    FALSE('A néptribunusok csak a patríciusok érdekeit védték.',['A néptribunusok megvétózhatták a plebejusokat sértő törvényeket.','A néptribunus személye sérthetetlen volt.','A néptribunusi tisztség létrehozására Kr. e. 494-ben került sor.'],'A néptribunusok a plebejusok érdekeit képviselték.'),
+    FALSE('A XII táblás törvények megszüntették az adósrabszolgaságot.',['A törvényeket tíz, majd tizenkét táblán foglalták össze.','A törvények szigorúan védték a magántulajdont.','A törvények a családot tekintették a társadalom alapjának.'],'Az adósrabszolgaság megmaradt, csak Kr. e. 326-ban törölték el.'),
+    FALSE('A censorok feladata a hadvezetés volt.',['A censorok vagyonbecslést végeztek.','A censorok jelölték ki a senatus tagjait.','A censori hivatalt Kr. e. 443-ban hozták létre.'],'A hadsereget a consulok vezették.'),
+    FALSE('A comitia tributa a vagyoni elv szerint szerveződött.',['A comitia curiata a vérségi elven alapult.','A comitia centuriata az öt vagyoni osztály szerint szavazott.','A comitia tributa területi alapon szerveződött.'],'A vagyoni elv a comitia centuriatára jellemző.'),
+    FALSE('Róma első provinciája Hispánia lett.',['Róma első provinciája Szicília volt.','A provinciák lakói adót fizettek Rómának.','Provinciának az Itálián kívüli, meghódított területeket nevezték.'],'Az első provincia a Karthágó elleni háborúkban szerzett Szicília volt.'),
+    FALSE('Marius a vagyonos parasztokból szervezte meg az új hadsereget.',['Az új rendszerben a katonák zsoldot és ellátást kaptak.','A leszerelő katonák földhöz jutottak.','A katonák 16 évig szolgáltak.'],'Az új hadsereg a vagyontalan polgárokból állt.'),
+    FALSE('A Spartacus-felkelést a paraszthadsereg verte le.',['A Spartacus-felkelés az ókor legjelentősebb rabszolgalázadása volt.','A felkelés Kr. e. 73–71 között zajlott.','A felkelés leverése növelte Crassus és Pompeius befolyását.'],'Már a zsoldosokból álló légiók verték le.'),
+    FALSE('Caesar bevezette a naptárt, amelyben nem voltak szökőévek.',['Caesar földet osztott a veteránoknak.','Caesar értékálló aranypénzt veretett.','Caesar örökös dictatorrá választatta magát.'],'A julián naptár szökőéveket tartalmazott.'),
+    FALSE('Augustus megszüntette a köztársasági tisztségeket, és nyíltan királynak nevezte magát.',['Augustus hatalmát a senatus felhatalmazásával indokolta.','Augustus uralkodásával kezdődött a császárkor.','Hatalmának alapja a hadsereg és a császári testőrség volt.'],'Augustus a köztársaság látszatát megtartotta.'),
+    FALSE('A latinok az etruszkoktól északra, Etruriában telepedtek le.',['A latinok indoeurópai nyelvet beszéltek.','A hagyomány Róma alapítását Kr. e. 753-ra teszi.','Róma hét királyából az utolsó három etruszk volt.'],'A latinok a Tiberistől délre, Latiumban éltek.')
+  ];
+
+  /* 7. több helyes válasz */
+  const TOBB=[
+    MS('Jelöld meg az etruszk eredetű római hatalmi jelvényeket!',['Bíborszegélyű tóga','Bárddal ékesített vesszőnyaláb (fasces)','Sassal díszített elefántcsont jogar'],['Julián naptár','Zsoldoshadsereg'],'A trónszék is etruszk eredetű volt.'),
+    MS('Mit követeltek a plebejusok?',['Jogegyenlőséget, római polgárjogot','Részesedést a közföldekből (a vagyonosabbak)','Az adósrabszolgaság eltörlését (a szegényebbek)'],['A senatus megszüntetését','A király visszahívását'],'A plebejusok nem a senatus megszüntetését akarták, hanem részesedést a jogokból.'),
+    MS('Melyek voltak a censorok feladatai?',['Vagyonbecslés ötévente','A polgárok besorolása az öt vagyoni osztályba','A senatus tagjainak kijelölése','Adók kivetése, a pénzügyek ellenőrzése'],['A légiók vezetése'],'A hadvezetés a consulok feladata volt.'),
+    MS('Mi igaz a comitia centuriatára?',['Vagyoni osztályok szerint szerveződött','Csoportonként (centuriánként) szavaztak','Megválasztotta a főhivatalnokokat és törvényeket hozott'],['Csak plebejusok vehettek részt rajta','Területi alapon szerveződött'],'A területi elv a comitia tributára jellemző.'),
+    MS('Mely intézkedések fűződnek Caesarhoz?',['Földet osztott a veteránoknak','Értékálló aranypénzt veretett','Bevezette a julián naptárat','Megemelte a senatus létszámát'],['Eltörölte a dictatori tisztséget'],'Caesar éppen örökös dictatorrá választatta magát.'),
+    MS('Mi tartozott Augustus hatalmának valódi alapjához?',['A hadsereg','A császári testőrség','A császári kincstárba befolyó adók','A növekvő befolyású császári hivatalok'],['A népgyűlés szavazata'],'A köztársasági formák csak leplezték a katonai diktatúrát.'),
+    MS('Kik nem rendelkeztek politikai jogokkal a köztársaság Rómájában?',['A nők','A rabszolgák','A plebejusok (sokáig)'],['A patríciusok','A consulok'],'Nem volt általános választójog.'),
+    MS('Mi okozta a római hadsereg válságát?',['A parasztok tönkrementek, csökkent a hadra foghatók száma','A hosszú, távoli hadjáratok veszélyeztették az otthoni gazdaságokat','A zsákmány már nem volt elég kárpótlás'],['A senatus feloszlatta a légiókat','A plebejusok megtagadták az adófizetést'],'A válságot a zsoldoshadsereg bevezetése oldotta meg.')
+  ];
+
+  /* 8. ok és következmény */
+  const OK=[
+    Q('Miért tudtak eredményesen fenyegetőzni a plebejusok a város elhagyásával?','Mert ők adták a hadsereg fő erejét, a nehézfegyverzetű gyalogságot',['Mert ők birtokolták a közföldeket','Mert ők alkották a senatust','Mert a patríciusoknak nem volt fegyverük'],'A háborúk csak belső egység mellett lehettek sikeresek.'),
+    Q('Mi lett a Szent-hegyre vonulás következménye?','A senatus meghátrált: a plebejusok néptribunusokat választhattak',['A plebejusok új várost alapítottak','A senatus megszűnt','A plebejusok megszerezték a consuli tisztséget'],'Kr. e. 494.'),
+    Q('Miért vállalhattak hivatalt főleg a vagyonos emberek?','Mert a hivatalnokok nem kaptak fizetést, a tisztség pedig sok kiadással járt',['Mert a tisztséget pénzért árulták','Mert csak földbirtokosok lehettek katonák','Mert a hivatalokat örökölni lehetett'],'Ezért megvesztegethetőségük esélye is kisebb volt.'),
+    Q('Miért választottak ugyanarra a tisztségre több embert?','Hogy egymást ellenőrizhessék, és elkerüljék a visszaéléseket',['Mert nem akadt elég jelentkező','Hogy a plebejusok is bekerüljenek','Hogy gyorsabban döntsenek'],'A hivatalnok a másik döntését akár érvényteleníthette is.'),
+    Q('Miért szűnhetett meg Kr. e. 326-ban az adósrabszolgaság?','A hódítások révén nagyszámú rabszolga áramlott Rómába',['Mert a patríciusok önként lemondtak a tulajdonukról','Mert megszűnt a magántulajdon védelme','Mert Karthágó kötelezte erre Rómát'],'Így lehetővé vált a plebejusok régi követelésének teljesítése.'),
+    Q('Miért mentek tönkre sokan a római parasztok közül a hódítások korában?','A hosszú hadjáratok elvonták a munkaerőt, és a nagybirtokok olcsó rabszolgamunkájával nem versenyezhettek',['Mert megszűnt a gabonatermesztés','Mert a patríciusok megadóztatták őket','Mert a rabszolgák elfoglalták a földjeiket'],'A tönkrement parasztok Rómába költöztek.'),
+    Q('Mi lett a földjüket elvesztett parasztok sorsa?','Rómába költöztek, és az antik proletariátus tagjai lettek',['Provinciákban kaptak földet','A senatus tagjai lettek','Visszatértek az etruszk városokba'],'Egy részük az ingyenélő tömeget gyarapította.'),
+    Q('Miért csökkent a hadra foghatók száma?','A hadsereg zömét az önmagukat felfegyverző parasztok adták, és ők tönkrementek',['Mert megtiltották a plebejusok katonáskodását','Mert a rabszolgák felkeltek','Mert Róma kevés háborút vívott'],'A hadsereg válsága Észak-Afrikában vált nyilvánvalóvá.'),
+    Q('Miért vált vonzóvá a katonai szolgálat a vagyontalanok számára?','A leszerelő katonák (veteránok) földhöz jutottak',['Mert nem kellett háborúzniuk','Mert a senatus tagjai lehettek','Mert mentesültek az adók alól'],'Emellett felszerelést, zsoldot és ellátást is kaptak.'),
+    Q('Miért tartott a senatus Pompeiustól?','Sikerei láttán túlzottnak találta a hadvezér hatalmát, ezért veteránjainak nem adott földet',['Mert Pompeius meg akarta szüntetni a senatust','Mert Pompeius a plebejusok vezére volt','Mert Pompeius Karthágóval szövetkezett'],'Pompeius a senatushoz közeledett, immár Caesar ellenfeleként.'),
+    Q('Miért gyilkolták meg Caesart?','Egyeduralma sokakban felháborodást keltett, ezért a senatorok egy köztársaságpárti csoportja megölte',['Mert a plebejusok fellázadtak ellene','Mert Antonius és Octavianus összeesküdött ellene a Forumon','Mert elvesztette a polgárháborút'],'Kr. e. 44. március 15.'),
+    Q('Miért nem tiltakoztak Augustus kortársai a köztársaság látszata ellen (Tacitus szerint)?','Alig maradt olyan ember, aki a köztársaságot még látta, az idősebbek is a polgárháborúk alatt születtek',['Mert Augustus elnémította a senatust','Mert a nép szerette az adókat','Mert a tiltakozást törvény büntette'],'Ugyan hány maradt olyan, aki a köztársaságot láthatta?')
+  ];
+
+  /* 9. forráselemzés */
+  const FORRAS=[
+    QC('„Bár a szavazásból egyetlen egy polgár sincs kizárva, a hatalom még sincs a szegények és a tömegek kezében. A viszonyokat nem a személyek száma, hanem tekintélye alapján kell megítélni.”<br><small>Cicero római államférfi és filozófus, Kr. e. 1. század</small>','Miért nem a szegények döntöttek a népgyűlésen, bár senkit sem zártak ki a szavazásból?','A csoportonként (centuriánként) szavazó rendszerben az első, legvagyonosabb osztálynak több szavazata volt',['Mert a szavazás titkos volt','Mert a szegények nem utazhattak Rómába','Mert a senatus mindig megsemmisítette a döntést'],'A comitia centuriatán a vagyon számított.'),
+    QC('„[…] a kéz nem viszi az ételt a szájhoz, a száj nem fogadja el, amit adnak neki, a fogak pedig nem rágják meg. Haragjukban éhséggel akarván megzabolázni a gyomrot, azzal együtt az egész testet teljes sorvadásra juttatták a tagok.”<br><small>Egy senator tanmeséje a Kr. e. 5. századból, amellyel a Rómából kivonuló és jogokat követelő plebejusokat megnyugtatta</small>','Melyik társadalmi csoportnak feleltethető meg a tanmesében a gyomor?','A patríciusoknak (a vezető rétegnek)',['A rabszolgáknak','Az etruszk királyoknak','A néptribunusoknak'],'A „többi testrész” a munkát végző plebejusokat jelképezi.'),
+    QC('„[…] összeesküdtek hát, hogy a kéz nem viszi az ételt a szájhoz […] azzal együtt az egész testet teljes sorvadásra juttatták a tagok.”<br><small>A senator tanmeséje (Kr. e. 5. század)</small>','Mi lehetett a tanmese tanulsága a rómaiak számára?','A társadalmi csoportok egymásra vannak utalva, egyik sem élhet a másik nélkül',['A gyomor a legfontosabb testrész','A plebejusoknak mindig engedelmeskedniük kell','A munka nem fontos'],'A senator ezzel akarta lecsillapítani a plebejusokat.'),
+    QC('„Már kora reggel kimegy a forumra, és tárgyal azok ügyében, akik megkérték rá, majd mikor visszatér birtokára, télidőben egyszerű öltözetben, nyáron pedig ruhátlanul dolgozik, együtt étkezik cselédeivel, ugyanabból a kenyérből eszik, és ugyanabból a borból iszik, mint azok.”<br><small>Plutarkhosz leírása a Kr. e. 2. században élt Cato censorról</small>','Milyen tulajdonságokat tartottak erénynek a köztársaság korában a szöveg alapján?','A szorgalmat, az egyszerű életmódot és a közösség ügyeiért végzett munkát',['A gazdagságot és a fényűzést','A katonai győzelmeket mindenek felett','A műveltséget és a szónoki pompát'],'Cato a forumon másokért tárgyalt, otthon maga is dolgozott.'),
+    QC('„A néptribunus személye szent és sérthetetlen, […] mert a népnek van szentelve, és a nép érdekeiért harcol. De ha hűtlenné válik hivatásához, ha igazságtalanul jár el a néppel szemben […], önmagát fosztja meg méltóságától, mert nem végzi el azt, amiért kapta.”<br><small>Plutarkhosz</small>','Mikor távolítható el egy néptribunus a szöveg szerint?','Ha hűtlenné válik hivatásához, és igazságtalanul jár el a néppel szemben',['Ha egy évig hivatalban volt','Ha a senatus úgy dönt','Ha a consul megparancsolja'],'A tribunus feladata a nép érdekeinek védelme.'),
+    QC('„Az ötödik consulság vége felé Marius […] annyira vágyott a hatodik elnyerésére, mint más az elsőre sem. Hízelgéseivel igyekezett népszerűvé tenni magát […].”<br><small>Plutarkhosz</small>','Miért volt törvénytelen Marius hatalomgyakorlása?','Egymás után többször töltötte be a consuli tisztséget, pedig a hivatalnok a következő évre nem volt újraválasztható',['Mert plebejusként consul lett','Mert dictatort nevezett ki','Mert a senatus tagja volt'],'Az egyéves megbízatás és az újraválasztás tilalma a túlhatalom ellen védett.'),
+    QC('„[Sulla] mintegy hatezer embert összegyűjtött a Circusban, a senatust pedig Bellona templomába hívta össze. Akkor kezdett hozzá beszédéhez, midőn kirendelt katonái elkezdték a hatezer ember felkoncolását. […] néhány gonosztevő megfenyítése folyik, mondotta […]”<br><small>Plutarkhosz</small>','Mivel félemlítette meg Sulla a senatust?','A senatus ülése közben katonáival lemészároltatta a hatezer embert, és nyugodtan folytatta',['Hadsereget vezetett Karthágó ellen','Dictatori címet követelt a néptől','Törvénykönyvet hirdetett'],'Erőszakkal és törvényes ítélet nélküli gyilkolással szerzett tekintélyt.'),
+    QC('„Caesar kibékítette Pompeiusszal Marcus Crassust is, […] szövetkezett mind a kettővel, hogy Rómában semmi ne történhessék, amit hármuk közül akár egy is nem akarna.”<br><small>Suetonius történetíró, Kr. u. 1–2. század</small>','Miért volt veszélyes a triumvirátus a köztársaságra?','A három férfi megállapodása megkerülte a senatust és a törvényes hivatalokat',['Mert a triumvirek megszüntették a hadsereget','Mert a triumvirátus plebejusokból állt','Mert a három férfi közül egyik sem volt katona'],'A hatalom három ember kezében összpontosult.'),
+    QC('„Valaki […] fehér szalagos babérkoszorút nyomott Caesar szobra fejébe. A két néptribunus […] letépte a fehér szalagot a koszorúról, a tettest pedig megbilincseltette […]”<br><small>Suetonius</small>','Miért tiltakoztak a néptribunusok Caesar szobrának megkoszorúzása ellen?','A fehér szalagos koszorút királyi jelképnek tekintették, és a királyi hatalom visszatérésétől tartottak',['Mert a szobor a Szent-hegyen állt','Mert Caesar plebejus volt','Mert a koszorút a senatus tiltotta'],'Caesar ezután megfosztotta hivatalától a két tribunust.'),
+    QC('„Tizenkilenc éves koromban a magam költségén hadsereget szerveztem, melynek segítségével a párturalomtól szorongatott államot felszabadítottam. Ezen a címen a senatus kitüntető határozatával tagjai közé választott.”<br><small>Augustus politikai végrendelete, Kr. u. 1. század</small>','Mit akar elhitetni magáról Augustus ebben a szövegrészben?','Hogy a köztársaság megmentőjeként, a senatus elismerésével lépett fel',['Hogy sosem szervezett hadsereget','Hogy király akart lenni','Hogy a plebejusok választották meg'],'A hatalmát a senatus felhatalmazásával indokolta.'),
+    QC('„[…] légióit szinte ellenségként egészen Róma alá vonultatta, és követeket küldve a városba, a hadsereg nevében magának követelte a consulságot. […] a küldöttség vezetője […] kardja markolatára mutatva nem habozott a tanács színe előtt kijelenteni: »Majd megteszi ez, ha ti nem teszitek.«”<br><small>Suetonius Octavianusról</small>','Mi adott nyomatékot Octavianus követeléseinek?','A Róma alá vonuló légiók fenyegetése',['A népgyűlés többségi szavazata','A néptribunusok vétója','A régi consulok támogatása'],'Hatalma valódi alapja a hadsereg volt.'),
+    QC('„Otthon minden csendes, a hivatalok elnevezése változatlan; az ifjabbak az [Kr. e. 31-es] actiumi győzelem után, de az idősebbek is nagyrészt a polgárháborúk alatt születtek: ugyan hány maradt olyan, aki a köztársaságot láthatta?”<br><small>Tacitus római történetíró, Kr. u. 1–2. század</small>','Miért nem tiltakoztak Augustus kortársai a köztársaság látszata ellen, Tacitus szerint?','Alig élt már olyan ember, aki a valódi köztársaságot ismerte volna',['Mert Augustus megvesztegette őket','Mert a hivatalok neve megváltozott','Mert a senatus betiltotta a gyűléseket'],'A hivatalok nevei megmaradtak, a tartalom megváltozott.'),
+    QC('„Tisztségeket, hivatalokat a törvényes kor elérése előtt is ellátott, egyes újfajta méltóságokat pedig élete végéig viselt.”<br><small>Suetonius Augustusról</small>','Mi mutat ebben a mondatban a köztársasági szabályok megsértésére?','A törvényes kor előtt töltött be hivatalokat, és tisztségeket élete végéig viselt',['Egynél több hivatalnok töltötte be ugyanazt a tisztséget','Fizetést utasított vissza','A néptribunusi vétót tiszteletben tartotta'],'A köztársaságban a hivatalok egyévesek voltak.')
+  ];
+
+  /* 10. Róma vagy Athén */
+  const ATHC=['Róma','Athén','Mindkettő'];
+  const ATH=[
+    {q:'Az állam élén két egyenrangú consul állt.',a:0,f:'A consulok egy évre kaptak megbízatást.'},
+    {q:'A népgyűlés minden férfi polgár számára nyitva állt, és mindenki szavazata egyenlő súlyú volt.',a:1,f:'Athénban közvetlen demokrácia működött.'},
+    {q:'A népgyűlésen vagyoni osztályok szerint, csoportonként szavaztak, és a legvagyonosabbak döntötték el az ügyeket.',a:0,f:'A római comitia centuriata ilyen volt.'},
+    {q:'A nők és a rabszolgák nem rendelkeztek politikai jogokkal.',a:2,f:'Egyik állam sem volt demokrácia a mai értelemben.'},
+    {q:'Nagy veszély esetén legfeljebb hat hónapra kinevezett, korlátlan hatalmú vezető irányította az államot.',a:0,f:'Ez a dictator volt.'},
+    {q:'Ugyanazt a tisztséget több hivatalnok töltötte be, hogy elkerüljék a visszaéléseket.',a:2,f:'A tankönyv szerint a rómaiak a görögökhöz hasonlóan jártak el.'},
+    {q:'Cserépszavazással tíz évre száműzhettek egy veszélyesnek tartott politikust.',a:1,f:'Ez az osztrakiszmosz.'},
+    {q:'A társadalom vezető rétege eredetileg a földbirtokos nemesség volt (patríciusok, illetve eupatridák).',a:2,f:'Mindkét helyen a nemesség birtokolta kezdetben a hatalmat.'},
+    {q:'A tisztségviselő vétójogával érvényteleníthette a plebejusokat sértő törvényeket.',a:0,f:'A néptribunusok joga volt.'},
+    {q:'A hatalomból kiszorult alsóbb réteg (plebejusok, illetve démosz) politikai jogokat követelt a nemességtől.',a:2,f:'Rómában a küzdelem kb. Kr. e. 494-től Kr. e. 287-ig tartott.'},
+    {q:'A közügyekben való részvételt Periklész idején díjazták.',a:1,f:'Így a szegényebb polgárok is részt vehettek a közéletben.'},
+    {q:'Az ötévente tartott vagyonbecslés alapján sorolták be a polgárokat vagyoni osztályokba.',a:0,f:'Ezt a censorok végezték.'}
+  ];
+
+  /* fogalmak */
+  const TERMS=[
+    ['Latinok','indoeurópai nép; a Tiberis déli partján, Latiumban éltek, ők alapították Rómát'],
+    ['Etruszkok','Latiumtól északra élő nép; városállamok, fejlett városi kultúra; Róma utolsó három királya etruszk volt'],
+    ['Patrícius','földbirtokos nemzetségek tagja; a vezető réteg, kezdetben csak ők voltak teljes jogú polgárok'],
+    ['Plebejus','szabad, de kezdetben politikai jogok nélküli római: paraszt, kézműves, kereskedő'],
+    ['Senatus','a vének tanácsa; a köztársaságban 300 fő, törvényeket kezdeményezett, a külpolitikát irányította'],
+    ['Consul','az állam élén álló két egyenrangú tisztviselő; békében főhatalom, háborúban hadvezetés'],
+    ['Praetor','a consulok helyettese; a város rendje és bíráskodás'],
+    ['Quaestor','pénzügyekkel foglalkozó tisztviselő'],
+    ['Censor','ötévente vagyonbecslést végző tisztviselő; a polgárokat vagyoni osztályokba sorolta, a senatus névjegyzékét állította össze'],
+    ['Dictator','végveszélyben kinevezett, korlátlan hatalmú vezető; legfeljebb hat hónapra'],
+    ['Néptribunus','a plebejusok védelmezője; sérthetetlen, vétójoga van; Kr. e. 494'],
+    ['Vétó','tiltó jog: a tisztviselő érvényteleníthet egy döntést vagy törvényt'],
+    ['Magistratus','választott tisztségviselő a köztársaságban'],
+    ['Kollegialitás elve','a tisztséget nem egy, hanem több hivatalnok tölti be, hogy ellenőrizzék egymást'],
+    ['Fasces','bárddal ékesített vesszőnyaláb; a hatalom jelképe, amelyet a liktorok vittek; etruszk eredetű'],
+    ['Liktor','a tisztségviselőt kísérő törvényszolgák, akik a fascest vitték'],
+    ['Comitia curiata','a vérségi elv szerinti ősi népgyűlés (patríciusok és cliensek)'],
+    ['Comitia centuriata','vagyoni osztályok szerint, csoportonként szavazó népgyűlés; főhivatalnokokat választ, törvényt hoz'],
+    ['Comitia tributa','területi alapon szerveződő népgyűlés; a plebejusok gyűlése, néptribunusokat választ'],
+    ['Ager publicus','közföld: a legyőzött népektől elvett állami föld'],
+    ['Adósrabszolgaság','tartozás miatti rabszolgasorba kerülés; Kr. e. 326-ban törölték el'],
+    ['XII táblás törvények','Róma első írott törvényei (Kr. e. 451–450), patríciusokra és plebejusokra egyaránt vonatkoztak'],
+    ['Provincia','Itálián kívüli, meghódított terület; lakói adót fizettek; az első Szicília volt'],
+    ['Antik proletariátus','földjét vesztett, Rómába költözött szegény városi réteg'],
+    ['Légió','a római hadsereg fő egysége; Marius reformja után zsoldosokból állt'],
+    ['Veterán','leszerelt katona; az új rendszerben földet kapott'],
+    ['Triumvirátus','három férfi hatalmi szövetsége (az első: Caesar, Pompeius, Crassus, Kr. e. 60)'],
+    ['Principátus','a császárkor első szakasza (Kr. u. 1–3. század), a köztársaság látszatával leplezett egyeduralom'],
+    ['Dominátus','a császárkor második fele (3–5. század), nyílt egyeduralom'],
+    ['Pax Romana','a római béke, Augustus korának jelképe']
+  ];
+
+  /* záró kvíz: vegyes kérdések */
+  const POOL=KEZDET.concat(OK,IGAZ,SZAM.slice(0,6),IDOQ.slice(0,3),TOBB,
+    KINEK.slice(0,8).map(x=>toQ(x,KINEKC)),
+    TISZT.slice(0,10).map(x=>toQ(x,TISZTC)),
+    ATH.map(x=>toQ(x,ATHC)));
+
+  /* ---------- játékmotor-kiegészítések: fotós és többválasztós kérdés ---------- */
+  function play(box,items,cfg,done){
+    const queue=shuffle(items).map(i=>Object.assign({},i));
+    let idx=0, locked=false;
+    function render(){
+      if(idx>=queue.length){keyHandler=null;done();return}
+      const it=queue[idx], multi=!!it.m;
+      const base=it.o||cfg.options;
+      let opts=base.map((t,k)=>({k:k,t:t}));
+      if(it.o&&cfg.shuffle!==false)opts=shuffle(opts);
+      locked=false;
+      box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div>'+
+        '<div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+        (it.ctx?'<blockquote class="ctx">'+it.ctx+'</blockquote>':'')+
+        (it.img?'<div class="pcard photo"><img src="'+PH[it.img]+'" alt="Azonosítandó fotó"><p class="pq">'+it.q+'</p></div>':'<div class="pcard"><p class="pq">'+it.q+'</p>'+(multi?'<p class="small muted" style="margin-top:6px">Jelöld meg az összes helyes választ, majd nyomd meg az Ellenőrzés gombot.</p>':'')+'</div>')+
+        '<div class="popts'+(multi||base.some(t=>t.length>44)?' one':'')+'" id="po"></div>'+(multi?'<div class="row"><button class="btn primary" type="button" id="chk">Ellenőrzés</button></div>':'')+'<div id="pf"></div>';
+      const po=$('#po',box), btns=[];
+      opts.forEach((o,n)=>{
+        const b=document.createElement('button');b.type='button';
+        if(multi){
+          b.className='opt chk';b.setAttribute('aria-pressed','false');
+          b.innerHTML='<i aria-hidden="true"></i><span>'+o.t+'</span>';
+          b.addEventListener('click',()=>{if(locked)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));$('i',b).textContent=on?'✓':''});
+        }else{
+          b.className='opt'+(base.some(t=>t.length>44)?' tall':'');
+          b.textContent=(opts.length>2?(n+1)+'. ':'')+o.t;
+          b.addEventListener('click',()=>answer(o,b));
+        }
+        po.appendChild(b);btns.push(b);
+      });
+      if(multi)$('#chk',box).addEventListener('click',checkMulti);
+      keyHandler=function(e){
+        const t=e.target&&e.target.tagName;if(t==='INPUT')return;
+        if(!locked){
+          if(multi){if(/^[1-5]$/.test(e.key)&&btns[+e.key-1]){btns[+e.key-1].click()}return}
+          if(e.key==='ArrowLeft'&&opts.length===2){e.preventDefault();btns[0].click()}
+          else if(e.key==='ArrowRight'&&opts.length===2){e.preventDefault();btns[1].click()}
+          else if(/^[1-5]$/.test(e.key)&&opts.length>2&&btns[+e.key-1]){btns[+e.key-1].click()}
+        }else if(e.key==='Enter'){const nx=$('#pn',box);if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+      };
+      function feedback(ok,gain,extra){
+        const fb=$('#pf',box);
+        fb.className='pfb '+(ok?'ok':'bad');
+        fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+extra+'</div>'+(it.f?'<div>'+it.f+'</div>':'')+
+          '<div><button class="btn primary" type="button" id="pn">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
+        $('#pn',box).addEventListener('click',()=>{idx++;render()});
+        $('#pn',box).focus();
+      }
+      function score(ok){
+        let gain=0;
+        if(!it._r){G.total++;if(ok){G.ok++;gain=10}}else if(ok){gain=4}
+        G.xp+=gain;
+        if(!ok){$('.pcard',box).classList.add('shake');if(!it._r){const c=Object.assign({},it);c._r=true;queue.push(c)}}
+        return gain;
+      }
+      function answer(o,b){
+        if(locked)return;locked=true;
+        const ok=(o.k===it.a);
+        btns.forEach((x,n)=>{x.disabled=true;if(opts[n].k===it.a)x.classList.add('ok')});
+        if(!ok)b.classList.add('bad');
+        const gain=score(ok);
+        feedback(ok,gain,ok?'':' A jó válasz: <b>'+base[it.a]+'</b>.');
+      }
+      function checkMulti(){
+        if(locked)return;
+        const sel=btns.map(b=>b.getAttribute('aria-pressed')==='true');
+        if(!sel.some(x=>x)){return}
+        locked=true;$('#chk',box).disabled=true;
+        let ok=true;
+        btns.forEach((b,n)=>{
+          const want=it.m.indexOf(opts[n].k)>=0, got=sel[n];
+          b.disabled=true;
+          if(want&&got){b.classList.add('ok');$('i',b).textContent='✓'}
+          else if(!want&&got){b.classList.add('bad');$('i',b).textContent='✗';ok=false}
+          else if(want&&!got){b.classList.add('miss');ok=false}
+        });
+        const gain=score(ok);
+        feedback(ok,gain,ok?'':' A szaggatott keretű válaszok is helyesek lettek volna, a piros jelzésűek nem.');
+      }
+    }
+    render();
+  }
+
+
+  /* ---------- fogalomkártyák ---------- */
+  function runCards(L){
+    const game=$('#game');
+    let queue=shuffle(TERMS.map((t,i)=>i)), flipped=false, seen={}, done=0;
+    function draw(){
+      if(!queue.length){finish(L,'A '+TERMS.length+' kulcsfogalom: '+TERMS.map(t=>t[0].toLowerCase()).join(', ')+'.');return}
+      const t=TERMS[queue[0]];
+      game.innerHTML='<div class="pbar"><span style="width:'+Math.round(done/TERMS.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő kártya: '+queue.length+'</span><span>Elsőre tudtam: '+G.ok+'</span></div>'+
+        '<button class="fc" type="button" id="fc"><span class="t">'+t[0]+'</span>'+(flipped?'<span class="d">'+t[1]+'</span>':'<span class="hint">Gondold végig a magyarázatot, majd koppints a kártyára.</span>')+'</button>'+
+        (flipped?'<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="know">Tudtam</button><button class="btn" type="button" id="no">Még nem</button></div>':'');
+      $('#fc').addEventListener('click',()=>{flipped=!flipped;draw()});
+      if(flipped){
+        $('#know').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;G.ok++;G.xp+=3}seen[i]=true;done++;flipped=false;draw()});
+        $('#no').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;seen[i]=true}queue.push(i);flipped=false;draw()});
+      }
+    }
+    draw();
+  }
+
+
+  /* ---------- pályák ---------- */
+  const LEVELS=[
+    {id:'kezdet',t:'Itália és Róma kezdetei',g:'Latinok, etruszkok, királyok',i:'city',intro:'Kérdések Itália természeti adottságairól, a latinokról, az etruszkokról és a köztársaság kezdeteiről.',
+     run:L=>play($('#game'),KEZDET,{},()=>finish(L,'Latinok: indoeurópai nép, Latium (a Tiberistől délre). Róma alapítása a hagyomány szerint Kr. e. 753. Az utolsó három király etruszk volt; etruszk eredetű a fasces, a bíborszegélyű tóga, a jogar, a trónszék és a gladiátorjáték. Kr. e. 510 körül a patríciusok elűzték a királyt.'))},
+    {id:'kinek',t:'Patrícius vagy plebejus?',g:'Melyik réteghez tartozik?',i:'people',intro:'Döntsd el, melyik társadalmi rétegre igaz az állítás. A billentyűzeten az 1–3 számok is működnek.',
+     run:L=>play($('#game'),KINEK,{options:KINEKC},()=>finish(L,'Patrícius: földbirtokos nemzetségek, kezdetben ők a teljes jogú polgárok, a senatus és a consulok. Plebejus: szabad, de kezdetben jogtalan; paraszt, kézműves, kereskedő, a hadsereg gyalogsága. A XII táblás törvények és a Kr. e. 3. századi jogegyenlőség mindkettőjükre vonatkozott.'))},
+    {id:'tisztseg',t:'Melyik tisztség?',g:'Öt hivatal, tizennégy feladat',i:'ballot',intro:'Melyik tisztséghez tartozik a feladat? A billentyűzeten az 1–5 számok is működnek.',
+     run:L=>play($('#game'),TISZT,{options:TISZTC},()=>finish(L,'Consul: főhatalom, hadvezetés, két fő. Praetor: a város rendje, bíráskodás. Dictator: végveszélyben, legfeljebb hat hónapra. Censor (Kr. e. 443): vagyonbecslés, osztályokba sorolás, a senatus névjegyzéke, adók. Néptribunus (Kr. e. 494): a plebejusok védelmezője, sérthetetlen, vétójoga van. Quaestor: pénzügyek.'))},
+    {id:'ido',t:'Idősor-rakó',g:'Kr. e. 753 – Kr. e. 31',i:'line',intro:'Rakd időrendbe a köztársaság fordulópontjait. Megoldás után előkerülnek az évszámok, majd számolós és következtetési kérdések jönnek.',
+     run:L=>runOrder(L,IDO,'',()=>play($('#game'),IDOQ,{},()=>finish(L,'753 Róma alapítása → 510 körül köztársaság → 494 néptribunusok → 451–450 XII tábla → 326 adósrabszolgaság vége → 287 plebejus népgyűlés határozatai kötelezők → 73–71 Spartacus → 60 első triumvirátus → 44 Caesar halála → 31 Actium.')))},
+    {id:'szam',t:'Számolj a tankönyvvel',g:'Évszámok, létszámok',i:'calc',intro:'A tankönyvi adatokból számold ki az eredményt. Segédeszköz nélkül is megoldható.',
+     run:L=>play($('#game'),SZAM,{},()=>finish(L,'Fontos számok: senatus 100 → 300 → 600 → 900; néptribunus 2 → 10; vagyoni osztály 5; ötévenkénti vagyonbecslés; dictator legfeljebb 6 hónap; katonai szolgálat 16 év; Caesar Kr. e. 100–44.'))},
+    {id:'igaz',t:'Melyik állítás hamis?',g:'Négy állítás, egy hamis',i:'lens',intro:'Mindegyik kérdésben három állítás igaz, egy hamis. Keresd meg a hamisat! A pontatlan részletekre is figyelj.',
+     run:L=>play($('#game'),IGAZ,{},()=>finish(L,'A hamis állítások általában egy-egy részletet cserélnek fel: évszámot, tisztséget, népgyűlést vagy személyt. Érdemes párokban tanulni: néptribunus – plebejusok; censor – vagyonbecslés; comitia centuriata – vagyoni elv; Marius – zsoldoshadsereg; Caesar – julián naptár.'))},
+    {id:'tobb',t:'Több helyes válasz',g:'Jelöld az összeset',i:'tags',intro:'Több válasz is helyes lehet. Pontot csak a hibátlan válaszért kapsz: minden helyes elemet jelölj meg, és ne jelölj meg rosszat.',
+     run:L=>play($('#game'),TOBB,{},()=>finish(L,'Etruszk jelvények: tóga, fasces, jogar, trónszék. A plebejusok követelései: jogegyenlőség, föld, az adósrabszolgaság eltörlése. Censor: becslés, besorolás, senatusi névjegyzék, adók. Caesar: földosztás, aranypénz, julián naptár, nagyobb senatus. Augustus hatalma: hadsereg, testőrség, hivatalok, adók.'))},
+    {id:'ok',t:'Ok és következmény',g:'Miért történt, és mi lett belőle?',i:'split',intro:'Válaszd ki az okot vagy a következményt. Itt már nem elég az adat, gondolkodni is kell.',
+     run:L=>play($('#game'),OK,{},()=>finish(L,'Az ok-okozati láncok: a plebejusok katonai ereje → Szent-hegy (494) → néptribunusok. Hódítások → rabszolgák → nagybirtok → tönkrement parasztok → proletariátus, hadsereg-válság → Marius reformja → hadvezérek hatalma → polgárháborúk → Caesar → Augustus.'))},
+    {id:'forras',t:'Forráselemzés',g:'Cicero, Plutarkhosz, Suetonius, Tacitus',i:'scroll',intro:'Olvasd el a tankönyvi forrásrészletet, majd válaszolj a hozzá tartozó kérdésre. A szöveg alapján dönts, ne a fejedből.',
+     run:L=>play($('#game'),FORRAS,{},()=>finish(L,'Források elemzésekor három kérdést tegyél fel: ki írta, mikor, és miért. Plutarkhosz és Suetonius jóval az események után írt; Augustus saját tetteit a saját szemszögéből mutatta be, ezért a szövege nem teljesen elfogulatlan.'))},
+    {id:'athen',t:'Róma vagy Athén?',g:'Összehasonlítás',i:'columns',intro:'Az államszervezeteket hasonlítsd össze a korábban tanult athéni demokráciával. A billentyűzeten az 1–3 számok is működnek.',
+     run:L=>play($('#game'),ATH,{options:ATHC},()=>finish(L,'Róma: consulok, senatus, vagyon szerinti szavazás, dictator, néptribunus-vétó, censor. Athén: közvetlen demokrácia, egy polgár – egy szavazat, cserépszavazás, díjazás. Közös: több azonos hivatalnok, nők és rabszolgák kizárása, a nemesség és az alsóbb réteg harca.'))},
+    {id:'terms',t:'Fogalomkártyák',g:TERMS.length+' kulcsfogalom',i:'cards',intro:'Olvasd el a fogalmat, mondd el magadban a magyarázatot, majd fordítsd meg a kártyát, és jelöld, tudtad-e.',run:runCards},
+    {id:'boss',t:'Záró kvíz',g:'14 véletlen kérdés',i:'trophy',intro:'14 véletlenszerűen kiválasztott kérdés a teljes anyagból.',
+     run:L=>play($('#game'),shuffle(POOL).slice(0,14),{},()=>finish(L,'Ha még bizonytalan vagy, ismételd át a gyengébb leckéket: a csillagokból látszik, hol van még mit gyakorolni.'))}
+  ];
+
+  /* ---------- leckenézet ---------- */
+  let LS=null;
+  function openLesson(id){
+    const L=LESSONS.filter(l=>l.id===id)[0];
+    LS={L:L,step:0,quiz:false};
+    $('#vHome').hidden=true;$('#vLevel').hidden=true;$('#vLesson').hidden=false;
+    keyHandler=function(e){if(!LS||LS.quiz)return;if(e.key==='ArrowRight'){e.preventDefault();lsGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lsGo(-1)}};
+    renderLesson();
+  }
+  function renderLesson(){
+    const L=LS.L, n=L.steps.length, st=L.steps[LS.step], i=LESSONS.indexOf(L);
+    $('#lsNo').textContent=String(i+1);$('#lsTitle').textContent=L.t;$('#lsPer').textContent=L.per;
+    $('#lesson').innerHTML='<div class="ls-dots" aria-hidden="true">'+L.steps.map((s,k)=>'<i class="'+(k<LS.step?'done':k===LS.step?'now':'')+'"></i>').join('')+'<i class="q"></i></div>'+
+      '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>A végén: gyors ellenőrzés</span></div>'+
+      (LS.step===0?'<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>':'')+
+      '<article class="ls-card"><h3 class="ls-h">'+st.h+'</h3><div class="ls-body">'+st.html+'</div>'+(st.vis?'<div class="ls-vis" id="lsVis"></div>':'')+
+      (st.terms?'<div class="ls-terms"><span class="small muted">Fogalmak:</span>'+st.terms.map(t=>'<span class="term"><b>'+t[0]+':</b> '+t[1]+'</span>').join('')+'</div>':'')+'</article>'+
+      '<div class="row ls-nav"><button class="btn" type="button" id="lsPrev"'+(LS.step===0?' disabled':'')+'>← Vissza</button><button class="btn primary" type="button" id="lsNext">'+(LS.step===n-1?'Gyors ellenőrzés →':'Tovább →')+'</button></div>';
+    if(st.vis)st.vis($('#lsVis'));
+    $('#lsPrev').addEventListener('click',()=>lsGo(-1));
+    $('#lsNext').addEventListener('click',()=>lsGo(1));
+    window.scrollTo(0,0);
+  }
+  function lsGo(d){const n=LS.L.steps.length,s=LS.step+d;if(s<0)return;if(s>=n){lsCheck();return}LS.step=s;renderLesson()}
+  function lsCheck(){
+    const L=LS.L;LS.quiz=true;G={ok:0,total:0,xp:0};
+    $('#lesson').innerHTML='<div class="goals"><h3>Gyors ellenőrzés</h3><p>'+L.check.length+' kérdés a leckéből. Ha hibázol, a kérdés a végén újra előkerül.</p></div><div class="game" id="lsQ"></div>';
+    play($('#lsQ'),L.check,{},()=>lsFinish(L));window.scrollTo(0,0);
+  }
+  function lsFinish(L){
+    keyHandler=null;LS.quiz=false;S.learn[L.id]=true;
+    const xp=10+G.xp,key='lecke-'+L.id;S.best[key]=Math.max(S.best[key]||0,xp);save();updateTop();
+    const nx=LESSONS[LESSONS.indexOf(L)+1];
+    const pr=L.practice.map(id=>{const lv=LEVELS.filter(x=>x.id===id)[0];return '<button class="btn" type="button" data-lv="'+id+'">'+icon(lv.i)+lv.t+'</button>'}).join('');
+    $('#lesson').innerHTML='<div class="result"><div class="done-badge" aria-hidden="true">✓</div><h2>Lecke kész!</h2>'+
+      '<p>Elsőre helyes: <span class="big">'+G.ok+' / '+G.total+'</span> · Pont: <span class="big">'+xp+'</span></p>'+
+      '<div class="fact"><h3>Összefoglalás: ezt jegyezd meg</h3><ul>'+L.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+      '<p class="muted">Gyakorold most a hozzá tartozó pályán:</p><div class="row" style="justify-content:center">'+pr+'</div>'+
+      '<div class="row" style="justify-content:center">'+(nx?'<button class="btn primary" type="button" id="lsNextL">Következő lecke: '+nx.t+' →</button>':'')+'<button class="btn" type="button" id="lsAgain">Lecke újra</button><button class="btn" type="button" id="lsHome">Vissza a kezdőlapra</button></div></div>';
+    $$('[data-lv]',$('#lesson')).forEach(b=>b.addEventListener('click',()=>openLevel(b.dataset.lv)));
+    if(nx)$('#lsNextL').addEventListener('click',()=>openLesson(nx.id));
+    $('#lsAgain').addEventListener('click',()=>openLesson(L.id));
+    $('#lsHome').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- nézetek ---------- */
+  function updateTop(){
+    const x=totalXP(), r=rankOf(x), n=nextRank(x);
+    $('#rankPill').textContent=r[1];$('#xpPill').textContent=x+' pont';
+    let c=0;LEVELS.forEach(l=>{if(S.stars[l.id])c++});
+    let lc=0;LESSONS.forEach(l=>{if(S.learn[l.id])lc++});
+    $('#meterBar').style.width=((c+lc)/(LEVELS.length+LESSONS.length)*100)+'%';
+    $('#meterTxt').textContent='Leckék: '+lc+' / '+LESSONS.length+' · Pályák: '+c+' / '+LEVELS.length+(n?' · következő rang: '+n[1]+' ('+n[0]+' pontnál)':' · elérted a legmagasabb rangot');
+  }
+  function buildHome(){
+    const m=$('#lessons');m.innerHTML='';
+    LESSONS.forEach((l,i)=>{const done=!!S.learn[l.id];
+      const b=document.createElement('button');b.type='button';b.className='tile ltile'+(done?' done':'');
+      b.innerHTML='<span class="no">'+(done?'✓':(i+1))+'</span><span><span class="tt">'+l.t+'</span><br><span class="tg">'+l.per+' · '+l.steps.length+' rész + ellenőrzés</span><br><span class="tg lstate">'+(done?'Kész':'Még nem tanultad')+'</span></span>';
+      b.setAttribute('aria-label',(i+1)+'. lecke: '+l.t+(done?', kész':''));
+      b.addEventListener('click',()=>openLesson(l.id));m.appendChild(b)});
+    const v=$('#levels');v.innerHTML='';
+    LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='tile'+(S.stars[l.id]?' done':'');
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span><span class="tt">'+icon(l.i)+l.t+'</span><br><span class="tg">'+l.g+'</span><span class="st">'+starsRow(S.stars[l.id]||0)+'</span></span>';
+      b.addEventListener('click',()=>openLevel(l.id));v.appendChild(b)});
+  }
+  function showHome(){
+    keyHandler=null;
+    $('#vLevel').hidden=true;$('#vLesson').hidden=true;$('#vHome').hidden=false;
+    buildHome();updateTop();window.scrollTo(0,0);
+  }
+  function openLevel(id){
+    const L=LEVELS.filter(l=>l.id===id)[0], i=LEVELS.indexOf(L);
+    G={ok:0,total:0,xp:0};keyHandler=null;
+    $('#vHome').hidden=true;$('#vLesson').hidden=true;$('#vLevel').hidden=false;
+    $('#lvNo').textContent=String(i+1);$('#lvTitle').textContent=L.t;$('#lvIntro').textContent=L.intro;
+    $('#game').innerHTML='';L.run(L);window.scrollTo(0,0);
+  }
+  $('#homeBtn').addEventListener('click',showHome);
+  $('#backBtn').addEventListener('click',showHome);
+  $('#lsBack').addEventListener('click',showHome);
+  let confirmReset=false;
+  $('#resetBtn').addEventListener('click',function(){
+    const b=this;
+    if(!confirmReset){confirmReset=true;b.textContent='Biztosan törlöd? Kattints még egyszer';setTimeout(()=>{confirmReset=false;b.textContent='Haladás törlése'},4000);return}
+    S={best:{},stars:{},learn:{}};save();confirmReset=false;b.textContent='Haladás törlése';showHome();
+  });
+  document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
+  showHome();
+})();
+</script>
+
+</body></html>
