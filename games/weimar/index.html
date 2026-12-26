@@ -1,0 +1,1113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Weimartól 1938-ig</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+/* Elrendezés: tanulósáv (9 lecke) és gyakorlótérkép (12 pálya) egy oldalon; levéltári, hűvös palack-szürke és tintakék felületek, borostyán csillagok és szavazati arány-oszlopok a hero-ban. */
+:root{
+  --bg:#ECEFF0; --panel:#FFFFFF; --panel2:#E0E5E8; --fg:#12181D; --muted:#4B5761; --line:#BFC8CE;
+  --accent:#1E5A6E; --on-accent:#FFFFFF; --head:#143F50; --accent2:#8A5E00; --gold:#B27A00;
+  --ink:#16222A; --on-ink:#F2F5F6; --ink-line:#4C6573; --amber:#F2B632;
+  --leg:#1E5A6E; --exe:#8A5E00; --jud:#5B4B8A; --on-cat:#FFFFFF;
+  --ok:#2F7A46; --bad:#A93226; --okbg:#DCEEE2; --badbg:#F5DDD9;
+  --c1:#1E5A6E; --c2:#B27A00; --c3:#5B4B8A; --c4:#8A939A;
+  --disp:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1418; --panel:#172027; --panel2:#212F39; --fg:#E9EEF1; --muted:#A2B0BA; --line:#2E404C;
+    --accent:#6BB6CF; --on-accent:#0E1418; --head:#9AD0E2; --accent2:#F2B632; --gold:#F2B632;
+    --ink:#0A1013; --on-ink:#F2F5F6; --ink-line:#3F5663; --amber:#F2B632;
+    --leg:#6BB6CF; --exe:#E6B04A; --jud:#B3A3E0; --on-cat:#0E1418;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#6BB6CF; --c2:#F2B632; --c3:#B3A3E0; --c4:#8A99A4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1418; --panel:#172027; --panel2:#212F39; --fg:#E9EEF1; --muted:#A2B0BA; --line:#2E404C;
+  --accent:#6BB6CF; --on-accent:#0E1418; --head:#9AD0E2; --accent2:#F2B632; --gold:#F2B632;
+  --ink:#0A1013; --on-ink:#F2F5F6; --ink-line:#3F5663; --amber:#F2B632;
+  --leg:#6BB6CF; --exe:#E6B04A; --jud:#B3A3E0; --on-cat:#0E1418;
+  --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+  --c1:#6BB6CF; --c2:#F2B632; --c3:#B3A3E0; --c4:#8A99A4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--bg); color:var(--fg);
+  font-family:var(--body); font-size:17px; line-height:1.5;
+}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.wrap{max-width:960px; margin-inline:auto; width:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1{font-family:var(--disp); font-weight:700; font-size:clamp(2.2rem,7vw,3.6rem); line-height:1.05}
+h2{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.12}
+h3{font-size:1.1rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.disp{font-family:var(--disp)}
+
+/* felső sáv */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px}
+.brand{background:none; border:0; padding:6px 0; cursor:pointer; font-family:var(--disp); font-weight:700; font-size:1.2rem; letter-spacing:.05em; color:var(--accent)}
+.stat{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.pill{display:inline-flex; gap:6px; align-items:center; padding:4px 12px; border:1px solid var(--line); background:var(--panel); border-radius:999px; font-weight:700; font-size:.92rem; font-variant-numeric:tabular-nums}
+.pill.xp{border-color:var(--gold)}
+.ruler{display:block; width:100%; height:12px; color:var(--on-ink); opacity:.55}
+
+/* hero */
+.hero{margin-top:18px; background:var(--ink); color:var(--on-ink); border-radius:6px; padding:clamp(18px,4vw,32px); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.hero p{max-width:46ch}
+.hero .eyebrow{font-family:var(--disp); letter-spacing:.12em; color:var(--amber); font-size:1rem}
+.hero svg{width:100%; max-width:300px; height:auto; justify-self:center}
+.hero .tp{fill:var(--on-ink)}
+.hero .tl{stroke:var(--ink); stroke-width:2}
+.meter{height:10px; background:rgba(255,255,255,.2); border-radius:5px; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--amber); width:0; transition:width .4s}
+.hero .row{display:flex; flex-direction:column; gap:6px; margin-top:6px}
+
+/* térkép */
+.sec{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.map{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:12px}
+.tile{display:grid; grid-template-columns:44px 1fr; gap:12px; text-align:left; padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:6px; cursor:pointer; min-width:0}
+.tile:hover{border-color:var(--accent)}
+.tile .no{width:44px; height:44px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.25rem}
+.tile.done .no{background:var(--gold); color:#101C26}
+.tile .tt{font-weight:700; line-height:1.2}
+.tile .tg{font-size:.9rem; color:var(--muted)}
+.tile .st{margin-top:4px; display:flex; gap:2px}
+.star{width:18px; height:18px}
+.star path{fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round}
+.star.on path{fill:var(--gold)}
+.ico{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-4px; margin-right:6px}
+
+/* gombok */
+.btn{min-height:46px; padding:8px 18px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.small{min-height:38px; padding:4px 12px; font-size:.92rem}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.back{margin-top:14px}
+
+/* pályanézet */
+.lvhead{display:flex; gap:14px; align-items:flex-start; margin:14px 0 18px}
+.lvno{flex:none; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.4rem}
+.lvhead p{margin-top:4px}
+.game{display:flex; flex-direction:column; gap:14px; min-width:0}
+.pbar{height:8px; background:var(--line); border-radius:4px; overflow:hidden}
+.pbar span{display:block; height:100%; background:var(--accent); transition:width .25s}
+.pmeta{display:flex; justify-content:space-between; gap:10px; font-size:.9rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pcard{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:clamp(18px,4vw,30px); min-height:130px; display:flex; align-items:center; justify-content:center; text-align:center; animation:pop .25s ease-out}
+.pq{font-size:clamp(1.15rem,3vw,1.5rem); font-weight:600; line-height:1.35; text-wrap:balance}
+@keyframes pop{from{transform:translateY(8px) scale(.98); opacity:0} to{transform:none; opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.ctx{margin:0; background:var(--panel2); border-radius:4px; padding:12px 16px; font-style:italic}
+.ctx b{font-style:normal}
+.popts{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{padding:14px 16px; min-height:54px; border:2px solid var(--line); background:var(--panel); border-radius:8px; cursor:pointer; font-weight:700; text-align:center; min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.bad{border-color:var(--bad); background:var(--badbg)}
+.opt:disabled{cursor:default; color:var(--fg)}
+.pfb{border-radius:6px; padding:12px 16px; display:flex; flex-direction:column; gap:10px}
+.pfb.ok{background:var(--okbg); border:1px solid var(--ok)}
+.pfb.bad{background:var(--badbg); border:1px solid var(--bad)}
+
+/* eredmény */
+.result{text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; padding-block:10px}
+.result .stars{display:flex; gap:6px}
+.result .star{width:48px; height:48px}
+.big{font-variant-numeric:tabular-nums; font-weight:700}
+.fact{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; text-align:left; max-width:60ch}
+.fact h3{margin-bottom:6px; color:var(--accent2)}
+
+/* idősor-rakó */
+.pool,.slots{display:flex; flex-wrap:wrap; gap:10px}
+.ocard{padding:10px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; text-align:left; max-width:100%; min-width:0}
+.ocard[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); counter-reset:sl}
+.slot{counter-increment:sl; min-height:96px; padding:10px; border:2px dashed var(--line); border-radius:6px; background:transparent; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:4px; min-width:0}
+.slot::before{content:counter(sl) '.'; font-family:var(--disp); font-weight:700; color:var(--accent2)}
+.slot.full{border-style:solid; background:var(--panel)}
+.slot.ok{border-color:var(--ok); background:var(--okbg)}
+.slot.bad{border-color:var(--bad); background:var(--badbg)}
+.slot .yr{font-weight:700; color:var(--accent)}
+.rail{position:relative; height:84px; margin:10px 8px 0}
+.rail::before{content:''; position:absolute; left:0; right:0; top:18px; height:3px; background:var(--line)}
+.rail .band{position:absolute; top:15px; height:9px; background:var(--panel2); border:1px solid var(--accent2)}
+.rail .pt{position:absolute; top:6px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px}
+.rail .pt i{display:block; width:24px; height:24px; border-radius:50%; background:var(--accent); border:3px solid var(--panel)}
+.rail .pt span{font-size:.8rem; font-weight:700; white-space:nowrap}
+
+/* pontrács */
+.dots{display:grid; grid-template-columns:repeat(10,1fr); gap:6px; max-width:380px; margin-inline:auto; width:100%}
+.dots i{aspect-ratio:1; border-radius:50%; transition:opacity .15s, transform .15s}
+.dots.dim i{opacity:.18}
+.dots.dim i.hl{opacity:1; transform:scale(1.12)}
+.legend{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.legend button{display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; min-height:44px}
+.legend button[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.legend .sw{width:16px; height:16px; border-radius:50%; flex:none}
+
+/* templom */
+.temple{max-width:620px; margin-inline:auto; width:100%}
+.pedi{height:72px; background:var(--ink); color:var(--on-ink); clip-path:polygon(50% 0,100% 100%,0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-family:var(--disp); font-weight:700; letter-spacing:.14em}
+.entab{height:14px; background:var(--panel2); border:1px solid var(--line); margin-top:3px}
+.tcols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px 8px 0; border-inline:1px solid var(--line)}
+.tcol{display:flex; flex-direction:column; min-width:0; padding:0; border:2px dashed var(--line); background:repeating-linear-gradient(90deg,var(--panel) 0 12px,var(--panel2) 12px 14px); cursor:pointer; text-align:left; min-height:210px}
+.tcol .cat{font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; padding:6px 8px; color:var(--on-cat); font-weight:700}
+.tcol.leg .cat{background:var(--leg)} .tcol.exe .cat{background:var(--exe)} .tcol.jud .cat{background:var(--jud)}
+.tcol .stones{flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; padding:6px}
+.stone{padding:6px 8px; font-size:.82rem; font-weight:700; color:var(--on-cat); animation:pop .25s ease-out}
+.leg .stone{background:var(--leg)} .exe .stone{background:var(--exe)} .jud .stone{background:var(--jud)}
+.base{height:12px; background:var(--panel2); border:1px solid var(--line)}
+.base.two{height:18px; margin-inline:-6px; margin-top:2px}
+
+/* szimulátor */
+.gauge{width:100%; height:auto}
+.gauge .trk{fill:var(--panel2)}
+.gauge text{fill:var(--fg); font-size:13px; font-weight:700; font-family:var(--body)}
+.cands{display:flex; flex-direction:column; gap:8px}
+.cand{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px}
+.cand .nm{display:flex; gap:8px; align-items:center; font-weight:700}
+.cand .sw{width:14px; height:14px; border-radius:50%}
+.cand .n{font-variant-numeric:tabular-nums; font-weight:700}
+.missions{display:flex; gap:8px; flex-wrap:wrap}
+.miss{padding:4px 12px; border:1px dashed var(--muted); border-radius:999px; font-size:.9rem; font-weight:600}
+.miss.on{border:1px solid var(--ok); background:var(--okbg)}
+.verdict{padding:10px 14px; border-radius:6px; font-weight:600}
+.verdict.ok{background:var(--okbg)} .verdict.bad{background:var(--badbg)}
+
+/* kártyák */
+.fc{width:100%; min-height:190px; background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:20px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:pop .25s ease-out}
+.fc .t{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,5vw,2.2rem); color:var(--accent)}
+.fc .d{font-size:1.1rem; max-width:44ch}
+.fc .hint{font-size:.85rem; color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+.foot{margin-block:30px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+
+
+/* színvilág */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--ink)}
+.bar{background:var(--ink); border-bottom:0; margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px))); margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.bar .wrap{max-width:calc(960px + 2 * max(16px,env(safe-area-inset-left,0px))); padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.brand{white-space:nowrap}
+@media (max-width:480px){.brand{font-size:1.02rem}.bar .pill{font-size:.8rem; padding:3px 9px}.stat{gap:6px}}
+.brand{color:var(--on-ink); letter-spacing:.06em; text-transform:uppercase}
+.bar .pill{background:transparent; color:var(--on-ink); border-color:var(--ink-line)}
+.bar .pill.xp{border-color:var(--amber); color:var(--amber)}
+h1,h2,.brand,.tile .no,.lvno,.fc .t,.pedi,.ls-h,.eyebrow,.eyebrow-s{font-family:var(--disp)}
+h1{letter-spacing:.01em; text-transform:uppercase}
+h2{color:var(--head); letter-spacing:.02em}
+.tile{border-width:2px}
+.tile:hover{background:var(--panel2)}
+.hero{border-radius:4px; border:0; border-top:6px solid var(--amber)}
+.hero .eyebrow{font-size:1.05rem; letter-spacing:.14em; text-transform:uppercase}
+.hero svg{max-width:340px}
+.hero .bt{fill:var(--amber)}
+.hero .bt.lo{fill:var(--ink-line)}
+.hero .bv{fill:var(--on-ink); font:700 15px var(--disp); text-anchor:middle}
+.hero .by{fill:var(--on-ink); font:600 13px var(--disp); text-anchor:middle; opacity:.85}
+.hero .bax{stroke:var(--ink-line); stroke-width:1.5}
+.fact h3,.goals h3{font-family:var(--disp); letter-spacing:.03em; font-size:1.25rem}
+.opt,.btn{font-family:var(--body)}
+.pq{font-family:var(--body)}
+.pedi{background:var(--ink); color:var(--on-ink); clip-path:none; height:auto; padding:8px 12px; justify-content:center; letter-spacing:.14em; font-size:1.15rem}
+.tcol{background:repeating-linear-gradient(90deg,var(--panel) 0 12px,var(--panel2) 12px 14px)}
+
+/* ábrák és képek */
+.fig{margin:0; display:flex; flex-direction:column; gap:6px; align-items:center}
+.fig img{display:block; max-width:100%; max-height:420px; width:auto; height:auto; border:1px solid var(--line); background:var(--panel2)}
+.fig figcaption{font-size:.84rem; color:var(--muted); text-align:center; max-width:60ch}
+.figrow{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:flex-start}
+.figrow .fig{flex:1 1 220px; min-width:0}
+.vbars{display:flex; flex-direction:column; gap:8px; max-width:640px; margin-inline:auto; width:100%}
+.vb{display:grid; grid-template-columns:minmax(78px,auto) minmax(0,1fr) 64px; gap:10px; align-items:center; background:none; border:0; padding:4px 0; cursor:pointer; text-align:left; min-height:40px}
+.vb .lb{font-weight:700; font-size:.95rem}
+.vb .tr{height:26px; background:var(--panel2); border-radius:2px; overflow:hidden}
+.vb .tr i{display:block; height:100%; background:var(--accent); transition:width .5s}
+.vb .nv{font-weight:700; font-variant-numeric:tabular-nums; text-align:right}
+.vb[aria-pressed=true] .tr i{background:var(--gold)}
+.vb[aria-pressed=true] .lb{color:var(--accent2)}
+.vb:hover .tr i{filter:brightness(1.12)}
+.vinfo{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-height:64px}
+.src{background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--accent); border-radius:0 6px 6px 0; padding:14px 18px; display:flex; flex-direction:column; gap:8px}
+.src q{font-size:1.15rem; line-height:1.55; quotes:none; font-style:italic}
+.src cite{font-size:.86rem; color:var(--muted); font-style:normal}
+.cmp{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px}
+.cmp > div{background:var(--panel2); border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.cmp .k{font-family:var(--disp); font-size:1.05rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent2)}
+.tline{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0; border-left:3px solid var(--accent); margin-left:8px}
+.tline li{padding:2px 0 12px 18px; position:relative}
+.tline li::before{content:''; position:absolute; left:-10px; top:6px; width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--accent)}
+.tline li.hot::before{background:var(--amber)}
+.tline .d{font-family:var(--disp); font-weight:700; letter-spacing:.05em; color:var(--accent2); font-size:1.05rem}
+.dem{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px}
+.dm{display:flex; gap:10px; align-items:center; background:var(--panel); border:2px solid var(--ok); border-radius:6px; padding:10px 12px; min-height:56px; transition:background .3s,border-color .3s,opacity .3s}
+.dm .lamp{flex:none; width:16px; height:16px; border-radius:50%; background:var(--ok)}
+.dm.off{border-color:var(--bad); background:var(--badbg)}
+.dm.off .lamp{background:var(--bad)}
+.dm.off .nm{text-decoration:line-through; text-decoration-thickness:2px}
+.dm .st{margin-left:auto; font-size:.8rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase}
+.dm.off .st{color:var(--bad)}
+.dm:not(.off) .st{color:var(--ok)}
+.stepbox{background:var(--panel2); border-radius:8px; padding:14px 16px; display:flex; flex-direction:column; gap:6px}
+.stepbox .d{font-family:var(--disp); font-weight:700; font-size:1.2rem; letter-spacing:.05em; color:var(--accent2)}
+.credit{font-size:.8rem; color:var(--muted)}
+.foot a{color:var(--accent)}
+.pcard.img{flex-direction:column; gap:12px}
+/* tanulás */
+.goals{background:var(--panel2); border-radius:8px; padding:14px 16px}
+.goals h3{margin-bottom:6px; color:var(--head)}
+.goals ul,.ls-body ul,.fact ul,.pc ul{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px}
+.ls-card{background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:8px; padding:clamp(16px,4vw,26px); display:flex; flex-direction:column; gap:16px; animation:pop .25s ease-out; min-width:0}
+.ls-h{font-family:var(--disp); font-size:clamp(1.3rem,3.5vw,1.7rem); color:var(--head)}
+.ls-body{font-size:1.08rem; line-height:1.6; max-width:68ch; display:flex; flex-direction:column; gap:10px}
+.ls-body b{color:var(--head)}
+.ls-vis{min-width:0}
+.ls-terms{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.term{background:var(--panel2); border-radius:6px; padding:6px 10px; font-size:.92rem}
+.term b{color:var(--accent)}
+.ls-dots{display:flex; gap:6px; align-items:center}
+.ls-dots i{flex:1; height:8px; border-radius:4px; background:var(--line)}
+.ls-dots i.done{background:var(--accent)}
+.ls-dots i.now{background:var(--gold)}
+.ls-dots i.q{flex:.5; background:transparent; outline:2px dashed var(--muted); outline-offset:-2px}
+.ls-nav{justify-content:space-between}
+.flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.flow-b{flex:1 1 150px; background:var(--panel2); border:2px solid var(--accent); border-radius:8px; padding:10px 12px; font-weight:600; text-align:center; min-width:0}
+.flow-ar{font-size:1.4rem; color:var(--accent); font-weight:700}
+@media (max-width:520px){.flow{flex-direction:column; align-items:stretch} .flow-ar{transform:rotate(90deg); text-align:center}}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px}
+.pc > div{border-radius:8px; padding:12px 14px; border:2px solid; display:flex; flex-direction:column; gap:6px; min-width:0}
+.pc .pro{border-color:var(--ok); background:var(--okbg)}
+.pc .con{border-color:var(--bad); background:var(--badbg)}
+.tip{border-left:5px solid var(--gold); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0}
+.groups{display:flex; flex-wrap:wrap; gap:8px}
+.grp{padding:8px 12px; border-radius:999px; font-weight:700; font-size:.92rem; border:2px solid}
+.grp.in{border-color:var(--ok); background:var(--okbg)}
+.grp.out{border-color:var(--bad); background:var(--badbg)}
+.osteps{margin:0; padding-left:1.4em; display:flex; flex-direction:column; gap:8px; font-size:1.02rem}
+.stone-btn{border:0; text-align:left; cursor:pointer; font:inherit; font-size:.85rem; font-weight:700; width:100%}
+.stone-btn.sel{outline:3px solid var(--fg); outline-offset:1px}
+.ltile .no{border-radius:10px; background:var(--panel2); color:var(--accent); border:2px solid var(--accent)}
+.ltile.done .no{background:var(--ok); color:var(--on-accent); border-color:var(--ok)}
+.ltile .lstate{font-weight:700}
+.ltile.done .lstate{color:var(--ok)}
+.done-badge{width:64px; height:64px; border-radius:50%; background:var(--ok); color:var(--on-accent); display:grid; place-items:center; font-size:2rem; font-weight:700}
+.eyebrow-s{font-family:var(--disp); letter-spacing:.1em; color:var(--accent); font-size:.95rem}
+.lsno{border-radius:10px}
+.secnum{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:1.1rem; margin-right:8px; vertical-align:4px}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button">Weimartól 1938-ig</button>
+    <div class="stat"><span class="pill" id="rankPill"></span><span class="pill xp" id="xpPill"></span></div>
+  </div>
+  <svg class="ruler" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+    <defs><pattern id="rl" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0.5 12V0M12.5 12V5M24.5 12V0" fill="none" stroke="currentColor" stroke-width="1.2"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#rl)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Tananyag és gyakorló · 1925–1938</p>
+        <h1>Weimartól<br>1938-ig</h1>
+        <p style="margin-top:10px">Kilenc lecke és tizenkét gyakorló pálya arról, hogyan hanyatlott a weimari demokrácia, hogyan épült ki a náci diktatúra, és mit jelentett ez az üldözötteknek. Tanuld meg lépésről lépésre, aztán gyűjts pontokat és csillagokat.</p>
+        <div class="row" style="margin-top:12px">
+          <div style="width:100%"><div class="meter"><span id="meterBar"></span></div>
+          <p class="small" id="meterTxt" style="margin-top:6px"></p></div>
+        </div>
+      </div>
+      <div><svg viewBox="0 0 296 176" role="img" aria-label="Az NSDAP szavazataránya a birodalmi gyűlési választásokon: 1928 2,6%, 1930 18,3%, 1932 júliusban 37,3%, 1932 novemberben 33,1%, 1933 márciusban 43,9%"><line class="bax" x1="6" y1="150" x2="290" y2="150"/><rect class="bt" x="12" y="143.2" width="42" height="6.8"/><text class="bv" x="33" y="137.2">2,6%</text><text class="by" x="33" y="167">1928</text><rect class="bt" x="68" y="102.4" width="42" height="47.6"/><text class="bv" x="89" y="96.4">18,3%</text><text class="by" x="89" y="167">1930</text><rect class="bt" x="124" y="53.0" width="42" height="97.0"/><text class="bv" x="145" y="47.0">37,3%</text><text class="by" x="145" y="167">1932 júl.</text><rect class="bt" x="180" y="63.9" width="42" height="86.1"/><text class="bv" x="201" y="57.9">33,1%</text><text class="by" x="201" y="167">1932 nov.</text><rect class="bt" x="236" y="35.9" width="42" height="114.1"/><text class="bv" x="257" y="29.9">43,9%</text><text class="by" x="257" y="167">1933 márc.</text></svg><p class="small" style="text-align:center;opacity:.85;margin-top:4px">Az NSDAP szavazataránya a birodalmi gyűlési választásokon</p></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">1</span>Tanulj</h2>
+      <p class="muted">Kilenc rövid lecke: olvasd végig a saját tempódban, nézd meg az ábrákat és a forrásokat, a végén pedig ellenőrizd magad. Billentyűzeten a ← és → nyilakkal is lapozhatsz.</p>
+      <div class="map" id="lessons"></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">2</span>Gyakorolj</h2>
+      <p class="muted">Tizenkét pálya. Bármelyiket kezdheted, de a legjobb, ha előbb a hozzá tartozó leckét tanulod meg. A pontjaid és csillagaid ezen az eszközön megmaradnak.</p>
+      <div class="map" id="map"></div>
+    </div>
+    <div class="foot">
+      <p class="small muted">A tananyag a nácizmus Németországban című tanári vázlatra épül; az adatokat hivatalos források alapján ellenőriztük: Deutscher Bundestag, Deutsches Historisches Museum (LeMO), Bundeszentrale für politische Bildung (bpb). A képek forrása és licence a képek alatt olvasható.</p>
+      <button class="btn small" type="button" id="resetBtn">Haladás törlése</button>
+    </div>
+  </section>
+
+  <section id="vLesson" hidden>
+    <button class="btn small back" type="button" id="lsBack">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno lsno" id="lsNo"></span><div><p class="eyebrow-s" id="lsPer"></p><h2 id="lsTitle"></h2></div></div>
+    <div class="game" id="lesson"></div>
+  </section>
+
+  <section id="vLevel" hidden>
+    <button class="btn small back" type="button" id="backBtn">← Térkép</button>
+    <div class="lvhead"><span class="lvno" id="lvNo"></span><div><h2 id="lvTitle"></h2><p class="muted" id="lvIntro"></p></div></div>
+    <div class="game" id="game" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $=(s,r)=>(r||document).querySelector(s);
+  const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+  const hu=n=>String(n).replace('.',',');
+
+  /* ---------- mentett haladás ---------- */
+  const KEY='weimar-1938-v1';
+  let S={best:{},stars:{},learn:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.best&&o.stars){S=o;if(!S.learn)S.learn={}}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function totalXP(){let t=0;for(const k in S.best)t+=S.best[k];return t}
+  const RANKS=[[0,'Újságolvasó'],[60,'Levéltári gyakornok'],[160,'Forráskutató'],[300,'Elemző'],[480,'Történész'],[700,'Szakértő']];
+  function rankOf(x){let r=RANKS[0];RANKS.forEach(k=>{if(x>=k[0])r=k});return r}
+  function nextRank(x){return RANKS.filter(k=>k[0]>x)[0]}
+
+  const ICONS={
+    promise:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    line:'<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 5v5M12 14v5M18 5v5"/>',
+    bars:'<path d="M4 20h17"/><rect x="5" y="14" width="3" height="6"/><rect x="10.5" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    front:'<rect x="3" y="4" width="5" height="16"/><rect x="9.5" y="4" width="5" height="16"/><rect x="16" y="4" width="5" height="16"/>',
+    radio:'<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="16" cy="14" r="3"/><path d="M6 12h5M6 15h5M7 8l9-5"/>',
+    switch:'<rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="3"/>',
+    people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14.5 20c0-3 1.8-5 4-5s3.5 2 3.5 5"/>',
+    frame:'<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+    doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+    cards:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+    trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>'
+  };
+  function icon(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
+  function starSvg(on){return '<svg class="star'+(on?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7 6.1 20.8l1.2-6.5L2.5 9.7l6.6-.9z"/></svg>'}
+  function starsRow(n){return starSvg(n>=1)+starSvg(n>=2)+starSvg(n>=3)}
+
+  /* ---------- képek, források, ábrák ---------- */
+  const IMGS={
+    potsdam:['potsdamer-platz.jpg','Berlin, Potsdamer Platz a húszas évek végén: forgalom, villamos, emeletes busz.','Willy Pragher, Landesarchiv Baden-Württemberg, Wikimedia Commons, CC BY 3.0'],
+    metropolis:['metropolis.jpg','A Metropolis (1927) című film plakátja.','Boris Bilinsky, 1927, Wikimedia Commons, közkincs'],
+    spd:['spd-plakat.jpg','„A Harmadik Birodalom!” – a szociáldemokraták 1932-es figyelmeztető választási plakátja.','Wikimedia Commons, közkincs'],
+    radio:['volksempfanger.jpg','Volksempfänger („népi rádió”), 1933: olcsó készülék, hogy a propaganda minden otthonba eljusson.','Rijksmuseum, Wikimedia Commons, CC0'],
+    tuz:['reichstagsbrand.jpg','A Reichstag épülete lángokban, 1933. február 27-én éjjel.','Wikimedia Commons, közkincs'],
+    rendelet:['rendelet-1933.jpg','A rendelet a Reichsgesetzblattban, 1933. február 28.','Wikimedia Commons, közkincs'],
+    konyv:['konyvegetes.jpg','Könyvégetés Berlinben, az Opernplatzon, 1933. május 10.','Georg Pahl, Bundesarchiv, Bild 102-14597, CC BY-SA 3.0 de'],
+    hj:['hj-plakat.jpg','„A Hitlerjungétól a hadsereg tisztjéig – ez a te utad!” Toborzóplakát, 1943.','Wolfgang Willrich, Wikimedia Commons, CC BY-SA 3.0'],
+    boy:['boykott.jpg','SA-tagok zsidó üzlet előtt, 1933. április 1.; a felirat: „Németek! Védekezzetek! Ne vásároljatok zsidóknál!”','Georg Pahl, Bundesarchiv, Bild 102-14468, CC BY-SA 3.0 de'],
+    kristaly:['kristallnacht.jpg','Betört kirakat a Kristályéjszaka után, 1938. november.','Wikimedia Commons, közkincs'],
+    autobahn:['autobahn.jpg','Autópálya Thüringiában, a Saale-híd Hirschbergnél.','Bundesarchiv, Bild 146-1979-096-13A, CC BY-SA 3.0 de']
+  };
+  function fig(k,alt,noCap){const m=IMGS[k];return '<figure class="fig"><img src="img/'+m[0]+'" alt="'+(alt||m[1])+'" loading="lazy"><figcaption>'+(noCap?'':m[1]+' ')+'<span class="credit">Kép: '+m[2]+'</span></figcaption></figure>'}
+  function figs(list){return '<div class="figrow">'+list.map(k=>fig(k)).join('')+'</div>'}
+  function srcBox(q,c){return '<div class="src"><q>'+q+'</q><cite>'+c+'</cite></div>'}
+  function flow(items){return '<div class="flow">'+items.map((t,i)=>(i?'<span class="flow-ar" aria-hidden="true">→</span>':'')+'<div class="flow-b">'+t+'</div>').join('')+'</div>'}
+  function cmp(items){return '<div class="cmp">'+items.map(x=>'<div><span class="k">'+x[0]+'</span><span>'+x[1]+'</span></div>').join('')+'</div>'}
+  function tline(items){return '<ul class="tline">'+items.map(x=>'<li'+(x[2]?' class="hot"':'')+'><span class="d">'+x[0]+'</span><br>'+x[1]+'</li>').join('')+'</ul>'}
+  function barsHTML(rows,max,selectable){
+    return '<div class="vbars">'+rows.map((r,i)=>'<button type="button" class="vb" '+(selectable?'data-i="'+i+'" aria-pressed="false"':'tabindex="-1" style="cursor:default"')+'><span class="lb">'+r.lb+'</span><span class="tr"><i style="width:'+Math.max(1.5,r.v/max*100)+'%"></i></span><span class="nv">'+(r.txt||hu(r.v))+'</span></button>').join('')+'</div>'
+  }
+
+  /* ---------- játékmotor: kártyák és kvíz ---------- */
+  let G=null;
+  let keyHandler=null;
+  function play(box,items,cfg,done){
+    const queue=shuffle(items).map(i=>Object.assign({},i));
+    let idx=0, locked=false;
+    function render(){
+      if(idx>=queue.length){keyHandler=null;done();return}
+      const it=queue[idx];
+      const base=it.o||cfg.options;
+      let opts=base.map((t,k)=>({k:k,t:t}));
+      if(it.o&&cfg.shuffle!==false)opts=shuffle(opts);
+      locked=false;
+      box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div>'+
+        '<div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+        (it.src?srcBox(it.src[0],it.src[1]):'')+
+        (it.img?fig(it.img,it.alt):'')+
+        '<div class="pcard"><p class="pq">'+it.q+'</p></div>'+
+        '<div class="popts" id="po"></div><div id="pf"></div>';
+      const po=$('#po',box), btns=[];
+      opts.forEach((o,n)=>{
+        const b=document.createElement('button');b.type='button';b.className='opt';
+        b.textContent=(opts.length>2?(n+1)+'. ':'')+o.t;
+        b.addEventListener('click',()=>answer(o,b));
+        po.appendChild(b);btns.push(b);
+      });
+      keyHandler=function(e){
+        const t=e.target&&e.target.tagName;if(t==='INPUT')return;
+        if(!locked){
+          if(e.key==='ArrowLeft'&&opts.length===2){e.preventDefault();btns[0].click()}
+          else if(e.key==='ArrowRight'&&opts.length===2){e.preventDefault();btns[1].click()}
+          else if(/^[1-5]$/.test(e.key)&&opts.length>2&&btns[+e.key-1]){btns[+e.key-1].click()}
+        }else if(e.key==='Enter'){const nx=$('#pn',box);if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+      };
+      function answer(o,b){
+        if(locked)return;locked=true;
+        const ok=(o.k===it.a);
+        btns.forEach((x,n)=>{x.disabled=true;if(opts[n].k===it.a)x.classList.add('ok')});
+        let gain=0;
+        if(!it._r){G.total++;if(ok){G.ok++;gain=10}}
+        else if(ok){gain=4}
+        G.xp+=gain;
+        if(!ok){b.classList.add('bad');$('.pcard',box).classList.add('shake');if(!it._r&&cfg.retry!==false){const c=Object.assign({},it);c._r=true;queue.push(c)}}
+        const right=base[it.a];
+        const fb=$('#pf',box);
+        fb.className='pfb '+(ok?'ok':'bad');
+        fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A jó válasz: <b>'+right+'</b>.')+'</div>'+(it.f?'<div>'+it.f+'</div>':'')+
+          '<div><button class="btn primary" type="button" id="pn">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
+        $('#pn',box).addEventListener('click',()=>{idx++;render()});
+        $('#pn',box).focus();
+      }
+    }
+    render();
+  }
+
+  /* ---------- eredményképernyő ---------- */
+  function finish(L,fact){
+    keyHandler=null;
+    const acc=G.total?G.ok/G.total:1;
+    const stars=acc>=.85?3:(acc>=.6?2:1);
+    const before=totalXP(), rb=rankOf(before)[1];
+    S.best[L.id]=Math.max(S.best[L.id]||0,G.xp);
+    S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);
+    save();updateTop();
+    const after=totalXP(), ra=rankOf(after)[1];
+    const idx=LEVELS.indexOf(L), nxt=LEVELS[idx+1];
+    const game=$('#game');
+    game.innerHTML='<div class="result"><div class="stars">'+starsRow(stars)+'</div>'+
+      '<h2>'+(stars===3?'Kiváló!':stars===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2>'+
+      '<p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · Szerzett pont: <span class="big">'+G.xp+'</span>'+(S.best[L.id]>G.xp?' (a pálya legjobbja: '+S.best[L.id]+')':'')+'</p>'+
+      (ra!==rb?'<p class="pill xp">Új rang: '+ra+'</p>':'')+
+      '<div class="fact"><h3>Ezt érdemes megjegyezni</h3>'+fact+'</div>'+
+      '<div class="row" style="justify-content:center"><button class="btn" type="button" id="again">Újra</button>'+
+      (nxt?'<button class="btn primary" type="button" id="nextLv">Következő pálya →</button>':'')+
+      '<button class="btn" type="button" id="toMap">Térkép</button></div></div>';
+    $('#again').addEventListener('click',()=>openLevel(L.id));
+    if(nxt)$('#nextLv').addEventListener('click',()=>openLevel(nxt.id));
+    $('#toMap').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- adatok: választások, munka ---------- */
+  const VOTES=[
+    {lb:'1928',v:2.6,txt:'2,6%',i:'Konszolidáció: az NSDAP nem tudott jelentős párttá válni.'},
+    {lb:'1930',v:18.3,txt:'18,3%',i:'A gazdasági világválság után az NSDAP erős párttá vált.'},
+    {lb:'1932 júl.',v:37.3,txt:'37,3%',i:'Az NSDAP a legerősebb párt lett. A kommunista párt (KPD) 14,3%-ot kapott.'},
+    {lb:'1932 nov.',v:33.1,txt:'33,1%',i:'Visszaesés: 33,1%. A KPD ekkor 16,9%-ot, a szociáldemokraták 20,4%-ot kaptak.'},
+    {lb:'1933 márc.',v:43.9,txt:'43,9%',i:'Már a terror árnyékában, és még így sem lett abszolút többségük.'}
+  ];
+  const NOV32=[
+    {lb:'NSDAP',v:33.1,txt:'33,1%',i:'Nemzetiszocialista Német Munkáspárt.'},
+    {lb:'SPD',v:20.4,txt:'20,4%',i:'Szociáldemokrata Párt.'},
+    {lb:'KPD',v:16.9,txt:'16,9%',i:'Kommunista Párt.'}
+  ];
+  const JOBS=[
+    {lb:'1929',v:1.9,txt:'1,9'},{lb:'1932',v:5.6,txt:'5,6'},{lb:'1933',v:4.8,txt:'4,8'},{lb:'1934',v:2.7,txt:'2,7'},{lb:'1936',v:1.6,txt:'1,6'},{lb:'1937',v:0.9,txt:'< 1'}
+  ];
+  const ARMS=[
+    {lb:'1933',v:0.72,txt:'0,72'},{lb:'1937',v:10.8,txt:'10,8'}
+  ];
+  JOBS.forEach(r=>{r.i=r.lb==='1937'?'1937-ben a munkanélküliek éves átlaga egymillió alatt volt (pontos értéket a tananyag nem ad meg; az oszlop szemléltető).':'Munkanélküliek éves átlaga: '+r.txt+' millió fő.'});
+  ARMS.forEach(r=>{r.i='Fegyverkezési kiadás '+r.lb+'-ban: '+r.txt+' milliárd birodalmi márka.'});
+
+  /* ---------- tanulás: leckék ---------- */
+  const LESSONS=[
+    {id:'l1',t:'A weimari köztársaság válsága',per:'1925–1932',
+     goals:['miért nem vált a náci párt a húszas években jelentős párttá','mit okozott a gazdasági világválság','miért kedvezett a válság a radikális pártoknak'],
+     steps:[
+      {h:'A konszolidáció évei',html:`<p>1925-ben <b>Hindenburg tábornok</b> lett a köztársasági elnök, a kormányt a <b>szociáldemokraták és a jobboldal koalíciója</b> alkotta. A húszas évek második felében a gazdasági, politikai és diplomáciai kapcsolatok rendeződtek.</p><p>Németország, különösen Berlin a <b>modern kultúra egyik központja</b> lett: film, építészet, tudomány. A náci párt ebben az időszakban nem tudott jelentős párttá válni: <b>1928-ban a szavazatok 2,6%-át</b> kapta.</p>`,
+       vis:h=>{h.innerHTML=figs(['potsdam','metropolis'])},
+       terms:[['Konszolidáció','megszilárdulás, a viszonyok rendeződése']]},
+      {h:'Mit okozott a világgazdasági válság?',html:`<p>1929-től az <b>ipari termelés visszaesett</b>, a munkanélküliek száma ugrásszerűen nőtt. A következmény kettős lett: megerősödtek a szélsőséges mozgalmak, a <b>kommunisták és a nácik</b>, a szociáldemokraták és a jobboldal <b>koalíciója pedig felbomlott</b>.</p>`,
+       vis:h=>{h.innerHTML=barsHTML([{lb:'1929 (átlag)',v:1.9,txt:'1,9'},{lb:'1932 (átlag)',v:5.6,txt:'5,6'},{lb:'1933 jan. (csúcs)',v:6,txt:'kb. 6'}],6.5,false)+'<p class="small muted" style="text-align:center">Munkanélküliek Németországban, millió fő. Adatok: Statistisches Jahrbuch für das Deutsche Reich (DHM LeMO, bpb közlése alapján).</p>'},
+       terms:[['Munkanélküliség','a munkát kereső, de állás nélkül maradók tömege']]},
+      {h:'Miért hatott így a válság?',html:`<p>A nyomorúság a <b>demokráciát tette felelőssé</b>: sokan radikális, gyors megoldást vártak. A tömeges munkanélküliség ezért a szélsőséges pártoknak kedvezett.</p>`,
+       vis:h=>{h.innerHTML=flow(['Gazdasági válság','Tömeges munkanélküliség','A demokrácia hibáztatása','Radikális pártok erősödése'])}}
+     ],
+     check:[
+      {q:'Hány százalékot kapott az NSDAP 1928-ban?',o:['2,6%','18,3%','37,3%','43,9%'],a:0,f:'A konszolidáció éveiben a párt nem tudott jelentős párttá válni.'},
+      {q:'Mi történt a gazdasági világválság nyomán Németországban?',o:['Az ipari termelés visszaesett, a munkanélküliség ugrásszerűen nőtt','A munkanélküliség megszűnt','A szociáldemokraták és a jobboldal koalíciója megerősödött','Az NSDAP tagjai kiléptek a pártból'],a:0,f:'A válság 1929-től a termelés visszaesését és tömeges munkanélküliséget hozott.'},
+      {q:'Miért kedvezett a válság a radikális pártoknak?',o:['Mert sokan a demokráciát hibáztatták, és gyors megoldást vártak','Mert a kormány a szélsőségeseket támogatta','Mert a választójogot kiterjesztették','Mert a külföld ezt követelte'],a:0,f:'A nyomorúság a demokráciát tette felelőssé.'}
+     ],
+     sum:['A húszas évek második felében (konszolidáció) a náci párt jelentéktelen maradt: 1928-ban 2,6%.','1929-től a válság tömeges munkanélküliséget hozott (1932-ben éves átlagban 5,6 millió fő).','Megerősödtek a kommunisták és a nácik, a koalíció felbomlott.'],
+     practice:['ido','szav']},
+
+    {id:'l2',t:'A náci program és az ígéretek',per:'1920–1933',
+     goals:['mi volt a Mein Kampf és a tőrdöfés-legenda','melyek voltak a párt céljai','miért ellentmondásosak voltak az ígéretei'],
+     steps:[
+      {h:'Alapmű és ellenségkép',html:`<p>A mozgalom világnézeti alapműve Hitler <b>Mein Kampf</b> (Harcom) című könyve. A nyomor okát a <b>versailles-i békében</b> és a <b>„tőrdöfés-legendában”</b> látták: eszerint a háborút a „hátbadöfő” belső ellenség veszítette el.</p><p>A párt elutasította a weimari liberális programot.</p>`,
+       terms:[['Tőrdöfés-legenda','az az állítás, hogy a háborút a belső ellenség „hátbadöfése” miatt veszítették el'],['Versailles-i béke','az első világháborút lezáró béke, amely sérelmeket okozott a németeknek']]},
+      {h:'A párt céljai',html:`<p>A program egyesíteni akarta a németeket egy <b>Nagynémet Birodalomban</b>, és „<b>élettér</b>”-t akart teremteni keleten. Szociális elemeket is tartalmazott. A „tőkeellenesség” a „zsidó, spekulatív tőke” ellen irányult: az <b>antiszemitizmus bűnbakot</b> jelölt ki a gazdasági bajok okaként.</p>`+srcBox('Követeljük, hogy minden németet egyesítsenek egy Nagynémet Birodalomban. Követeljük a versailles-i béke eltörlését. Állampolgár csak az lehet, aki a nép tagja; a nép tagja az, akinek német a vére. Zsidó tehát nem lehet a nép tagja.','A párt 25 pontos programja, 1920 (rövidítve, átfogalmazva)'),
+       vis:h=>{h.innerHTML=cmp([['Nagynémet Birodalom','a németek egyesítése'],['Élettér','terjeszkedés keleten'],['Revízió','a háborús sérelmek orvoslása, a kisebbségben élő németek védelme'],['Szociális elemek','társadalombiztosítás, egészségügy, oktatás'],['Fajelmélet','az antiszemitizmus mint bűnbakkeresés']])},
+       terms:[['Élettér','a nácik jelszava: német terjeszkedés keleten']]},
+      {h:'Kinek mit ígértek?',html:`<p>A propaganda <b>mindenkinek mást mondott</b>. Az ígéretek egy része kizárta egymást: a munkásoknak több bért, a tőkéseknek pedig a szakszervezetek megszüntetését ígérték. A valódi célt, a hatalom megszerzését a program nem takarta fel.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Munkásoknak','munka és több bér'],['Parasztságnak','föld'],['Kisiparosoknak, kiskereskedőknek','a nagytőke visszaszorítása, adócsökkentés'],['Mindenkinek','a társadalombiztosítás, az egészségügy és az oktatás fejlesztése'],['Tőkéseknek','a marxizmus kiirtása, a szakszervezetek megszüntetése']])+'<div class="tip" style="margin-top:12px"><b>Gondolkodj:</b> melyik két ígéret ütközött egymással?</div>'}}
+     ],
+     check:[
+      {q:'Mi volt a Mein Kampf?',o:['Hitler könyve, a mozgalom világnézeti alapműve','A weimari alkotmány','A versailles-i béke szövege','A Reichstag határozata'],a:0,f:'A Mein Kampf (Harcom) a náci mozgalom világnézeti alapműve.'},
+      {q:'Mit állított a tőrdöfés-legenda?',o:['Hogy a háborút a hátbadöfő belső ellenség veszítette el','Hogy Németország megnyerte a háborút','Hogy a háborút a katonák fegyelmezetlensége okozta','Hogy a béke kedvező volt'],a:0,f:'A legenda a belső ellenséget tette felelőssé a vereségért.'},
+      {q:'Melyik két ígéret ütközött egymással?',o:['A munkásoknak több bér, a tőkéseknek a szakszervezetek megszüntetése','A parasztoknak föld, a munkásoknak munka','Az oktatás fejlesztése és az egészségügy fejlesztése','A versailles-i béke eltörlése és a Nagynémet Birodalom'],a:0,f:'A propaganda mindenkinek mást mondott; az ígéretek kizárták egymást.'}
+     ],
+     sum:['A világnézeti alapmű a Mein Kampf; a nyomor okát a versailles-i békében és a tőrdöfés-legendában keresték.','Célok: Nagynémet Birodalom, élettér, revízió, szociális elemek; a bűnbakkeresés antiszemitizmusra épült.','Az ígéretek ellentmondtak egymásnak, a valódi cél a hatalom megszerzése volt.'],
+     practice:['igeret']},
+
+    {id:'l3',t:'Támogatók és szavazatok',per:'1928–1933',
+     goals:['kik támogatták a nácikat a harzburgi frontban','hogyan alakult az NSDAP szavazataránya','miért nem jelentett ez szabad többségi támogatást'],
+     steps:[
+      {h:'A harzburgi front (1931)',html:`<p>1931-ben a szélsőjobboldal és a gazdasági-katonai elit összefogott. A <b>náci program megegyezett ezeknek a köröknek az érdekeivel</b>: leszámolás a baloldallal és revizionista külpolitika. A párt tehát nem a semmiből erősödött meg: a tőke, a földbirtokosok és a hadsereg vezetői támogatták.</p>`,
+       vis:h=>{h.innerHTML=cmp([['A szélsőjobboldal','NSDAP; Német Nemzeti Néppárt (DNVP); Stahlhelm („Rohamsisak”) nacionalista szervezet; Hazafias Egyesületek Szövetsége'],['A gazdasági és katonai elit','banktőke; a Ruhr-vidék iparmágnásai; a junkerek (keletnémet nagybirtokosok); a vezérkar']])},
+       terms:[['Junker','keletnémet nagybirtokos'],['Harzburgi front','1931-es összefogás a nácik és a konzervatív elit között']]},
+      {h:'Az NSDAP szavazatai',html:`<p>1928 és 1932 között a párt szavazataránya rohamosan nőtt. <b>1932 júliusában</b> a legerősebb párt lett (37,3%), <b>novemberben</b> visszaesett (33,1%), <b>1933 márciusában</b> már a terror árnyékában 43,9%-ot kapott. Koppints az oszlopokra!</p>`,
+       vis:h=>{h.innerHTML=barsHTML(VOTES,50,true)+'<div class="vinfo" aria-live="polite">Koppints egy oszlopra a részletekért.</div><p class="small muted" style="text-align:center">Az NSDAP szavazataránya a birodalmi gyűlési választásokon. Adatok: Német Bundestag, DHM LeMO.</p>';
+         $$('.vb',h).forEach(b=>b.addEventListener('click',()=>{const r=VOTES[+b.dataset.i];$$('.vb',h).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.vinfo',h).innerHTML='<b>'+r.lb+': '+r.txt+'</b><br>'+r.i}))}},
+      {h:'Mit mutatnak a számok?',html:`<p>A szabad választásokon a párt <b>soha nem kapta meg a szavazatok többségét</b>. 1932 novemberében a szociáldemokraták (20,4%) és a kommunisták (16,9%) együtt többet kaptak (37,3%), mint az NSDAP (33,1%). A hatalomra jutás tehát nem szabad, többségi választói akaraton alapult.</p>`,
+       vis:h=>{h.innerHTML=barsHTML(NOV32,50,false)+'<p class="small muted" style="text-align:center">1932. novemberi birodalmi gyűlési választás, a szavazatok százaléka.</p>'}}
+     ],
+     check:[
+      {q:'Kik támogatták a harzburgi frontban a nácikat?',o:['A tőke, a földbirtokosok és a hadsereg vezetői','A szakszervezetek és a kommunisták','A szociáldemokraták','A külföldi kormányok'],a:0,f:'A náci program megegyezett ezeknek a köröknek az érdekeivel.'},
+      {q:'Hány százalékot kapott az NSDAP 1932 júliusában?',o:['37,3%','18,3%','43,9%','2,6%'],a:0,f:'1932 júliusában a legerősebb párt lett.'},
+      {q:'Igaz-e, hogy az NSDAP szabad választáson megkapta a szavazatok többségét?',o:['Nem, soha nem kapta meg','Igen, 1932 júliusában','Igen, 1930-ban','Igen, mindig'],a:0,f:'Még a terror árnyékában tartott 1933. márciusi választáson is csak 43,9%-ot kapott.'}
+     ],
+     sum:['A harzburgi frontban (1931) a szélsőjobb a gazdasági és katonai elittel fogott össze.','Szavazatarány: 2,6% (1928) → 18,3% (1930) → 37,3% (1932 júl.) → 33,1% (1932 nov.) → 43,9% (1933 márc.).','Szabad választáson a párt soha nem kapott többséget.'],
+     practice:['front','szav']},
+
+    {id:'l4',t:'Propaganda és módszerek',per:'1930-as évek',
+     goals:['milyen új eszközöket használt a propaganda','mit jelent a tömegpszichózis és a megfélemlítés','miben különbözik a propaganda a tájékoztatástól'],
+     steps:[
+      {h:'Új eszközök: rádió és film',html:`<p>A <b>rádió</b> a propaganda új tömegeszköze volt: a <b>Volksempfänger</b> („népi rádió”) olcsó készülék volt, hogy a pártüzenetek minden otthonba eljussanak. A <b>mozi</b> a hatalom képeit és jelképeit tette ismertté.</p><p>Hitler a modern technikát a demokrácia lerombolására használta.</p>`,
+       vis:h=>{h.innerHTML=fig('radio')},
+       terms:[['Volksempfänger','„népi rádió”, 1933: olcsó rádiókészülék']]},
+      {h:'Tömeg és megfélemlítés',html:`<p>A <b>tömeggyűlések, fáklyás menetek, egyenruhák és jelképek</b> között az egyén eltűnt a tömegben (tömegpszichózis). Közben a <b>rohamosztagok az utcán és a gyűléseken támadták az ellenfeleket</b>: a propaganda és a terror együtt dolgozott.</p><div class="tip"><b>Gondolkodj:</b> a propaganda egyszerű jelszavakkal, ismétléssel és ellenségkép-állítással dolgozott. Miben különbözik ez a tájékoztatástól?</div>`,
+       vis:h=>{h.innerHTML=cmp([['Rádió','a lakásokba vitte a pártüzeneteket'],['Film','a hatalom képei és jelképei'],['Tömegpszichózis','gyűlések, fáklyás menetek, egyenruhák'],['Megfélemlítés','az ellenfelek támadása az utcán és a gyűléseken']])}}
+     ],
+     check:[
+      {q:'Mi volt a Volksempfänger?',o:['Olcsó rádiókészülék, a propaganda eszköze','Egy náci újság','Egy filmstúdió','Egy ifjúsági szervezet'],a:0,f:'A „népi rádió” 1933-ban olcsó készülék volt, hogy a propaganda minden otthonba eljusson.'},
+      {q:'Mi a tömegpszichózis lényege a leírás szerint?',o:['Az egyén eltűnik a tömegben a gyűléseken, menetekben, egyenruhák között','Az emberek külön-külön gondolkodnak','A választópolgárok titkosan szavaznak','A bíróság független marad'],a:0,f:'Tömeggyűlések, fáklyás menetek, egyenruhák és jelképek.'},
+      {q:'Melyik eszközzel támadták az ellenfeleket az utcán és a gyűléseken?',o:['A rohamosztagok megfélemlítésével','Rádióadásokkal','Filmekkel','Törvényjavaslatokkal'],a:0,f:'A rohamosztagok erőszakkal léptek fel az ellenfelek ellen.'}
+     ],
+     sum:['Új eszközök: rádió (Volksempfänger), film.','Tömeggyűlések, fáklyás menetek, egyenruhák: tömegpszichózis.','Megfélemlítés: a rohamosztagok támadták az ellenfeleket.'],
+     practice:['eszkoz']},
+
+    {id:'l5',t:'A hatalomátvétel 1933-ban',per:'1933. január–március',
+     goals:['hogyan lett Hitler kancellár','mi történt a Reichstag leégése után','mit jelentett a felhatalmazási törvény'],
+     steps:[
+      {h:'Hitler kancellár lesz',html:`<p><b>1933. január 30-án</b> Hindenburg elnök Hitlert nevezte ki kancellárrá, koalíciós kormány élére. Alkotmányos úton jutott hatalomra, mert pártja szerezte a legtöbb szavazatot. De Hitler a <b>hatalom teljes megragadására</b> tört, a demokrácia felszámolásával is. Új választást írtak ki márciusra.</p>`,
+       vis:h=>{h.innerHTML=flow(['1933. jan. 30.: kancellári kinevezés','Koalíciós kormány','Új választás márciusra'])}},
+      {h:'A Reichstag leég',html:`<p><b>1933. február 27-én</b> leégett a Reichstag épülete. A tűzért a kommunistákat tették felelőssé; a nácik ezt a hatalom kiterjesztésére használták fel. A bolgár kommunistát, <b>Georgi Dimitrovot</b> perbe fogták (lipcsei per), a bíróság azonban felmentette. A tűz körülményei máig vitatottak.</p>`,
+       vis:h=>{h.innerHTML=fig('tuz')},
+       terms:[['Reichstag','a német parlament'],['Lipcsei per','a Reichstag-tűz miatt indított per; Dimitrovot felmentették']]},
+      {h:'A rendelet és a felhatalmazási törvény',html:`<p>A tűz után kiadott rendelet felfüggesztette a polgári szabadságjogokat, tömeges letartóztatások kezdődtek. A március 5-i választás után a kommunista pártot betiltották, mandátumait érvénytelenítették. Március 23-án a parlament elfogadta a <b>felhatalmazási törvényt</b>: a kancellár ezután rendeletekkel kormányozhatott.</p>`+srcBox('Az alkotmány személyes szabadságot, a véleménynyilvánítás szabadságát (a sajtószabadságot is), az egyesülési és gyülekezési jogot, a levél-, posta-, távíró- és telefontitkot védő cikkei további rendelkezésig hatályukat vesztik. Házkutatás és vagyonelkobzás a törvényben megszabott határokon túl is megengedett.','A birodalmi elnök rendelete a nép és az állam védelméről, 1933. február 28. (rövidítve, átfogalmazva)'),
+       vis:h=>{h.innerHTML=tline([['1933. február 28.','A rendelet korlátozza a polgári szabadságjogokat; tömeges letartóztatások kezdődnek.'],['1933. március 5.','Választás: az NSDAP 43,9%-ot kap; a KPD-t betiltják, mandátumait érvénytelenítik.'],['1933. március 23.','Felhatalmazási törvény: 444:94 arányban fogadják el, a szociáldemokraták nemmel szavaznak.',1]])+fig('rendelet')},
+       terms:[['Felhatalmazási törvény','a kancellár rendeletekkel kormányozhat, a parlament kikerülésével']]}
+     ],
+     check:[
+      {q:'Mikor és ki nevezte ki Hitlert kancellárrá?',o:['1933. január 30-án Hindenburg elnök','1933. március 23-án a Reichstag','1934. június 30-án a hadsereg','1932. november 6-án a szociáldemokraták'],a:0,f:'Koalíciós kormány élére nevezte ki, alkotmányos úton.'},
+      {q:'Mit tettek a nácik a Reichstag leégése után?',o:['A tüzet a kommunistákra fogták, és a hatalom kiterjesztésére használták fel','Új választás nélkül lemondtak','Betiltották a saját pártjukat','Visszaállították a polgári szabadságjogokat'],a:0,f:'A február 28-i rendelet felfüggesztette a polgári szabadságjogokat.'},
+      {q:'Milyen arányban fogadta el a parlament a felhatalmazási törvényt?',o:['444:94','300:300','94:444','538:0'],a:0,f:'A szociáldemokraták nemmel szavaztak; a kancellár rendeletekkel kormányozhatott.'}
+     ],
+     sum:['1933. január 30.: Hitler kancellár (alkotmányos úton, de a demokrácia ellen).','1933. február 27–28.: a Reichstag leég, a rendelet felfüggeszti a szabadságjogokat.','1933. március 23.: felhatalmazási törvény (444:94), a kancellár rendeletekkel kormányozhat.'],
+     practice:['szim','ido']},
+
+    {id:'l6',t:'Az egypárti állam és a terrorapparátus',per:'1933–1934',
+     goals:['hogyan épült ki az egypárti állam','mi az SA, az SS és a Gestapo','mi történt a Hosszú kések éjszakáján és 1934 augusztusában'],
+     steps:[
+      {h:'Az egypárti állam kiépítése',html:`<p>1933 júliusában törvény mondta ki, hogy <b>csak a náci párt működhet</b>. A munkásokat és a munkavállalókat náci vezetésű szervezetekbe (munkafrontok) tömörítették, a sajtó és az önkormányzatok a párt ellenőrzése alá kerültek. A kultúrában <b>könyvégetések</b> és a „nemkívánatos” szerzők betiltása következett. Az ellenzéket börtön és láger várta: a koncentrációs táborokat először a politikai ellenfelek ellen használták. Bevezették a kötelező munkaszolgálatot.</p>`,
+       vis:h=>{h.innerHTML=fig('konyv')},
+       terms:[['Koncentrációs tábor','láger; először a politikai ellenfelek ellen használták']]},
+      {h:'SA, SS, Gestapo',html:`<p>Az <b>SA</b> (Rohamosztag) félkatonai szervezet volt, vezetője <b>Ernst Röhm</b>; 1933-ban egymillió fizetett, hivatásos tagja és három és fél millió tartalékosa volt. Az SA a „második forradalmat”, a szociális ígéretek beváltását követelte. Az <b>SS</b> (Védőosztag) Hitler közvetlen, hűséges testőr- és elitszervezete, a <b>Gestapo</b> a titkos államrendőrség.</p>`,
+       vis:h=>{h.innerHTML=cmp([['SA – Rohamosztag','félkatonai szervezet, vezetője Ernst Röhm'],['SS – Védőosztag','Hitler hűséges elitszervezete'],['Gestapo','titkos államrendőrség: megfigyelés, letartóztatás, megfélemlítés']])}},
+      {h:'A Führer-állam',html:`<p><b>1934. június 29–30-án</b> a Hosszú kések éjszakáján az SA vezetőit, Röhmöt is megölték, az SA ereje megtört. <b>1934 augusztusában</b>, Hindenburg halála után Hitler egyszerre vezér (Führer) és kancellár lett. A hadsereg új esküt tett, személy szerint Hitlerre; 1938-tól közvetlenül is ő volt a főparancsnok.</p>`+srcBox('Isten előtt esküszöm, hogy a Német Birodalom és nép vezérének, Adolf Hitlernek feltétlen engedelmességgel tartozom, és mint bátor katona kész vagyok bármikor életemet adni e fogadalomért.','A német hadsereg katonai esküje, 1934. augusztus (rövidítve, átfogalmazva)'),
+       vis:h=>{h.innerHTML=flow(['1934. jún. 29–30.: Hosszú kések éjszakája','1934. aug.: Hitler vezér és kancellár','A hadsereg személy szerint Hitlerre esküszik'])},
+       terms:[['Führer','vezér']]}
+     ],
+     check:[
+      {q:'Mit mondott ki az 1933. júliusi törvény?',o:['Hogy csak a náci párt működhet','Hogy minden párt szabadon működhet','Hogy új választást kell tartani','Hogy a szakszervezetek önállók maradnak'],a:0,f:'Ezzel kialakult az egypárti állam.'},
+      {q:'Melyik szervezet volt a titkos államrendőrség?',o:['A Gestapo','Az SA','A Hitlerjugend','A Stahlhelm'],a:0,f:'A Gestapo feladata a megfigyelés, letartóztatás, megfélemlítés volt.'},
+      {q:'Mi történt 1934 augusztusában?',o:['Hindenburg halála után Hitler egyszerre lett vezér (Führer) és kancellár','Hitler lemondott','Röhm lett a kancellár','Visszaállították a köztársasági elnök hivatalát'],a:0,f:'A hadsereg új esküt tett személy szerint Hitlerre.'}
+     ],
+     sum:['1933 júliusa: csak a náci párt működhet; sajtó, önkormányzatok, munkásszervezetek a párt ellenőrzése alatt.','SA (Röhm), SS (elitszervezet), Gestapo (titkosrendőrség).','1934: Hosszú kések éjszakája, majd Hitler Führer és kancellár; a hadsereg személyesen neki esküszik.'],
+     practice:['kicsoda','szim']},
+
+    {id:'l7',t:'A totális diktatúra és az ifjúság',per:'1933–1943',
+     goals:['hogyan ellenőrizte az állam a társadalmat','milyen szervezetek nevelték az ifjúságot','miért volt fontos a fiatalok irányítása'],
+     steps:[
+      {h:'Az állam mindenhol',html:`<p>Az ellenőrzés kiterjedt a <b>kultúrára, a sajtóra, az oktatásra és az ifjúsági mozgalomra</b>. Mindenkit náci jellegű szervezetekbe kényszerítettek, így nem maradt független közélet. Az <b>egyházakkal</b> való leszámolást Hitler elhalasztotta, de működésüket korlátozta.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Kultúra, sajtó','a párt ellenőrzése alatt'],['Oktatás','az iskola mellett a pártszervezetek nevelték a fiatalokat engedelmességre'],['Kényszerű tagság','nem maradt független közélet'],['Egyházak','működésüket korlátozták']])},
+       terms:[['Totális diktatúra','az állam az élet minden területét ellenőrzi']]},
+      {h:'Az ifjúság szervezetei',html:`<p>A 10–14 évesek a <b>Jungvolk</b> (Fiatal Nép), a 14–18 évesek a <b>Hitlerjugend</b> (Hitler-ifjúság) tagjai lettek. 18 év után munkaszolgálat és hadsereg következett. A rendszer azért fordított különös figyelmet a fiatalokra, mert az <b>engedelmességre nevelés</b> hosszú távon biztosította a hatalmat.</p>`,
+       vis:h=>{h.innerHTML=flow(['10–14 év: Jungvolk','14–18 év: Hitlerjugend','18 év után: munkaszolgálat, hadsereg'])+fig('hj')}}
+     ],
+     check:[
+      {q:'Melyik szervezetbe tartoztak a 14–18 évesek?',o:['Hitlerjugend','Jungvolk','SA','Gestapo'],a:0,f:'A 10–14 éveseké a Jungvolk volt.'},
+      {q:'Mit jelent az, hogy az állam „mindenhol” jelen volt?',o:['Az ellenőrzés kiterjedt a kultúrára, sajtóra, oktatásra és az ifjúságra','Csak a hadsereget irányította','Csak a gazdaságot ellenőrizte','Az egyházak irányították az államot'],a:0,f:'Nem maradt független közélet.'},
+      {q:'Mit tett Hitler az egyházakkal?',o:['Elhalasztotta a leszámolást, de működésüket korlátozta','Átadta nekik az iskolákat','Teljes szabadságot adott nekik','Az egyházakat az SA irányította'],a:0,f:'Az egyházak korlátozása is a totális ellenőrzés része volt.'}
+     ],
+     sum:['A totális diktatúra az életet minden területen ellenőrizte; független közélet nem maradt.','Ifjúság: Jungvolk (10–14), Hitlerjugend (14–18), utána munkaszolgálat és hadsereg.','A fiatalokat engedelmességre nevelték.'],
+     practice:['kicsoda','kep']},
+
+    {id:'l8',t:'A zsidók üldözése',per:'1933–1938',
+     goals:['hogyan lett az antiszemitizmus állami politika','mit mondtak ki a nürnbergi törvények','mi történt 1938. november 9–10-én'],
+     steps:[
+      {h:'Az utcától az államig',html:`<p>A program antiszemitizmusa 1933 után <b>állami politika</b> lett. Az üldözés első látványos állomásai közé tartoztak a zsidó üzletek előtt álló SA-tagok. A feliraton ez állt: „Németek! Védekezzetek! Ne vásároljatok zsidóknál!”</p>`,
+       vis:h=>{h.innerHTML=fig('boy')}},
+      {h:'Nürnbergi törvények (1935)',html:`<p>1935-ben a nürnbergi törvények a zsidókat <b>megfosztották állampolgárságuktól</b>. A velük való kapcsolat „fajgyalázás” lett. A törvény az állampolgárságot a „vérhez” kötötte, vagyis kirekesztő, faji alapra helyezte.</p>`+srcBox('Birodalmi polgár csak az az állampolgár lehet, aki német vagy rokon vérű, és magatartásával bizonyítja, hogy kész hűséggel szolgálni a német népet és a birodalmat.','A birodalmi polgárjogról szóló törvény, 1935 (rövidítve, átfogalmazva)'),
+       terms:[['Nürnbergi törvények','1935: a zsidókat megfosztották állampolgárságuktól'],['Fajgyalázás','a nácik kifejezése a zsidókkal fenntartott kapcsolatra, amelyet a nürnbergi törvények tiltottak']]},
+      {h:'Kristályéjszaka (1938)',html:`<p><b>1938. november 9–10-én</b> zsinagógákat és üzleteket pusztítottak el, embereket tartóztattak le. A zsidóknak ráadásul <b>1 milliárd birodalmi márkát</b> kellett fizetniük a „károk megtérítésére”.</p>`,
+       vis:h=>{h.innerHTML=fig('kristaly')},
+       terms:[['Kristályéjszaka','1938. november 9–10.: zsinagógák és üzletek pusztítása, letartóztatások']]}
+     ],
+     check:[
+      {q:'Mit mondtak ki a nürnbergi törvények (1935)?',o:['A zsidókat megfosztották állampolgárságuktól','Minden polgár egyenlő jogokat kapott','A zsidók katonai szolgálatra kötelesek','Eltörölték a Gestapót'],a:0,f:'A velük való kapcsolat „fajgyalázás” lett.'},
+      {q:'Mikor volt a Kristályéjszaka?',o:['1938. november 9–10.','1933. április 1.','1935. szeptember','1934. június 30.'],a:0,f:'Zsinagógák és üzletek pusztítása, letartóztatások.'},
+      {q:'Mekkora összeget kellett fizetniük a zsidóknak a „károk megtérítésére”?',o:['1 milliárd birodalmi márkát','1 millió birodalmi márkát','10 milliárd birodalmi márkát','Semmit'],a:0,f:'Az áldozatokat a pusztítás után még pénzbírsággal is sújtották.'}
+     ],
+     sum:['Az antiszemitizmus állami politikává vált, az utcai erőszaktól a törvényekig.','1935: nürnbergi törvények: állampolgárság megvonása, „fajgyalázás”.','1938. nov. 9–10.: Kristályéjszaka; a zsidóknak 1 milliárd birodalmi márkát kellett fizetniük.'],
+     practice:['kep','forras']},
+
+    {id:'l9',t:'A rendszer népszerűsége és ára',per:'1932–1937',
+     goals:['hogyan csökkent a munkanélküliség','miből lett munka','milyen árat fizetett érte az ország'],
+     steps:[
+      {h:'Munka, de miből?',html:`<p>A munkanélküliek éves átlaga <b>5,6 millióról (1932)</b> 1937-re <b>egymillió alá</b> csökkent. A munka forrása részben közmunkaprogram volt (autópályák), de elsősorban a <b>fegyverkezés és az iparfejlesztés</b>. Szociális juttatások is növelték a népszerűséget: társadalombiztosítás, fizetett szabadság.</p>`,
+       vis:h=>{h.innerHTML=barsHTML(JOBS,6.5,false)+'<p class="small muted" style="text-align:center">Munkanélküliek Németországban, éves átlag, millió fő. Adatok: Statistisches Jahrbuch für das Deutsche Reich; bpb.</p>'+fig('autobahn')}},
+      {h:'Az ár',html:`<p>A fegyverkezési kiadás <b>0,72 milliárd márkáról (1933) 10,8 milliárdra (1937)</b> nőtt. A népszerűség mögött ott volt a megszüntetett szabadság, az üldözés és a háborús készülődés, amit a propaganda elrejtett.</p><div class="tip"><b>Gondolkodj:</b> miért vált lehetővé a hatalomátvétel, mely lépésekkel számolták fel a demokráciát, és mit rejtett el a propaganda?</div>`,
+       vis:h=>{h.innerHTML=barsHTML(ARMS,12,false)+'<p class="small muted" style="text-align:center">Fegyverkezési kiadás, milliárd birodalmi márka.</p>'}}
+     ],
+     check:[
+      {q:'Mi volt a munkahelyteremtés fő forrása?',o:['A fegyverkezés és az iparfejlesztés','A mezőgazdaság gépesítése','A szociális lakásépítés','A külföldi segélyek'],a:0,f:'A közmunkaprogram (autópályák) kisebb szerepet játszott.'},
+      {q:'Mennyi volt a munkanélküliek éves átlaga 1932-ben?',o:['5,6 millió','1,9 millió','4,8 millió','2,7 millió'],a:0,f:'1937-re ez egymillió alá csökkent.'},
+      {q:'Hogyan változott a fegyverkezési kiadás 1933 és 1937 között?',o:['0,72 milliárdról 10,8 milliárd márkára nőtt','Felére csökkent','Alig változott','10,8 milliárdról 0,72 milliárdra csökkent'],a:0,f:'A gazdasági fellendülés ára a fegyverkezés volt.'}
+     ],
+     sum:['A munkanélküliség 5,6 millióról (1932) egymillió alá csökkent (1937).','A munka fő forrása a fegyverkezés és az iparfejlesztés volt, nem az autópálya-építés.','A népszerűség ára: a szabadságjogok megszűnése, az üldözés, a fegyverkezés.'],
+     practice:['munka','zaro']}
+  ];
+
+  /* ---------- gyakorló pályák: adatok ---------- */
+  const PROMISE=[
+    ['„Munka és több bér”',0,'A munkásoknak munkát és több bért ígértek.'],
+    ['„Föld”',1,'A parasztságnak földet ígértek.'],
+    ['„A nagytőke visszaszorítása”',2,'A kisiparosoknak és kiskereskedőknek a nagytőke visszaszorítását ígérték.'],
+    ['„Adócsökkentés”',2,'A kisiparosoknak és kiskereskedőknek adócsökkentést is ígértek.'],
+    ['„A marxizmus kiirtása”',3,'A tőkéseknek a marxizmus kiirtását ígérték.'],
+    ['„A szakszervezetek megszüntetése”',3,'Ez ellentmondott a munkásoknak tett bérígéretnek: a propaganda mindenkinek mást mondott.'],
+    ['„A társadalombiztosítás fejlesztése”',4,'Ezt mindenkinek ígérték.'],
+    ['„Az egészségügy és az oktatás fejlesztése”',4,'Ezt is mindenkinek ígérték.']
+  ].map(x=>({q:'Kinek szólt ez az ígéret: '+x[0]+'?',a:x[1],f:x[2]}));
+
+  const IDO=[
+    {t:'Kezdődik a világgazdasági válság, nő a munkanélküliség',y:'1929',ry:'1929',v:1929},
+    {t:'A harzburgi front: a szélsőjobb összefog az elittel',y:'1931',ry:'1931',v:1931},
+    {t:'Hitlert kancellárrá nevezik ki',y:'1933. január 30.',ry:'1933',v:1933.1},
+    {t:'Hosszú kések éjszakája',y:'1934. június 29–30.',ry:'1934',v:1934.5},
+    {t:'Nürnbergi törvények',y:'1935',ry:'1935',v:1935.5},
+    {t:'Kristályéjszaka',y:'1938. november 9–10.',ry:'1938',v:1938.85}
+  ];
+
+  const SZAVQ=[
+    {q:'Hány százalékponttal nőtt az NSDAP szavazataránya 1928-ról 1930-ra (2,6%-ról 18,3%-ra)?',o:['15,7','18,3','13,1','20,9'],a:0,f:'18,3 − 2,6 = 15,7 százalékpont.'},
+    {q:'Körülbelül hányszorosára nőtt az NSDAP szavazataránya 1928 és 1930 között?',o:['Kb. 3-szorosára','Kb. 5-szörösére','Kb. 7-szeresére','Kb. 12-szeresére'],a:2,f:'18,3 ÷ 2,6 ≈ 7.'},
+    {q:'Hány százalékpontot veszített az NSDAP 1932 júliusa és novembere között?',o:['4,2','3,8','5,1','2,6'],a:0,f:'37,3 − 33,1 = 4,2 százalékpont.'},
+    {q:'A leadott szavazatok hány százaléka NEM az NSDAP-ra esett 1933 márciusában?',o:['56,1%','43,9%','66,1%','50,0%'],a:0,f:'100 − 43,9 = 56,1%. Az NSDAP még így sem kapott abszolút többséget.'},
+    {q:'Mennyi volt az SPD és a KPD szavazataránya együtt 1932 novemberében?',o:['37,3%','33,1%','41,0%','35,3%'],a:0,f:'20,4 + 16,9 = 37,3%, vagyis több, mint az NSDAP 33,1%-a.'},
+    {q:'Melyik állítás igaz az NSDAP szabad választásokon elért eredményére?',o:['Soha nem kapta meg a szavazatok többségét','1932 júliusában abszolút többséget szerzett','1930-ban a szavazatok felét kapta','1928-ban a legnagyobb párt volt'],a:0,f:'A legjobb eredménye is 43,9% volt, az is a terror árnyékában.'}
+  ];
+  const MUNKAQ=[
+    {q:'Hány millióval csökkent a munkanélküliek éves átlaga 1932 és 1936 között (5,6 → 1,6)?',o:['4,0','3,4','4,8','7,2'],a:0,f:'5,6 − 1,6 = 4,0 millió fő.'},
+    {q:'Hány millióval csökkent a munkanélküliek éves átlaga 1933 és 1934 között (4,8 → 2,7)?',o:['2,1','1,1','2,7','3,1'],a:0,f:'4,8 − 2,7 = 2,1 millió fő.'},
+    {q:'Hányszorosára nőtt a fegyverkezési kiadás 1933 és 1937 között (0,72 → 10,8 milliárd)?',o:['5-szörösére','10-szeresére','15-szörösére','20-szorosára'],a:2,f:'10,8 ÷ 0,72 = 15.'},
+    {q:'Mi volt a munkahelyteremtés fő forrása?',o:['A fegyverkezés és az iparfejlesztés','Az autópálya-építés','A mezőgazdasági támogatás','A külföldi beruházás'],a:0,f:'A közmunkaprogram (autópályák) kisebb szerepet játszott.'},
+    {q:'Mit állíthatunk a munkanélküliségről 1937-re?',o:['Az éves átlag egymillió alá csökkent','Meghaladta az 5 milliót','Elérte a 6 milliót','Nem változott 1932-höz képest'],a:0,f:'1932-ben 5,6 millió volt az éves átlag.'},
+    {q:'Melyik adat mutatja a népszerűség árát?',o:['A fegyverkezési kiadás 0,72-ről 10,8 milliárdra nőtt','A munkanélküliség nőtt','A bérek megduplázódtak','A katonai kiadás csökkent'],a:0,f:'A foglalkoztatás javulása a fegyverkezésre épült.'}
+  ];
+  const FRONT=[
+    {n:'NSDAP',c:0,f:'A náci párt maga is tagja volt a frontnak.'},
+    {n:'Német Nemzeti Néppárt (DNVP)',c:0,f:'A szélsőjobboldali pártok egyike.'},
+    {n:'Stahlhelm („Rohamsisak”)',c:0,f:'Nacionalista szervezet.'},
+    {n:'Hazafias Egyesületek Szövetsége',c:0,f:'A szélsőjobboldali szervezetekhez tartozott.'},
+    {n:'Banktőke',c:1,f:'A gazdasági elit része.'},
+    {n:'A Ruhr-vidék iparmágnásai',c:1,f:'A gazdasági elit része.'},
+    {n:'Junkerek',c:2,f:'A keletnémet nagybirtokosok.'},
+    {n:'A vezérkar',c:2,f:'A katonai vezetés képviselői.'}
+  ];
+  const FRONTQ=[
+    {q:'Miért támogatta a gazdasági és katonai elit a náci pártot?',o:['A program megegyezett érdekeikkel: leszámolás a baloldallal, revizionista külpolitika','Mert a párt a nagytőke eltörlését ígérte','Mert a demokrácia megerősítését várták tőle','Mert a külföld ezt követelte'],a:0,f:'A párt tehát nem a semmiből erősödött meg.'},
+    {q:'Kik voltak a junkerek?',o:['Keletnémet nagybirtokosok','Ruhr-vidéki munkások','Berlini kereskedők','Szociáldemokrata képviselők'],a:0,f:'A földbirtokosok a front támogatói közé tartoztak.'},
+    {q:'Mi volt a Stahlhelm?',o:['Nacionalista szervezet','Szakszervezet','Kommunista milícia','Filmstúdió'],a:0,f:'A „Rohamsisak” a szélsőjobboldal része volt.'}
+  ];
+  const EVENT=[
+    ['Olcsó készülék (Volksempfänger), hogy a pártüzenetek minden otthonba eljussanak.',0,'Ez a „népi rádió”, 1933.'],
+    ['A propaganda új tömegeszköze, amely a lakásokba vitte a pártüzeneteket.',0,'A rádió a lakásokba vitte a pártüzeneteket.'],
+    ['A mozi a hatalom képeit és jelképeit tette ismertté.',1,'A film a hatalom képeit és jelképeit terjesztette.'],
+    ['Fáklyás menetek.',2,'A tömeggyűlések, fáklyás menetek tömegpszichózist keltettek.'],
+    ['Egyenruhák és jelképek, amelyek között az egyén eltűnik a tömegben.',2,'A tömegpszichózis eszköze volt.'],
+    ['A rohamosztagok támadták az ellenfeleket az utcán és a gyűléseken.',3,'A propaganda mellett a terror is dolgozott.']
+  ].map(x=>({q:'Melyik eszközhöz tartozik ez a leírás: „'+x[0]+'”?',a:x[1],f:x[2]}));
+  const WHO=[
+    ['Félkatonai szervezet, vezetője Ernst Röhm.',0,'SA = Rohamosztag.'],
+    ['1933-ban egymillió fizetett, hivatásos tagja és három és fél millió tartalékosa volt.',0,'Az SA 1933-ban.'],
+    ['A „második forradalmat”, a szociális ígéretek beváltását követelte.',0,'Az SA követelte.'],
+    ['Vezetőit 1934. június 29–30-án megölték.',0,'Hosszú kések éjszakája.'],
+    ['Hitler közvetlen, hűséges testőr- és elitszervezete.',1,'SS = Védőosztag.'],
+    ['Titkos államrendőrség: megfigyelés, letartóztatás, megfélemlítés.',2,'A Gestapo.'],
+    ['A 10–14 évesek szervezete.',3,'Jungvolk (Fiatal Nép).'],
+    ['A 14–18 évesek szervezete, a „Hitler-ifjúság”.',4,'Hitlerjugend.']
+  ].map(x=>({q:'Melyik szervezetről szól a leírás: „'+x[0]+'”?',a:x[1],f:x[2]}));
+  const IMGQ=[
+    {img:'spd',q:'Melyik párt adta ki 1932-ben ezt a figyelmeztető választási plakátot?',o:['A szociáldemokraták','A náci párt','A kommunisták','A Stahlhelm'],a:0,f:'A plakát felirata: „A Harmadik Birodalom!” A szociáldemokraták a náci hatalomra jutás veszélyére figyelmeztettek.'},
+    {img:'metropolis',q:'Mit jelképez a Metropolis (1927) című film plakátja a korszakban?',o:['A weimari kultúrát, Berlin modern kulturális szerepét','A náci propaganda sikerét','A kötelező munkaszolgálatot','A koncentrációs táborokat'],a:0,f:'A húszas években Berlin a modern kultúra egyik központja volt.'},
+    {img:'radio',q:'Miért hozták forgalomba az olcsó „népi rádiót” 1933-ban?',o:['Hogy a propaganda minden otthonba eljusson','Hogy az ellenzék kampányolhasson','Hogy a katonák üzeneteket váltsanak','Hogy a külföldi híreket terjesszék'],a:0,f:'A Volksempfänger a propaganda új tömegeszköze volt.'},
+    {img:'tuz',q:'Mi történt 1933. február 27-én éjjel, és kire fogták?',o:['Leégett a Reichstag; a kommunistákra fogták','Felrobbant egy gyár; a szociáldemokratákra fogták','Leégett a Reichstag; a zsidókra fogták','Lebombázták Berlint; Franciaországra fogták'],a:0,f:'A nácik a tüzet a hatalom kiterjesztésére használták fel; a tűz körülményei máig vitatottak.'},
+    {img:'rendelet',q:'Mit tartalmazott az 1933. február 28-i, a Reichsgesetzblattban megjelent rendelet?',o:['A polgári szabadságjogok felfüggesztését','Új választás kiírását','A zsidók állampolgárságának megvonását','A hadsereg létszámának növelését'],a:0,f:'Tömeges letartóztatások kezdődtek.'},
+    {img:'konyv',q:'Mit égettek el 1933. május 10-én Berlinben az Opernplatzon?',o:['A nácik által „nemkívánatosnak” ítélt szerzők műveit','A párt irattárát','A Reichstag iratait','A weimari alkotmány példányait'],a:0,f:'A könyvégetés a kultúra feletti ellenőrzés látványos jele volt.'},
+    {img:'hj',q:'Melyik ifjúsági szervezetre utal ez az 1943-as toborzóplakát?',o:['A Hitlerjugendre','A Jungvolkra','Az SA-ra','A Gestapóra'],a:0,f:'A felirat: „A Hitlerjungétól a hadsereg tisztjéig – ez a te utad!”'},
+    {img:'boy',q:'Mire szólít fel a fotón látható tábla felirata?',o:['Ne vásároljanak zsidóknál','Vásároljanak német termékeket','Lépjenek be az SA-ba','Szavazzanak a szociáldemokratákra'],a:0,f:'SA-tagok állnak a zsidó üzlet előtt, 1933. április 1.; az antiszemitizmus állami politikává vált.'},
+    {img:'kristaly',q:'Melyik eseményt követően készült a fotó, és mit kellett fizetniük a zsidóknak?',o:['A Kristályéjszaka után; 1 milliárd birodalmi márkát','A Reichstag-tűz után; 1 millió márkát','A Hosszú kések éjszakája után; semmit','A nürnbergi törvények előtt; 10 milliárd márkát'],a:0,f:'1938. november 9–10-én zsinagógákat és üzleteket pusztítottak.'},
+    {img:'autobahn',q:'Mit szemléltet ez az autópálya a rendszer gazdaságpolitikájából?',o:['A közmunkaprogramot; a munka fő forrása azonban a fegyverkezés volt','A munkanélküliség fő megoldását; a fegyverkezés mellékes volt','A háború utáni újjáépítést','A külföldi segélyek felhasználását'],a:0,f:'A fellendülés elsősorban a fegyverkezésre és az iparfejlesztésre épült.'}
+  ];
+  const SRCQ=[
+    {src:['Követeljük, hogy minden németet egyesítsenek egy Nagynémet Birodalomban. Követeljük a versailles-i béke eltörlését. Állampolgár csak az lehet, aki a nép tagja; a nép tagja az, akinek német a vére. Zsidó tehát nem lehet a nép tagja.','A párt 25 pontos programja, 1920 (rövidítve, átfogalmazva)'],q:'Melyik célt fogalmazza meg a részlet első fele?',o:['A németek egyesítését és a versailles-i béke eltörlését','A demokrácia megerősítését','A szakszervezetek védelmét','A gyarmatok visszaszerzését'],a:0,f:'Nagynémet Birodalom és a békeszerződés eltörlése.'},
+    {src:['Követeljük, hogy minden németet egyesítsenek egy Nagynémet Birodalomban. Követeljük a versailles-i béke eltörlését. Állampolgár csak az lehet, aki a nép tagja; a nép tagja az, akinek német a vére. Zsidó tehát nem lehet a nép tagja.','A párt 25 pontos programja, 1920 (rövidítve, átfogalmazva)'],q:'Mit tükröz a részlet állampolgárságról szóló mondata?',o:['Faji alapú kirekesztést, antiszemitizmust','A polgárok egyenlőségét','A vallásszabadságot','A választójog kiterjesztését'],a:0,f:'A program már 1920-ban a „vér” alapján zárta ki a zsidókat az állampolgárságból.'},
+    {src:['Az alkotmány személyes szabadságot, a véleménynyilvánítás szabadságát (a sajtószabadságot is), az egyesülési és gyülekezési jogot, a levél-, posta-, távíró- és telefontitkot védő cikkei további rendelkezésig hatályukat vesztik. Házkutatás és vagyonelkobzás a törvényben megszabott határokon túl is megengedett.','A birodalmi elnök rendelete a nép és az állam védelméről, 1933. február 28. (rövidítve, átfogalmazva)'],q:'Mit jelentett a rendelet a polgárok számára?',o:['A polgári szabadságjogok felfüggesztését','Nagyobb sajtószabadságot','Új választójogot','A házkutatások tilalmát'],a:0,f:'Az alapjogok hatályukat vesztették, tömeges letartóztatások kezdődtek.'},
+    {src:['Az alkotmány személyes szabadságot, a véleménynyilvánítás szabadságát (a sajtószabadságot is), az egyesülési és gyülekezési jogot, a levél-, posta-, távíró- és telefontitkot védő cikkei további rendelkezésig hatályukat vesztik. Házkutatás és vagyonelkobzás a törvényben megszabott határokon túl is megengedett.','A birodalmi elnök rendelete a nép és az állam védelméről, 1933. február 28. (rövidítve, átfogalmazva)'],q:'Mit engedett meg a rendelet a hatóságoknak?',o:['Házkutatást és vagyonelkobzást a törvényes határokon túl is','Csak a bírósági ítéletek végrehajtását','A sajtó védelmét','A levéltitok szigorúbb védelmét'],a:0,f:'A hatóságok szabadabban léphettek fel az ellenzékkel szemben.'},
+    {src:['Isten előtt esküszöm, hogy a Német Birodalom és nép vezérének, Adolf Hitlernek feltétlen engedelmességgel tartozom, és mint bátor katona kész vagyok bármikor életemet adni e fogadalomért.','A német hadsereg katonai esküje, 1934. augusztus (rövidítve, átfogalmazva)'],q:'Kinek tartozik a katona feltétlen engedelmességgel az eskü szerint?',o:['A vezérnek, Adolf Hitlernek','Az alkotmánynak','A parlamentnek','Az egyháznak'],a:0,f:'Az eskü személy szerint Hitlerhez kötötte a hadsereget.'},
+    {src:['Isten előtt esküszöm, hogy a Német Birodalom és nép vezérének, Adolf Hitlernek feltétlen engedelmességgel tartozom, és mint bátor katona kész vagyok bármikor életemet adni e fogadalomért.','A német hadsereg katonai esküje, 1934. augusztus (rövidítve, átfogalmazva)'],q:'Melyik kifejezés utal a szövegben Hitler új, egyesített szerepére?',o:['„A vezér”','„Bátor katona”','„Isten előtt”','„A német nép”'],a:0,f:'1934 augusztusától Hitler egyszerre volt vezér (Führer) és kancellár.'},
+    {src:['Birodalmi polgár csak az az állampolgár lehet, aki német vagy rokon vérű, és magatartásával bizonyítja, hogy kész hűséggel szolgálni a német népet és a birodalmat.','A birodalmi polgárjogról szóló törvény, 1935 (rövidítve, átfogalmazva)'],q:'Kit zárt ki a törvény a birodalmi polgárok köréből?',o:['Azt, aki nem német vagy rokon vérű','Csak a külföldön élőket','Csak a kommunistákat','Az SA tagjait'],a:0,f:'A nürnbergi törvények a zsidókat megfosztották állampolgárságuktól.'},
+    {src:['Birodalmi polgár csak az az állampolgár lehet, aki német vagy rokon vérű, és magatartásával bizonyítja, hogy kész hűséggel szolgálni a német népet és a birodalmat.','A birodalmi polgárjogról szóló törvény, 1935 (rövidítve, átfogalmazva)'],q:'Hogyan változtatta meg a törvény az emberek jogi helyzetét?',o:['A „vér” alapján megkülönböztetett polgárokat és nem polgárokat','Mindenkit egyenlővé tett','Új választójogot adott a nőknek','Eltörölte a katonai szolgálatot'],a:0,f:'A jogi helyzetet nem a magatartás, hanem a származás döntötte el.'}
+  ];
+  const TERMS=[
+    ['NSDAP','Nemzetiszocialista Német Munkáspárt, Hitler pártja.'],
+    ['Mein Kampf','Hitler könyve (Harcom), a mozgalom világnézeti alapműve.'],
+    ['Tőrdöfés-legenda','Az állítás, hogy a háborút a „hátbadöfő” belső ellenség veszítette el.'],
+    ['Élettér','A nácik jelszava: német terjeszkedés keleten.'],
+    ['Harzburgi front','1931: a szélsőjobb és a gazdasági-katonai elit összefogása.'],
+    ['Junkerek','Keletnémet nagybirtokosok.'],
+    ['Volksempfänger','„Népi rádió”, 1933: olcsó készülék a propaganda terjesztésére.'],
+    ['Reichstag-tűz','1933. február 27.: a kommunistákra fogták, a nácik a hatalom kiterjesztésére használták.'],
+    ['Felhatalmazási törvény','1933. március 23., 444:94: a kancellár rendeletekkel kormányozhat.'],
+    ['Egypárti állam','1933 júliusától csak a náci párt működhet.'],
+    ['SA (Rohamosztag)','Félkatonai szervezet, vezetője Ernst Röhm.'],
+    ['SS (Védőosztag)','Hitler közvetlen, hűséges elitszervezete.'],
+    ['Gestapo','Titkos államrendőrség: megfigyelés, letartóztatás, megfélemlítés.'],
+    ['Hosszú kések éjszakája','1934. június 29–30.: az SA vezetőit, Röhmöt is megölték.'],
+    ['Führer','Vezér: Hitler 1934 augusztusától egyszerre vezér és kancellár.'],
+    ['Hitlerjugend','A 14–18 évesek szervezete (10–14 évesen: Jungvolk).'],
+    ['Totális diktatúra','Az állam az élet minden területét ellenőrzi.'],
+    ['Koncentrációs tábor','Láger; először a politikai ellenfelek ellen használták.'],
+    ['Nürnbergi törvények','1935: a zsidókat megfosztották állampolgárságuktól.'],
+    ['Kristályéjszaka','1938. november 9–10.: zsinagógák és üzletek pusztítása, letartóztatások.']
+  ];
+
+  /* alkotmánylebontó szimulátor */
+  const DEM=[
+    ['Személyes szabadság'],['Véleménynyilvánítás és sajtószabadság'],['Egyesülési és gyülekezési jog'],['Levél-, posta-, távíró- és telefontitok'],['Házkutatás és vagyonelkobzás törvényi korlátai'],
+    ['A kommunista párt működése'],['A parlament törvényhozó szerepe'],['Többpártrendszer'],['Független szakszervezetek'],['Független sajtó és önkormányzatok'],['Az SA önálló ereje'],['Köztársasági elnök és kancellár külön hivatala']
+  ];
+  const STEPS=[
+    {d:'1933. január 30.',t:'Hitler kancellár',x:'Hindenburg elnök kinevezi Hitlert, koalíciós kormány élére. Alkotmányos úton jutott hatalomra, mert pártja szerezte a legtöbb szavazatot. Még minden működik.',off:[]},
+    {d:'1933. február 27–28.',t:'A Reichstag-tűz és a rendelet',x:'A tűzért a kommunistákat teszik felelőssé. A február 28-i rendelet felfüggeszti a polgári szabadságjogokat, tömeges letartóztatások kezdődnek.',off:[0,1,2,3,4]},
+    {d:'1933. március 5.',t:'Választás',x:'Az NSDAP 43,9%-ot kap. A kommunista pártot betiltják, mandátumait érvénytelenítik.',off:[5]},
+    {d:'1933. március 23.',t:'Felhatalmazási törvény',x:'A parlament 444:94 arányban elfogadja (a szociáldemokraták nemmel szavaznak). A kancellár rendeletekkel kormányozhat.',off:[6]},
+    {d:'1933. július',t:'Egypárti állam',x:'Törvény mondja ki, hogy csak a náci párt működhet. A munkásokat náci vezetésű szervezetekbe (munkafrontok) tömörítik.',off:[7,8]},
+    {d:'1933 folyamán',t:'Sajtó és önkormányzatok',x:'A sajtó és a helyi önkormányzatok a náci párt ellenőrzése alá kerülnek.',off:[9]},
+    {d:'1934. június 29–30.',t:'Hosszú kések éjszakája',x:'Az SA vezetőit, Röhmöt is megölik; az SA ereje megtörik.',off:[10]},
+    {d:'1934. augusztus',t:'Hindenburg halála',x:'Hitler egyszerre vezér (Führer) és kancellár. A hadsereg új esküt tesz, személy szerint Hitlerre.',off:[11]}
+  ];
+  const SIMQ=[
+    {q:'Mely jogokat függesztette fel a Reichstag-tűz után kiadott rendelet?',o:['A személyes szabadságot, a véleménynyilvánítást, az egyesülési és gyülekezési jogot, a levéltitkot','A választójogot és a népszavazást','A vallásszabadságot és az oktatás szabadságát','A tulajdonjogot és a bírói függetlenséget'],a:0,f:'A rendelet 1933. február 28-án kelt.'},
+    {q:'Hány százalékot kapott az NSDAP 1933. március 5-én?',o:['43,9%','37,3%','33,1%','51,0%'],a:0,f:'Még így sem lett abszolút többségük.'},
+    {q:'Mit jelentett a felhatalmazási törvény a gyakorlatban?',o:['A kancellár rendeletekkel kormányozhatott','A parlament hatalma megnőtt','Új alkotmányt fogadtak el','A köztársasági elnök lemondott'],a:0,f:'1933. március 23-án, 444:94 arányban fogadták el.'},
+    {q:'Ki szavazott nemmel a felhatalmazási törvényre?',o:['A szociáldemokraták','A nácik','A Stahlhelm','A kommunisták a Reichstagban'],a:0,f:'A kommunista pártot ekkorra már betiltották, mandátumait érvénytelenítették.'},
+    {q:'Mit mondott ki az 1933. júliusi törvény?',o:['Hogy csak a náci párt működhet','Hogy a szakszervezetek önállóak maradnak','Hogy új választást tartanak','Hogy a sajtó szabad'],a:0,f:'Ezzel kiépült az egypárti állam.'},
+    {q:'Mi történt 1934 augusztusában?',o:['Hindenburg halála után Hitler egyszerre lett vezér és kancellár','Hitler lemondott','Röhm átvette a hatalmat','Új köztársasági elnököt választottak'],a:0,f:'A hadsereg személy szerint Hitlerre esküdött.'}
+  ];
+
+  const POOL=[].concat(LESSONS.map(l=>l.check)).reduce((a,b)=>a.concat(b),[]).concat(SZAVQ,MUNKAQ,FRONTQ,SIMQ);
+
+  /* ---------- pályák ---------- */
+  function runCards(items,options,fact,L){
+    play($('#game'),items,{options:options},()=>finish(L,fact));
+  }
+
+  function railHTML(items){
+    const A=1928.5,B=1939.5;const pos=y=>(y-A)/(B-A)*100;let h='<div class="rail" aria-hidden="true">';
+    items.forEach(it=>{h+='<div class="pt" style="left:'+pos(it.v)+'%"><i></i><span>'+it.ry+'</span></div>'});
+    return h+'</div><p class="small muted" style="text-align:center">Léptékhelyes idővonal, 1929 – 1938</p>';
+  }
+  function runIdo(L){
+    const game=$('#game'), N=IDO.length;
+    let pool=shuffle(IDO.map((x,i)=>i)), slots=IDO.map(()=>null), sel=null, locked=IDO.map(()=>false), attempts=0;
+    function draw(){
+      game.innerHTML='<p class="muted">Koppints egy kártyára, majd arra a helyre, ahova szerinted tartozik. Egy kitöltött helyre koppintva visszaveheted a kártyát.</p>'+
+        '<div class="pool" id="pool"></div><div class="slots" id="slots"></div><div class="row"><button class="btn primary" type="button" id="chk">Ellenőrzés</button></div><div id="msg" aria-live="polite"></div>';
+      const p=$('#pool');
+      pool.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=IDO[i].t;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!pool.length)p.innerHTML='<span class="muted">Minden kártya a helyén van.</span>';
+      const s=$('#slots');
+      slots.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(v!==null?' full':'')+(locked[k]?' ok':'');
+        b.setAttribute('aria-label',(k+1)+'. hely'+(v!==null?': '+IDO[v].t:', üres'));
+        b.innerHTML=v!==null?'<span>'+IDO[v].t+'</span>'+(locked[k]?'<span class="yr">'+IDO[v].y+'</span>':''):'';
+        b.addEventListener('click',()=>{
+          if(locked[k])return;
+          if(v!==null){pool.push(v);slots[k]=null;draw();return}
+          if(sel!==null){slots[k]=sel;pool=pool.filter(x=>x!==sel);sel=null;draw()}
+        });s.appendChild(b)});
+      $('#chk').disabled=slots.some(v=>v===null);
+      $('#chk').addEventListener('click',check);
+    }
+    function check(){
+      attempts++;let wrong=0;
+      slots.forEach((v,k)=>{if(v===k)locked[k]=true;else wrong++});
+      if(wrong===0){
+        G.total=N-1;G.ok=Math.max(0,N-attempts);G.xp=Math.max(20,50-(attempts-1)*10);
+        game.innerHTML='<div class="verdict ok">Helyes sorrend! '+(attempts===1?'Elsőre sikerült.':attempts+'. próbálkozásra sikerült.')+'</div>'+
+          '<div class="slots">'+IDO.map(x=>'<div class="slot full ok"><span>'+x.t+'</span><span class="yr">'+x.y+'</span></div>').join('')+'</div>'+railHTML(IDO)+
+          '<div class="row"><button class="btn primary" type="button" id="done">Tovább</button></div>';
+        $('#done').addEventListener('click',()=>finish(L,'1929: a válság kezdete → 1931: harzburgi front → 1933. január 30.: Hitler kancellár → 1934. június 29–30.: Hosszú kések éjszakája → 1935: nürnbergi törvények → 1938. november 9–10.: Kristályéjszaka.'));
+      }else{
+        slots.forEach((v,k)=>{if(!locked[k]&&v!==null){pool.push(v);slots[k]=null}});
+        draw();
+        $('#msg').innerHTML='<div class="verdict bad">'+(N-wrong)+' kártya a helyén van, '+wrong+' nem. A jó helyen lévők rögzültek, a többit rakd újra.</div>';
+      }
+    }
+    draw();
+  }
+
+  /* diagramok: oszlopok + számolós kérdések */
+  function runChart(L,cfg){
+    const game=$('#game');let cur=0;
+    function draw(){
+      const set=cfg.sets[cur];
+      game.innerHTML='<p class="muted">'+cfg.intro+'</p>'+
+        (cfg.sets.length>1?'<div class="legend" role="group" aria-label="Adatsor">'+cfg.sets.map((s,i)=>'<button type="button" data-s="'+i+'" aria-pressed="'+(i===cur)+'">'+s.name+'</button>').join('')+'</div>':'')+
+        barsHTML(set.rows,set.max,true)+'<div class="vinfo" aria-live="polite">Koppints egy oszlopra a részletekért.</div><p class="small muted" style="text-align:center">'+set.note+'</p>'+
+        '<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="goQ">Kérdések</button></div>';
+      $$('.vb',game).forEach(b=>b.addEventListener('click',()=>{const r=set.rows[+b.dataset.i];$$('.vb',game).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.vinfo',game).innerHTML='<b>'+r.lb+': '+r.txt+'</b><br>'+r.i}));
+      $$('[data-s]',game).forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.s;draw()}));
+      $('#goQ').addEventListener('click',()=>play(game,cfg.q,{},()=>finish(L,cfg.fact)));
+    }
+    draw();
+  }
+
+  /* kategória-építő */
+  function runBuild(L,cfg){
+    const game=$('#game');
+    let items=shuffle(cfg.items.map((x,i)=>i)), sel=null, missed={}, tried={};
+    function draw(msg){
+      const stones=cfg.cats.map(()=>[]);
+      cfg.items.forEach((b,i)=>{if(items.indexOf(i)<0)stones[b.c].push(b.n)});
+      game.innerHTML='<p class="muted">'+cfg.intro+'</p>'+
+        '<div class="pool" id="pool"></div>'+
+        '<div class="temple"><div class="pedi">'+cfg.title+'</div><div class="entab"></div><div class="tcols" id="tc"></div><div class="base"></div><div class="base two"></div></div>'+
+        '<div id="msg" aria-live="polite">'+(msg||'')+'</div>';
+      const p=$('#pool');
+      items.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=cfg.items[i].n;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!items.length)p.innerHTML='<span class="muted">Minden elem a helyén van.</span>';
+      const tc=$('#tc');
+      cfg.cats.forEach((c,ci)=>{const b=document.createElement('button');b.type='button';b.className='tcol '+c[1];
+        b.innerHTML='<span class="cat">'+c[0]+'</span><span class="stones">'+stones[ci].map(n=>'<span class="stone">'+n+'</span>').join('')+'</span>';
+        b.addEventListener('click',()=>place(ci,b));tc.appendChild(b)});
+    }
+    function place(ci,btn){
+      if(sel===null){$('#msg').innerHTML='<div class="verdict bad">Előbb válassz egy elemet.</div>';return}
+      const it=cfg.items[sel];
+      if(!tried[sel]){tried[sel]=true;G.total++}
+      if(it.c===ci){
+        if(!missed[sel]){G.ok++;G.xp+=10}else{G.xp+=4}
+        const f=it.f;items=items.filter(x=>x!==sel);sel=null;
+        if(!items.length){draw('<div class="verdict ok">Kész! '+f+'</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="toQ">Kérdések</button></div>');$('#toQ').addEventListener('click',()=>play(game,cfg.q,{},()=>finish(L,cfg.fact)))}
+        else draw('<div class="verdict ok">Helyes! '+f+'</div>');
+      }else{
+        missed[sel]=true;
+        btn.classList.add('shake');
+        $('#msg').innerHTML='<div class="verdict bad">Ez nem ennek az oszlopnak a csoportja. Próbáld újra!</div>';
+        setTimeout(()=>btn.classList.remove('shake'),400);
+      }
+    }
+    draw();
+  }
+
+  /* az alkotmány lebontása: lépésenként kapcsolódnak ki az intézmények */
+  function runSim(L){
+    const game=$('#game');let k=-1;
+    function draw(){
+      const off={};for(let i=0;i<=k;i++)STEPS[i].off.forEach(x=>off[x]=true);
+      const n=Object.keys(off).length;
+      game.innerHTML='<p class="muted">Lépj végig 1933 és 1934 eseményein. Minden lépésnél figyeld, mely jogok és intézmények szűnnek meg. A végén kérdések következnek.</p>'+
+        '<div class="missions"><span class="miss on">Megszűnt: '+n+' / '+DEM.length+'</span><span class="miss">Lépés: '+Math.max(k+1,0)+' / '+STEPS.length+'</span></div>'+
+        '<div class="dem" role="list">'+DEM.map((d,i)=>'<div class="dm'+(off[i]?' off':'')+'" role="listitem"><span class="lamp" aria-hidden="true"></span><span class="nm">'+d[0]+'</span><span class="st">'+(off[i]?'megszűnt':'működik')+'</span></div>').join('')+'</div>'+
+        (k>=0?'<div class="stepbox" aria-live="polite"><span class="d">'+STEPS[k].d+'</span><b>'+STEPS[k].t+'</b><span>'+STEPS[k].x+'</span></div>':'<div class="stepbox"><span>Minden jog és intézmény működik. Indítsd az első lépéssel.</span></div>')+
+        '<div class="row">'+(k<STEPS.length-1?'<button class="btn primary" type="button" id="nx">'+(k<0?'Első lépés: '+STEPS[0].d:'Következő lépés: '+STEPS[k+1].d)+'</button>':'<button class="btn primary" type="button" id="toQ">Kész, jöhetnek a kérdések</button>')+(k>=0?'<button class="btn" type="button" id="rs">Elölről</button>':'')+'</div>';
+      const nx=$('#nx');if(nx)nx.addEventListener('click',()=>{k++;draw()});
+      const rs=$('#rs');if(rs)rs.addEventListener('click',()=>{k=-1;draw()});
+      const q=$('#toQ');if(q)q.addEventListener('click',()=>play(game,SIMQ,{},()=>finish(L,'1933. jan. 30.: kancellári kinevezés → febr. 27–28.: Reichstag-tűz, a szabadságjogok felfüggesztése → márc. 23.: felhatalmazási törvény (444:94) → 1933 júliusa: egypárti állam → 1934: Hosszú kések éjszakája, majd Hitler vezér és kancellár. A diktatúra lépésről lépésre, részben törvényes formákban épült ki.')));
+    }
+    draw();
+  }
+
+  /* fogalomkártyák */
+  function runFlash(L){
+    const game=$('#game');
+    let queue=shuffle(TERMS.map((t,i)=>i)), flipped=false, seen={};
+    G.done=0;
+    function draw(){
+      if(!queue.length){finish(L,'Kulcsfogalmak: '+TERMS.map(t=>t[0]).join(', ')+'.');return}
+      const t=TERMS[queue[0]];
+      game.innerHTML='<div class="pbar"><span style="width:'+Math.round(G.done/TERMS.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő kártya: '+queue.length+'</span><span>Elsőre tudtam: '+G.ok+'</span></div>'+
+        '<button class="fc" type="button" id="fc"><span class="t">'+t[0]+'</span>'+(flipped?'<span class="d">'+t[1]+'</span>':'<span class="hint">Gondold végig a magyarázatot, majd koppints a kártyára.</span>')+'</button>'+
+        (flipped?'<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="know">Tudtam</button><button class="btn" type="button" id="no">Még nem</button></div>':'');
+      $('#fc').addEventListener('click',()=>{flipped=!flipped;draw()});
+      if(flipped){
+        $('#know').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;G.ok++;G.xp+=3}seen[i]=true;G.done++;flipped=false;draw()});
+        $('#no').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;seen[i]=true}queue.push(i);flipped=false;draw()});
+      }
+    }
+    draw();
+  }
+
+  const LEVELS=[
+    {id:'igeret',t:'Ki mit ígért?',g:'Ígéretek és célcsoportok',i:'promise',intro:'Kinek szólt az adott ígéret? Döntsd el kártyánként. A hibás kártyák a végén még egyszer előkerülnek.',run:L=>runCards(PROMISE,['Munkásoknak','Parasztságnak','Kisiparosoknak, kiskereskedőknek','Tőkéseknek','Mindenkinek'],'Munkásoknak: munka és több bér. Parasztságnak: föld. Kisiparosoknak: a nagytőke visszaszorítása, adócsökkentés. Tőkéseknek: a marxizmus kiirtása, a szakszervezetek megszüntetése. Mindenkinek: társadalombiztosítás, egészségügy, oktatás. A propaganda mindenkinek mást mondott.',L)},
+    {id:'ido',t:'Idősor-rakó',g:'Állítsd időrendbe a fordulópontokat',i:'line',intro:'Rakd időrendbe a hat eseményt. Megoldás után előkerülnek a dátumok és a léptékhelyes idővonal.',run:runIdo},
+    {id:'szav',t:'Szavazatok',g:'Az NSDAP választási eredményei',i:'bars',intro:'Nézd meg a választási eredményeket, majd válaszolj a számolós kérdésekre.',run:L=>runChart(L,{intro:'Az oszlopok a pártok szavazatarányát mutatják a birodalmi gyűlési választásokon. Koppints egy oszlopra a részletekért, váltogathatsz az adatsorok között.',sets:[{name:'NSDAP 1928–1933',rows:VOTES,max:50,note:'Adatok: Német Bundestag, DHM LeMO.'},{name:'1932. november',rows:NOV32,max:50,note:'Birodalmi gyűlési választás, 1932. november. Adatok: Német Bundestag, DHM LeMO.'}],q:SZAVQ,fact:'NSDAP: 2,6% (1928), 18,3% (1930), 37,3% (1932 júl.), 33,1% (1932 nov.), 43,9% (1933 márc.). Szabad választáson a párt soha nem kapott többséget; 1932 novemberében az SPD és a KPD együtt (37,3%) többet kapott, mint az NSDAP (33,1%).'})},
+    {id:'munka',t:'Munka és fegyver',g:'Munkanélküliség és fegyverkezés',i:'gear',intro:'Hogyan csökkent a munkanélküliség, és mi volt az ára? Nézd meg az adatokat, majd számolj.',run:L=>runChart(L,{intro:'Két adatsor: a munkanélküliek éves átlaga és a fegyverkezési kiadás. Koppints az oszlopokra.',sets:[{name:'Munkanélküliek (millió fő)',rows:JOBS,max:6.5,note:'Éves átlag, millió fő. Adatok: Statistisches Jahrbuch für das Deutsche Reich; bpb.'},{name:'Fegyverkezési kiadás (milliárd RM)',rows:ARMS,max:12,note:'Milliárd birodalmi márka. Adatok: bpb – Wirtschaft und Gesellschaft unterm Hakenkreuz.'}],q:MUNKAQ,fact:'A munkanélküliek éves átlaga 5,6 millióról (1932) egymillió alá csökkent (1937). A munka fő forrása a fegyverkezés és az iparfejlesztés volt: a fegyverkezési kiadás 0,72 milliárdról (1933) 10,8 milliárdra (1937) nőtt.'})},
+    {id:'front',t:'Harzburgi front',g:'Kik álltak a nácik mellé?',i:'front',intro:'Építsd fel a harzburgi frontot: koppints egy szereplőre, majd arra az oszlopra, amelyikbe tartozik.',run:L=>runBuild(L,{title:'HARZBURGI FRONT · 1931',cats:[['Szélsőjobboldali szervezetek','leg'],['Gazdasági elit','exe'],['Földbirtokos és katonai elit','jud']],items:FRONT,intro:'Építsd fel a harzburgi frontot: koppints egy szereplőre, majd arra az oszlopra, amelyikbe tartozik.',q:FRONTQ,fact:'Szélsőjobboldal: NSDAP, DNVP, Stahlhelm, Hazafias Egyesületek Szövetsége. Gazdasági elit: banktőke, Ruhr-vidéki iparmágnások. Földbirtokosok és katonai vezetés: junkerek, vezérkar. Érdekük a baloldal elleni fellépés és a revizionista külpolitika volt.'})},
+    {id:'eszkoz',t:'Melyik eszköz?',g:'Rádió, film, tömeg, megfélemlítés',i:'radio',intro:'Melyik propaganda- vagy hatalmi eszközhöz tartozik a leírás? A billentyűzeten az 1–4 számok is működnek.',run:L=>runCards(EVENT,['Rádió','Film','Tömeggyűlés, menet','Megfélemlítés'],'Rádió: a lakásokba vitte a pártüzeneteket. Film: a hatalom képei és jelképei. Tömeggyűlés, fáklyás menet: tömegpszichózis. Megfélemlítés: a rohamosztagok támadták az ellenfeleket.',L)},
+    {id:'szim',t:'Az alkotmány lebontása',g:'Jogok és intézmények 1933–1934',i:'switch',intro:'Kövesd lépésről lépésre, hogyan szűntek meg a szabadságjogok és az intézmények.',run:runSim},
+    {id:'kicsoda',t:'Ki kicsoda?',g:'SA, SS, Gestapo, ifjúsági szervezetek',i:'people',intro:'Melyik szervezetről szól a leírás? A billentyűzeten az 1–5 számok is működnek.',run:L=>runCards(WHO,['SA','SS','Gestapo','Jungvolk','Hitlerjugend'],'SA: Rohamosztag, vezetője Röhm. SS: Védőosztag, Hitler elitszervezete. Gestapo: titkos államrendőrség. Jungvolk: 10–14 évesek. Hitlerjugend: 14–18 évesek.',L)},
+    {id:'kep',t:'Plakátnyomozó',g:'Mit mutat a kép?',i:'frame',intro:'Plakátok és fényképek a korszakból. Nézd meg a képet, mielőtt válaszolsz. A képaláírásban a forrás és a licenc olvasható.',run:L=>play($('#game'),IMGQ,{},()=>finish(L,'A képek önmagukban nem magyarázzák meg a hátterüket: érdemes tudni, ki készítette, mikor és milyen céllal. A propagandaplakát az államot szolgálta, a szociáldemokraták plakátja figyelmeztetett, a fényképek az eseményeket dokumentálják.'))},
+    {id:'forras',t:'Forrásnyomozó',g:'Mit mond a forrás?',i:'doc',intro:'Rövid forrásrészletek (rövidítve, átfogalmazva) és kérdések: olvasd el figyelmesen, mielőtt válaszolsz.',run:L=>play($('#game'),SRCQ,{},()=>finish(L,'A forrásokból látszik, hogyan épült a diktatúra: a program kirekesztő állampolgárság-felfogása (1920), a szabadságjogokat felfüggesztő rendelet (1933), a személy szerinti katonai eskü (1934) és a nürnbergi törvények (1935).'))},
+    {id:'fogalom',t:'Fogalomkártyák',g:'20 kulcsfogalom',i:'cards',intro:'Olvasd el a fogalmat, mondd el magadban a magyarázatot, majd fordítsd meg a kártyát és jelöld, tudtad-e.',run:runFlash},
+    {id:'zaro',t:'Záró kvíz',g:'12 véletlen kérdés',i:'trophy',intro:'12 véletlenszerűen kiválasztott kérdés a teljes témakörből.',run:L=>play($('#game'),shuffle(POOL).slice(0,12),{},()=>finish(L,'Ha még bizonytalan vagy, ismételd át a gyengébb pályákat: a csillagokból látszik, hol van még mit gyakorolni.'))}
+  ];
+
+  /* ---------- tanulás: nézetek ---------- */
+  let LS=null;
+  function openLesson(id){
+    const L=LESSONS.filter(l=>l.id===id)[0];
+    LS={L:L,step:0,quiz:false};
+    $('#vHome').hidden=true;$('#vLevel').hidden=true;$('#vLesson').hidden=false;
+    keyHandler=function(e){
+      if(!LS||LS.quiz)return;
+      if(e.key==='ArrowRight'){e.preventDefault();lsGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lsGo(-1)}
+    };
+    renderLesson();
+  }
+  function renderLesson(){
+    const L=LS.L, n=L.steps.length, st=L.steps[LS.step], i=LESSONS.indexOf(L);
+    $('#lsNo').textContent=String(i+1);$('#lsTitle').textContent=L.t;$('#lsPer').textContent=L.per;
+    const box=$('#lesson');
+    box.innerHTML='<div class="ls-dots" aria-hidden="true">'+L.steps.map((s,k)=>'<i class="'+(k<LS.step?'done':k===LS.step?'now':'')+'"></i>').join('')+'<i class="q"></i></div>'+
+      '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>A végén: gyors ellenőrzés</span></div>'+
+      (LS.step===0?'<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>':'')+
+      '<article class="ls-card"><h3 class="ls-h">'+st.h+'</h3><div class="ls-body">'+st.html+'</div>'+(st.vis?'<div class="ls-vis" id="lsVis"></div>':'')+
+      (st.terms?'<div class="ls-terms"><span class="small muted">Fogalmak:</span>'+st.terms.map(t=>'<span class="term"><b>'+t[0]+':</b> '+t[1]+'</span>').join('')+'</div>':'')+'</article>'+
+      '<div class="row ls-nav"><button class="btn" type="button" id="lsPrev"'+(LS.step===0?' disabled':'')+'>← Vissza</button><button class="btn primary" type="button" id="lsNext">'+(LS.step===n-1?'Gyors ellenőrzés →':'Tovább →')+'</button></div>';
+    if(st.vis)st.vis($('#lsVis'));
+    $('#lsPrev').addEventListener('click',()=>lsGo(-1));
+    $('#lsNext').addEventListener('click',()=>lsGo(1));
+    window.scrollTo(0,0);
+  }
+  function lsGo(d){
+    const n=LS.L.steps.length, s=LS.step+d;
+    if(s<0)return;
+    if(s>=n){lsCheck();return}
+    LS.step=s;renderLesson();
+  }
+  function lsCheck(){
+    const L=LS.L;LS.quiz=true;G={ok:0,total:0,xp:0};
+    $('#lesson').innerHTML='<div class="goals"><h3>Gyors ellenőrzés</h3><p>'+L.check.length+' kérdés a leckéből. Ha hibázol, a kérdés a végén újra előkerül.</p></div><div class="game" id="lsQ"></div>';
+    play($('#lsQ'),L.check,{},()=>lsFinish(L));
+    window.scrollTo(0,0);
+  }
+  function lsFinish(L){
+    keyHandler=null;LS.quiz=false;
+    S.learn[L.id]=true;
+    const xp=10+G.xp, key='lecke-'+L.id;
+    S.best[key]=Math.max(S.best[key]||0,xp);save();updateTop();
+    const i=LESSONS.indexOf(L), nx=LESSONS[i+1];
+    const pr=L.practice.map(id=>{const lv=LEVELS.filter(x=>x.id===id)[0];return '<button class="btn" type="button" data-lv="'+id+'">'+icon(lv.i)+lv.t+'</button>'}).join('');
+    $('#lesson').innerHTML='<div class="result"><div class="done-badge" aria-hidden="true">✓</div><h2>Lecke kész!</h2>'+
+      '<p>Elsőre helyes: <span class="big">'+G.ok+' / '+G.total+'</span> · Pont: <span class="big">'+xp+'</span></p>'+
+      '<div class="fact"><h3>Összefoglalás: ezt jegyezd meg</h3><ul>'+L.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+      '<p class="muted">Gyakorold most a hozzá tartozó pályán:</p><div class="row" style="justify-content:center">'+pr+'</div>'+
+      '<div class="row" style="justify-content:center">'+(nx?'<button class="btn primary" type="button" id="lsNextL">Következő lecke: '+nx.t+' →</button>':'')+'<button class="btn" type="button" id="lsAgain">Lecke újra</button><button class="btn" type="button" id="lsHome">Vissza a kezdőlapra</button></div></div>';
+    $$('[data-lv]',$('#lesson')).forEach(b=>b.addEventListener('click',()=>openLevel(b.dataset.lv)));
+    if(nx)$('#lsNextL').addEventListener('click',()=>openLesson(nx.id));
+    $('#lsAgain').addEventListener('click',()=>openLesson(L.id));
+    $('#lsHome').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+  function buildLessons(){
+    const m=$('#lessons');m.innerHTML='';
+    LESSONS.forEach((l,i)=>{
+      const done=!!S.learn[l.id];
+      const b=document.createElement('button');b.type='button';b.className='tile ltile'+(done?' done':'');
+      b.innerHTML='<span class="no">'+(done?'✓':(i+1))+'</span><span><span class="tt">'+l.t+'</span><br><span class="tg">'+l.per+' · '+l.steps.length+' rész + ellenőrzés</span><br><span class="tg lstate">'+(done?'Kész':'Még nem tanultad')+'</span></span>';
+      b.setAttribute('aria-label',(i+1)+'. lecke: '+l.t+(done?', kész':''));
+      b.addEventListener('click',()=>openLesson(l.id));m.appendChild(b);
+    });
+  }
+
+  /* ---------- nézetek ---------- */
+  function updateTop(){
+    const x=totalXP(), r=rankOf(x), n=nextRank(x);
+    $('#rankPill').textContent=r[1];
+    $('#xpPill').textContent=x+' pont';
+    let c=0;LEVELS.forEach(l=>{if(S.stars[l.id])c++});
+    let lc=0;LESSONS.forEach(l=>{if(S.learn[l.id])lc++});
+    $('#meterBar').style.width=((c+lc)/(LEVELS.length+LESSONS.length)*100)+'%';
+    $('#meterTxt').textContent='Leckék: '+lc+' / '+LESSONS.length+' · Pályák: '+c+' / '+LEVELS.length+(n?' · következő rang: '+n[1]+' ('+n[0]+' pontnál)':' · elérted a legmagasabb rangot');
+  }
+  function buildMap(){
+    const m=$('#map');m.innerHTML='';
+    LEVELS.forEach((l,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='tile'+(S.stars[l.id]?' done':'');
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span><span class="tt">'+icon(l.i)+l.t+'</span><br><span class="tg">'+l.g+'</span><span class="st">'+starsRow(S.stars[l.id]||0)+'</span></span>';
+      b.addEventListener('click',()=>openLevel(l.id));m.appendChild(b);
+    });
+  }
+  function showHome(){
+    keyHandler=null;
+    $('#vLevel').hidden=true;$('#vLesson').hidden=true;$('#vHome').hidden=false;
+    buildLessons();buildMap();updateTop();window.scrollTo(0,0);
+  }
+  function openLevel(id){
+    const L=LEVELS.filter(l=>l.id===id)[0], i=LEVELS.indexOf(L);
+    G={ok:0,total:0,xp:0};keyHandler=null;
+    $('#vHome').hidden=true;$('#vLesson').hidden=true;$('#vLevel').hidden=false;
+    $('#lvNo').textContent=String(i+1);$('#lvTitle').textContent=L.t;$('#lvIntro').textContent=L.intro;
+    $('#game').innerHTML='';
+    L.run(L);window.scrollTo(0,0);
+  }
+  $('#homeBtn').addEventListener('click',showHome);
+  $('#backBtn').addEventListener('click',showHome);
+  $('#lsBack').addEventListener('click',showHome);
+  let confirmReset=false;
+  $('#resetBtn').addEventListener('click',function(){
+    const b=this;
+    if(!confirmReset){confirmReset=true;b.textContent='Biztosan törlöd? Kattints még egyszer';setTimeout(()=>{confirmReset=false;b.textContent='Haladás törlése'},4000);return}
+    S={best:{},stars:{},learn:{}};save();confirmReset=false;b.textContent='Haladás törlése';showHome();
+  });
+  document.addEventListener('keydown',function(e){if(keyHandler)keyHandler(e)});
+  showHome();
+})();
+</script>
+
+</body></html>

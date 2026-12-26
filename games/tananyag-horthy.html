@@ -1,0 +1,1170 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A Horthy-korszak és a bethleni konszolidáció</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+/* Elrendezés: tanulósáv (9 lecke) és gyakorlótérkép (12 pálya) egy oldalon; levéltári, hűvös palack-szürke és tintakék felületek, borostyán csillagok és szavazati arány-oszlopok a hero-ban. */
+:root{
+  --bg:#ECEFF0; --panel:#FFFFFF; --panel2:#E0E5E8; --fg:#12181D; --muted:#4B5761; --line:#BFC8CE;
+  --accent:#1E5A6E; --on-accent:#FFFFFF; --head:#143F50; --accent2:#8A5E00; --gold:#B27A00;
+  --ink:#16222A; --on-ink:#F2F5F6; --ink-line:#4C6573; --amber:#F2B632;
+  --leg:#1E5A6E; --exe:#8A5E00; --jud:#5B4B8A; --on-cat:#FFFFFF;
+  --ok:#2F7A46; --bad:#A93226; --okbg:#DCEEE2; --badbg:#F5DDD9;
+  --c1:#1E5A6E; --c2:#B27A00; --c3:#5B4B8A; --c4:#8A939A;
+  --disp:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1418; --panel:#172027; --panel2:#212F39; --fg:#E9EEF1; --muted:#A2B0BA; --line:#2E404C;
+    --accent:#6BB6CF; --on-accent:#0E1418; --head:#9AD0E2; --accent2:#F2B632; --gold:#F2B632;
+    --ink:#0A1013; --on-ink:#F2F5F6; --ink-line:#3F5663; --amber:#F2B632;
+    --leg:#6BB6CF; --exe:#E6B04A; --jud:#B3A3E0; --on-cat:#0E1418;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#6BB6CF; --c2:#F2B632; --c3:#B3A3E0; --c4:#8A99A4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1418; --panel:#172027; --panel2:#212F39; --fg:#E9EEF1; --muted:#A2B0BA; --line:#2E404C;
+  --accent:#6BB6CF; --on-accent:#0E1418; --head:#9AD0E2; --accent2:#F2B632; --gold:#F2B632;
+  --ink:#0A1013; --on-ink:#F2F5F6; --ink-line:#3F5663; --amber:#F2B632;
+  --leg:#6BB6CF; --exe:#E6B04A; --jud:#B3A3E0; --on-cat:#0E1418;
+  --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+  --c1:#6BB6CF; --c2:#F2B632; --c3:#B3A3E0; --c4:#8A99A4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--bg); color:var(--fg);
+  font-family:var(--body); font-size:17px; line-height:1.5;
+}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.wrap{max-width:960px; margin-inline:auto; width:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1{font-family:var(--disp); font-weight:700; font-size:clamp(2.2rem,7vw,3.6rem); line-height:1.05}
+h2{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.12}
+h3{font-size:1.1rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.disp{font-family:var(--disp)}
+
+/* felső sáv */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px}
+.brand{background:none; border:0; padding:6px 0; cursor:pointer; font-family:var(--disp); font-weight:700; font-size:1.2rem; letter-spacing:.05em; color:var(--accent)}
+.stat{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.pill{display:inline-flex; gap:6px; align-items:center; padding:4px 12px; border:1px solid var(--line); background:var(--panel); border-radius:999px; font-weight:700; font-size:.92rem; font-variant-numeric:tabular-nums}
+.pill.xp{border-color:var(--gold)}
+.ruler{display:block; width:100%; height:12px; color:var(--on-ink); opacity:.55}
+
+/* hero */
+.hero{margin-top:18px; background:var(--ink); color:var(--on-ink); border-radius:6px; padding:clamp(18px,4vw,32px); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.hero p{max-width:46ch}
+.hero .eyebrow{font-family:var(--disp); letter-spacing:.12em; color:var(--amber); font-size:1rem}
+.hero svg{width:100%; max-width:300px; height:auto; justify-self:center}
+.hero .tp{fill:var(--on-ink)}
+.hero .tl{stroke:var(--ink); stroke-width:2}
+.meter{height:10px; background:rgba(255,255,255,.2); border-radius:5px; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--amber); width:0; transition:width .4s}
+.hero .row{display:flex; flex-direction:column; gap:6px; margin-top:6px}
+
+/* térkép */
+.sec{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.map{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:12px}
+.tile{display:grid; grid-template-columns:44px 1fr; gap:12px; text-align:left; padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:6px; cursor:pointer; min-width:0}
+.tile:hover{border-color:var(--accent)}
+.tile .no{width:44px; height:44px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.25rem}
+.tile.done .no{background:var(--gold); color:#101C26}
+.tile .tt{font-weight:700; line-height:1.2}
+.tile .tg{font-size:.9rem; color:var(--muted)}
+.tile .st{margin-top:4px; display:flex; gap:2px}
+.star{width:18px; height:18px}
+.star path{fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round}
+.star.on path{fill:var(--gold)}
+.ico{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-4px; margin-right:6px}
+
+/* gombok */
+.btn{min-height:46px; padding:8px 18px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.small{min-height:38px; padding:4px 12px; font-size:.92rem}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.back{margin-top:14px}
+
+/* pályanézet */
+.lvhead{display:flex; gap:14px; align-items:flex-start; margin:14px 0 18px}
+.lvno{flex:none; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.4rem}
+.lvhead p{margin-top:4px}
+.game{display:flex; flex-direction:column; gap:14px; min-width:0}
+.pbar{height:8px; background:var(--line); border-radius:4px; overflow:hidden}
+.pbar span{display:block; height:100%; background:var(--accent); transition:width .25s}
+.pmeta{display:flex; justify-content:space-between; gap:10px; font-size:.9rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pcard{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:clamp(18px,4vw,30px); min-height:130px; display:flex; align-items:center; justify-content:center; text-align:center; animation:pop .25s ease-out}
+.pq{font-size:clamp(1.15rem,3vw,1.5rem); font-weight:600; line-height:1.35; text-wrap:balance}
+@keyframes pop{from{transform:translateY(8px) scale(.98); opacity:0} to{transform:none; opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.ctx{margin:0; background:var(--panel2); border-radius:4px; padding:12px 16px; font-style:italic}
+.ctx b{font-style:normal}
+.popts{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{padding:14px 16px; min-height:54px; border:2px solid var(--line); background:var(--panel); border-radius:8px; cursor:pointer; font-weight:700; text-align:center; min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.bad{border-color:var(--bad); background:var(--badbg)}
+.opt:disabled{cursor:default; color:var(--fg)}
+.pfb{border-radius:6px; padding:12px 16px; display:flex; flex-direction:column; gap:10px}
+.pfb.ok{background:var(--okbg); border:1px solid var(--ok)}
+.pfb.bad{background:var(--badbg); border:1px solid var(--bad)}
+
+/* eredmény */
+.result{text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; padding-block:10px}
+.result .stars{display:flex; gap:6px}
+.result .star{width:48px; height:48px}
+.big{font-variant-numeric:tabular-nums; font-weight:700}
+.fact{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; text-align:left; max-width:60ch}
+.fact h3{margin-bottom:6px; color:var(--accent2)}
+
+/* idősor-rakó */
+.pool,.slots{display:flex; flex-wrap:wrap; gap:10px}
+.ocard{padding:10px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; text-align:left; max-width:100%; min-width:0}
+.ocard[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); counter-reset:sl}
+.slot{counter-increment:sl; min-height:96px; padding:10px; border:2px dashed var(--line); border-radius:6px; background:transparent; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:4px; min-width:0}
+.slot::before{content:counter(sl) '.'; font-family:var(--disp); font-weight:700; color:var(--accent2)}
+.slot.full{border-style:solid; background:var(--panel)}
+.slot.ok{border-color:var(--ok); background:var(--okbg)}
+.slot.bad{border-color:var(--bad); background:var(--badbg)}
+.slot .yr{font-weight:700; color:var(--accent)}
+.rail{position:relative; height:84px; margin:10px 8px 0}
+.rail::before{content:''; position:absolute; left:0; right:0; top:18px; height:3px; background:var(--line)}
+.rail .band{position:absolute; top:15px; height:9px; background:var(--panel2); border:1px solid var(--accent2)}
+.rail .pt{position:absolute; top:6px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px}
+.rail .pt i{display:block; width:24px; height:24px; border-radius:50%; background:var(--accent); border:3px solid var(--panel)}
+.rail .pt span{font-size:.8rem; font-weight:700; white-space:nowrap}
+
+/* pontrács */
+.dots{display:grid; grid-template-columns:repeat(10,1fr); gap:6px; max-width:380px; margin-inline:auto; width:100%}
+.dots i{aspect-ratio:1; border-radius:50%; transition:opacity .15s, transform .15s}
+.dots.dim i{opacity:.18}
+.dots.dim i.hl{opacity:1; transform:scale(1.12)}
+.legend{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.legend button{display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; min-height:44px}
+.legend button[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.legend .sw{width:16px; height:16px; border-radius:50%; flex:none}
+
+/* templom */
+.temple{max-width:620px; margin-inline:auto; width:100%}
+.pedi{height:72px; background:var(--ink); color:var(--on-ink); clip-path:polygon(50% 0,100% 100%,0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-family:var(--disp); font-weight:700; letter-spacing:.14em}
+.entab{height:14px; background:var(--panel2); border:1px solid var(--line); margin-top:3px}
+.tcols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px 8px 0; border-inline:1px solid var(--line)}
+.tcol{display:flex; flex-direction:column; min-width:0; padding:0; border:2px dashed var(--line); background:repeating-linear-gradient(90deg,var(--panel) 0 12px,var(--panel2) 12px 14px); cursor:pointer; text-align:left; min-height:210px}
+.tcol .cat{font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; padding:6px 8px; color:var(--on-cat); font-weight:700}
+.tcol.leg .cat{background:var(--leg)} .tcol.exe .cat{background:var(--exe)} .tcol.jud .cat{background:var(--jud)}
+.tcol .stones{flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; padding:6px}
+.stone{padding:6px 8px; font-size:.82rem; font-weight:700; color:var(--on-cat); animation:pop .25s ease-out}
+.leg .stone{background:var(--leg)} .exe .stone{background:var(--exe)} .jud .stone{background:var(--jud)}
+.base{height:12px; background:var(--panel2); border:1px solid var(--line)}
+.base.two{height:18px; margin-inline:-6px; margin-top:2px}
+
+/* szimulátor */
+.gauge{width:100%; height:auto}
+.gauge .trk{fill:var(--panel2)}
+.gauge text{fill:var(--fg); font-size:13px; font-weight:700; font-family:var(--body)}
+.cands{display:flex; flex-direction:column; gap:8px}
+.cand{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px}
+.cand .nm{display:flex; gap:8px; align-items:center; font-weight:700}
+.cand .sw{width:14px; height:14px; border-radius:50%}
+.cand .n{font-variant-numeric:tabular-nums; font-weight:700}
+.missions{display:flex; gap:8px; flex-wrap:wrap}
+.miss{padding:4px 12px; border:1px dashed var(--muted); border-radius:999px; font-size:.9rem; font-weight:600}
+.miss.on{border:1px solid var(--ok); background:var(--okbg)}
+.verdict{padding:10px 14px; border-radius:6px; font-weight:600}
+.verdict.ok{background:var(--okbg)} .verdict.bad{background:var(--badbg)}
+
+/* kártyák */
+.fc{width:100%; min-height:190px; background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:20px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:pop .25s ease-out}
+.fc .t{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,5vw,2.2rem); color:var(--accent)}
+.fc .d{font-size:1.1rem; max-width:44ch}
+.fc .hint{font-size:.85rem; color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+.foot{margin-block:30px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+
+
+/* színvilág */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--ink)}
+.bar{background:var(--ink); border-bottom:0; margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px))); margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.bar .wrap{max-width:calc(960px + 2 * max(16px,env(safe-area-inset-left,0px))); padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.brand{white-space:nowrap}
+@media (max-width:480px){.brand{font-size:1.02rem}.bar .pill{font-size:.8rem; padding:3px 9px}.stat{gap:6px}}
+.brand{color:var(--on-ink); letter-spacing:.06em; text-transform:uppercase}
+.bar .pill{background:transparent; color:var(--on-ink); border-color:var(--ink-line)}
+.bar .pill.xp{border-color:var(--amber); color:var(--amber)}
+h1,h2,.brand,.tile .no,.lvno,.fc .t,.pedi,.ls-h,.eyebrow,.eyebrow-s{font-family:var(--disp)}
+h1{letter-spacing:.01em; text-transform:uppercase}
+h2{color:var(--head); letter-spacing:.02em}
+.tile{border-width:2px}
+.tile:hover{background:var(--panel2)}
+.hero{border-radius:4px; border:0; border-top:6px solid var(--amber)}
+.hero .eyebrow{font-size:1.05rem; letter-spacing:.14em; text-transform:uppercase}
+.hero svg{max-width:340px}
+.hero .bt{fill:var(--amber)}
+.hero .bt.lo{fill:var(--ink-line)}
+.hero .bv{fill:var(--on-ink); font:700 15px var(--disp); text-anchor:middle}
+.hero .by{fill:var(--on-ink); font:600 13px var(--disp); text-anchor:middle; opacity:.85}
+.hero .bax{stroke:var(--ink-line); stroke-width:1.5}
+.fact h3,.goals h3{font-family:var(--disp); letter-spacing:.03em; font-size:1.25rem}
+.opt,.btn{font-family:var(--body)}
+.pq{font-family:var(--body)}
+.pedi{background:var(--ink); color:var(--on-ink); clip-path:none; height:auto; padding:8px 12px; justify-content:center; letter-spacing:.14em; font-size:1.15rem}
+.tcol{background:repeating-linear-gradient(90deg,var(--panel) 0 12px,var(--panel2) 12px 14px)}
+
+/* ábrák és képek */
+.fig{margin:0; display:flex; flex-direction:column; gap:6px; align-items:center}
+.fig img{display:block; max-width:100%; max-height:420px; width:auto; height:auto; border:1px solid var(--line); background:var(--panel2)}
+.fig figcaption{font-size:.84rem; color:var(--muted); text-align:center; max-width:60ch}
+.figrow{display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:flex-start}
+.figrow .fig{flex:1 1 220px; min-width:0}
+.vbars{display:flex; flex-direction:column; gap:8px; max-width:640px; margin-inline:auto; width:100%}
+.vb{display:grid; grid-template-columns:minmax(78px,auto) minmax(0,1fr) 64px; gap:10px; align-items:center; background:none; border:0; padding:4px 0; cursor:pointer; text-align:left; min-height:40px}
+.vb .lb{font-weight:700; font-size:.95rem}
+.vb .tr{height:26px; background:var(--panel2); border-radius:2px; overflow:hidden}
+.vb .tr i{display:block; height:100%; background:var(--accent); transition:width .5s}
+.vb .nv{font-weight:700; font-variant-numeric:tabular-nums; text-align:right}
+.vb[aria-pressed=true] .tr i{background:var(--gold)}
+.vb[aria-pressed=true] .lb{color:var(--accent2)}
+.vb:hover .tr i{filter:brightness(1.12)}
+.vinfo{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-height:64px}
+.src{background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--accent); border-radius:0 6px 6px 0; padding:14px 18px; display:flex; flex-direction:column; gap:8px}
+.src q{font-size:1.15rem; line-height:1.55; quotes:none; font-style:italic}
+.src cite{font-size:.86rem; color:var(--muted); font-style:normal}
+.cmp{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px}
+.cmp > div{background:var(--panel2); border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0}
+.cmp .k{font-family:var(--disp); font-size:1.05rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent2)}
+.tline{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0; border-left:3px solid var(--accent); margin-left:8px}
+.tline li{padding:2px 0 12px 18px; position:relative}
+.tline li::before{content:''; position:absolute; left:-10px; top:6px; width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--accent)}
+.tline li.hot::before{background:var(--amber)}
+.tline .d{font-family:var(--disp); font-weight:700; letter-spacing:.05em; color:var(--accent2); font-size:1.05rem}
+.dem{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px}
+.dm{display:flex; gap:10px; align-items:center; background:var(--panel); border:2px solid var(--ok); border-radius:6px; padding:10px 12px; min-height:56px; transition:background .3s,border-color .3s,opacity .3s}
+.dm .lamp{flex:none; width:16px; height:16px; border-radius:50%; background:var(--ok)}
+.dm.off{border-color:var(--bad); background:var(--badbg)}
+.dm.off .lamp{background:var(--bad)}
+.dm.off .nm{text-decoration:line-through; text-decoration-thickness:2px}
+.dm .st{margin-left:auto; font-size:.8rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase}
+.dm.off .st{color:var(--bad)}
+.dm:not(.off) .st{color:var(--ok)}
+.stepbox{background:var(--panel2); border-radius:8px; padding:14px 16px; display:flex; flex-direction:column; gap:6px}
+.stepbox .d{font-family:var(--disp); font-weight:700; font-size:1.2rem; letter-spacing:.05em; color:var(--accent2)}
+.credit{font-size:.8rem; color:var(--muted)}
+.foot a{color:var(--accent)}
+.pcard.img{flex-direction:column; gap:12px}
+/* tanulás */
+.goals{background:var(--panel2); border-radius:8px; padding:14px 16px}
+.goals h3{margin-bottom:6px; color:var(--head)}
+.goals ul,.ls-body ul,.fact ul,.pc ul{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px}
+.ls-card{background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:8px; padding:clamp(16px,4vw,26px); display:flex; flex-direction:column; gap:16px; animation:pop .25s ease-out; min-width:0}
+.ls-h{font-family:var(--disp); font-size:clamp(1.3rem,3.5vw,1.7rem); color:var(--head)}
+.ls-body{font-size:1.08rem; line-height:1.6; max-width:68ch; display:flex; flex-direction:column; gap:10px}
+.ls-body b{color:var(--head)}
+.ls-vis{min-width:0}
+.ls-terms{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.term{background:var(--panel2); border-radius:6px; padding:6px 10px; font-size:.92rem}
+.term b{color:var(--accent)}
+.ls-dots{display:flex; gap:6px; align-items:center}
+.ls-dots i{flex:1; height:8px; border-radius:4px; background:var(--line)}
+.ls-dots i.done{background:var(--accent)}
+.ls-dots i.now{background:var(--gold)}
+.ls-dots i.q{flex:.5; background:transparent; outline:2px dashed var(--muted); outline-offset:-2px}
+.ls-nav{justify-content:space-between}
+.flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.flow-b{flex:1 1 150px; background:var(--panel2); border:2px solid var(--accent); border-radius:8px; padding:10px 12px; font-weight:600; text-align:center; min-width:0}
+.flow-ar{font-size:1.4rem; color:var(--accent); font-weight:700}
+@media (max-width:520px){.flow{flex-direction:column; align-items:stretch} .flow-ar{transform:rotate(90deg); text-align:center}}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px}
+.pc > div{border-radius:8px; padding:12px 14px; border:2px solid; display:flex; flex-direction:column; gap:6px; min-width:0}
+.pc .pro{border-color:var(--ok); background:var(--okbg)}
+.pc .con{border-color:var(--bad); background:var(--badbg)}
+.tip{border-left:5px solid var(--gold); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0}
+.groups{display:flex; flex-wrap:wrap; gap:8px}
+.grp{padding:8px 12px; border-radius:999px; font-weight:700; font-size:.92rem; border:2px solid}
+.grp.in{border-color:var(--ok); background:var(--okbg)}
+.grp.out{border-color:var(--bad); background:var(--badbg)}
+.osteps{margin:0; padding-left:1.4em; display:flex; flex-direction:column; gap:8px; font-size:1.02rem}
+.stone-btn{border:0; text-align:left; cursor:pointer; font:inherit; font-size:.85rem; font-weight:700; width:100%}
+.stone-btn.sel{outline:3px solid var(--fg); outline-offset:1px}
+.ltile .no{border-radius:10px; background:var(--panel2); color:var(--accent); border:2px solid var(--accent)}
+.ltile.done .no{background:var(--ok); color:var(--on-accent); border-color:var(--ok)}
+.ltile .lstate{font-weight:700}
+.ltile.done .lstate{color:var(--ok)}
+.done-badge{width:64px; height:64px; border-radius:50%; background:var(--ok); color:var(--on-accent); display:grid; place-items:center; font-size:2rem; font-weight:700}
+.eyebrow-s{font-family:var(--disp); letter-spacing:.1em; color:var(--accent); font-size:.95rem}
+.lsno{border-radius:10px}
+.secnum{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:1.1rem; margin-right:8px; vertical-align:4px}
+
+.dem.rev .dm{border-color:var(--bad); background:var(--badbg)}
+.dem.rev .dm .lamp{background:var(--bad)}
+.dem.rev .dm .st{color:var(--bad)}
+.dem.rev .dm.off{border-color:var(--ok); background:var(--okbg)}
+.dem.rev .dm.off .lamp{background:var(--ok)}
+.dem.rev .dm.off .nm{text-decoration:none}
+.dem.rev .dm.off .st{color:var(--ok)}
+.dem.rev .dm:not(.off) .st{color:var(--bad)}
+.rail .pt.rp{top:11px; gap:0}
+.rail .pt.rp i{width:14px; height:14px; border-width:2px}
+.rail .pt.rp b{display:block; width:1px; background:var(--muted)}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button">Horthy-korszak és konszolidáció</button>
+    <div class="stat"><span class="pill" id="rankPill"></span><span class="pill xp" id="xpPill"></span></div>
+  </div>
+  <svg class="ruler" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+    <defs><pattern id="rl" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0.5 12V0M12.5 12V5M24.5 12V0" fill="none" stroke="currentColor" stroke-width="1.2"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#rl)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Tananyag és gyakorló · 1919–1941</p>
+        <h1>Horthy-korszak<br>és konszolidáció</h1>
+        <p style="margin-top:10px">Kilenc lecke és tizenkét gyakorló pálya az ellenforradalmi rendszer kialakulásáról, Bethlen István konszolidációjáról, a Horthy-kori társadalomról és az 1930-as évek jobbratolódásáról. Tanuld meg lépésről lépésre, aztán gyűjts pontokat és csillagokat.</p>
+        <div class="row" style="margin-top:12px">
+          <div style="width:100%"><div class="meter"><span id="meterBar"></span></div>
+          <p class="small" id="meterTxt" style="margin-top:6px"></p></div>
+        </div>
+      </div>
+      <div><svg viewBox="0 0 296 176" role="img" aria-label="A bethleni konszolidáció főbb állomásai: 1920 Trianon, 1921 Bethlen miniszterelnök, 1922 Népszövetség, 1924 népszövetségi kölcsön és Magyar Nemzeti Bank, 1927 pengő, 1931 Bethlen lemondása"><line class="bax" x1="6" y1="88" x2="290" y2="88"/><circle class="bt" cx="30.0" cy="88" r="6"/><text class="bv" x="30.0" y="70">1920</text><text class="by" x="30.0" y="54" style="font-size:11px">Trianon</text><circle class="bt" cx="77.2" cy="88" r="6"/><text class="bv" x="77.2" y="116">1921</text><text class="by" x="77.2" y="133" style="font-size:11px">Bethlen</text><circle class="bt" cx="124.4" cy="88" r="6"/><text class="bv" x="124.4" y="70">1922</text><text class="by" x="124.4" y="54" style="font-size:11px">Népszövetség</text><circle class="bt" cx="171.6" cy="88" r="6"/><text class="bv" x="171.6" y="116">1924</text><text class="by" x="171.6" y="133" style="font-size:11px">Kölcsön, MNB</text><circle class="bt" cx="218.8" cy="88" r="6"/><text class="bv" x="218.8" y="70">1927</text><text class="by" x="218.8" y="54" style="font-size:11px">Pengő</text><circle class="bt" cx="266.0" cy="88" r="6"/><text class="bv" x="266.0" y="116">1931</text><text class="by" x="266.0" y="133" style="font-size:11px">Lemondás</text></svg><p class="small" style="text-align:center;opacity:.85;margin-top:4px">A konszolidáció főbb állomásai, 1920–1931</p></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">1</span>Tanulj</h2>
+      <p class="muted">Kilenc rövid lecke: olvasd végig a saját tempódban, nézd meg az ábrákat és a forrásokat, a végén pedig ellenőrizd magad. Billentyűzeten a ← és → nyilakkal is lapozhatsz.</p>
+      <div class="map" id="lessons"></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">2</span>Gyakorolj</h2>
+      <p class="muted">Tizenkét pálya. Bármelyiket kezdheted, de a legjobb, ha előbb a hozzá tartozó leckét tanulod meg. A pontjaid és csillagaid ezen az eszközön megmaradnak.</p>
+      <div class="map" id="map"></div>
+    </div>
+    <div class="foot">
+      <p class="small muted">A tananyag a középszintű történelemérettségi követelményrendszere (Magyarország a két világháború között) és a rendelkezésre álló tankönyvi anyagok alapján készült. Az adatokat hivatalos és szakmai források alapján ellenőriztük: Nemzeti Jogszabálytár (net.jogtar.hu), Magyar Nemzeti Bank, Magyar Nemzeti Levéltár, Magyar Elektronikus Könyvtár és szakfolyóiratok. A tananyag oktatási célú összefoglalás; a vizsgára a hivatalos tankönyvekkel együtt használd.</p>
+      <button class="btn small" type="button" id="resetBtn">Haladás törlése</button>
+    </div>
+  </section>
+
+  <section id="vLesson" hidden>
+    <button class="btn small back" type="button" id="lsBack">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno lsno" id="lsNo"></span><div><p class="eyebrow-s" id="lsPer"></p><h2 id="lsTitle"></h2></div></div>
+    <div class="game" id="lesson"></div>
+  </section>
+
+  <section id="vLevel" hidden>
+    <button class="btn small back" type="button" id="backBtn">← Térkép</button>
+    <div class="lvhead"><span class="lvno" id="lvNo"></span><div><h2 id="lvTitle"></h2><p class="muted" id="lvIntro"></p></div></div>
+    <div class="game" id="game" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $=(s,r)=>(r||document).querySelector(s);
+  const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+  const hu=n=>String(n).replace('.',',');
+
+  /* ---------- mentett haladás ---------- */
+  const KEY='horthy-bethlen-v1';
+  let S={best:{},stars:{},learn:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.best&&o.stars){S=o;if(!S.learn)S.learn={}}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function totalXP(){let t=0;for(const k in S.best)t+=S.best[k];return t}
+  const RANKS=[[0,'Újságolvasó'],[60,'Levéltári gyakornok'],[160,'Forráskutató'],[300,'Elemző'],[480,'Történész'],[700,'Szakértő']];
+  function rankOf(x){let r=RANKS[0];RANKS.forEach(k=>{if(x>=k[0])r=k});return r}
+  function nextRank(x){return RANKS.filter(k=>k[0]>x)[0]}
+
+  const ICONS={
+    promise:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    line:'<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 5v5M12 14v5M18 5v5"/>',
+    bars:'<path d="M4 20h17"/><rect x="5" y="14" width="3" height="6"/><rect x="10.5" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    front:'<rect x="3" y="4" width="5" height="16"/><rect x="9.5" y="4" width="5" height="16"/><rect x="16" y="4" width="5" height="16"/>',
+    radio:'<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="16" cy="14" r="3"/><path d="M6 12h5M6 15h5M7 8l9-5"/>',
+    switch:'<rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="3"/>',
+    people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14.5 20c0-3 1.8-5 4-5s3.5 2 3.5 5"/>',
+    frame:'<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+    doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+    cards:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+    trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>'
+  };
+  function icon(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
+  function starSvg(on){return '<svg class="star'+(on?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7 6.1 20.8l1.2-6.5L2.5 9.7l6.6-.9z"/></svg>'}
+  function starsRow(n){return starSvg(n>=1)+starSvg(n>=2)+starSvg(n>=3)}
+
+  /* ---------- képek, források, ábrák ---------- */
+  const IMGS={};
+  function fig(k,alt,noCap){const m=IMGS[k];return '<figure class="fig"><img src="img/'+m[0]+'" alt="'+(alt||m[1])+'" loading="lazy"><figcaption>'+(noCap?'':m[1]+' ')+'<span class="credit">Kép: '+m[2]+'</span></figcaption></figure>'}
+  function figs(list){return '<div class="figrow">'+list.map(k=>fig(k)).join('')+'</div>'}
+  function srcBox(q,c){return '<div class="src"><q>'+q+'</q><cite>'+c+'</cite></div>'}
+  function flow(items){return '<div class="flow">'+items.map((t,i)=>(i?'<span class="flow-ar" aria-hidden="true">→</span>':'')+'<div class="flow-b">'+t+'</div>').join('')+'</div>'}
+  function cmp(items){return '<div class="cmp">'+items.map(x=>'<div><span class="k">'+x[0]+'</span><span>'+x[1]+'</span></div>').join('')+'</div>'}
+  function tline(items){return '<ul class="tline">'+items.map(x=>'<li'+(x[2]?' class="hot"':'')+'><span class="d">'+x[0]+'</span><br>'+x[1]+'</li>').join('')+'</ul>'}
+  function barsHTML(rows,max,selectable){
+    return '<div class="vbars">'+rows.map((r,i)=>'<button type="button" class="vb" '+(selectable?'data-i="'+i+'" aria-pressed="false"':'tabindex="-1" style="cursor:default"')+'><span class="lb">'+r.lb+'</span><span class="tr"><i style="width:'+Math.max(1.5,r.v/max*100)+'%"></i></span><span class="nv">'+(r.txt||hu(r.v))+'</span></button>').join('')+'</div>'
+  }
+
+  /* ---------- játékmotor: kártyák és kvíz ---------- */
+  let G=null;
+  let keyHandler=null;
+  function play(box,items,cfg,done){
+    const queue=shuffle(items).map(i=>Object.assign({},i));
+    let idx=0, locked=false;
+    function render(){
+      if(idx>=queue.length){keyHandler=null;done();return}
+      const it=queue[idx];
+      const base=it.o||cfg.options;
+      let opts=base.map((t,k)=>({k:k,t:t}));
+      if(it.o&&cfg.shuffle!==false)opts=shuffle(opts);
+      locked=false;
+      box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div>'+
+        '<div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+        (it.src?srcBox(it.src[0],it.src[1]):'')+
+        (it.img?fig(it.img,it.alt):'')+
+        '<div class="pcard"><p class="pq">'+it.q+'</p></div>'+
+        '<div class="popts" id="po"></div><div id="pf"></div>';
+      const po=$('#po',box), btns=[];
+      opts.forEach((o,n)=>{
+        const b=document.createElement('button');b.type='button';b.className='opt';
+        b.textContent=(opts.length>2?(n+1)+'. ':'')+o.t;
+        b.addEventListener('click',()=>answer(o,b));
+        po.appendChild(b);btns.push(b);
+      });
+      keyHandler=function(e){
+        const t=e.target&&e.target.tagName;if(t==='INPUT')return;
+        if(!locked){
+          if(e.key==='ArrowLeft'&&opts.length===2){e.preventDefault();btns[0].click()}
+          else if(e.key==='ArrowRight'&&opts.length===2){e.preventDefault();btns[1].click()}
+          else if(/^[1-5]$/.test(e.key)&&opts.length>2&&btns[+e.key-1]){btns[+e.key-1].click()}
+        }else if(e.key==='Enter'){const nx=$('#pn',box);if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+      };
+      function answer(o,b){
+        if(locked)return;locked=true;
+        const ok=(o.k===it.a);
+        btns.forEach((x,n)=>{x.disabled=true;if(opts[n].k===it.a)x.classList.add('ok')});
+        let gain=0;
+        if(!it._r){G.total++;if(ok){G.ok++;gain=10}}
+        else if(ok){gain=4}
+        G.xp+=gain;
+        if(!ok){b.classList.add('bad');$('.pcard',box).classList.add('shake');if(!it._r&&cfg.retry!==false){const c=Object.assign({},it);c._r=true;queue.push(c)}}
+        const right=base[it.a];
+        const fb=$('#pf',box);
+        fb.className='pfb '+(ok?'ok':'bad');
+        fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A jó válasz: <b>'+right+'</b>.')+'</div>'+(it.f?'<div>'+it.f+'</div>':'')+
+          '<div><button class="btn primary" type="button" id="pn">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
+        $('#pn',box).addEventListener('click',()=>{idx++;render()});
+        $('#pn',box).focus();
+      }
+    }
+    render();
+  }
+
+  /* ---------- eredményképernyő ---------- */
+  function finish(L,fact){
+    keyHandler=null;
+    const acc=G.total?G.ok/G.total:1;
+    const stars=acc>=.85?3:(acc>=.6?2:1);
+    const before=totalXP(), rb=rankOf(before)[1];
+    S.best[L.id]=Math.max(S.best[L.id]||0,G.xp);
+    S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);
+    save();updateTop();
+    const after=totalXP(), ra=rankOf(after)[1];
+    const idx=LEVELS.indexOf(L), nxt=LEVELS[idx+1];
+    const game=$('#game');
+    game.innerHTML='<div class="result"><div class="stars">'+starsRow(stars)+'</div>'+
+      '<h2>'+(stars===3?'Kiváló!':stars===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2>'+
+      '<p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · Szerzett pont: <span class="big">'+G.xp+'</span>'+(S.best[L.id]>G.xp?' (a pálya legjobbja: '+S.best[L.id]+')':'')+'</p>'+
+      (ra!==rb?'<p class="pill xp">Új rang: '+ra+'</p>':'')+
+      '<div class="fact"><h3>Ezt érdemes megjegyezni</h3>'+fact+'</div>'+
+      '<div class="row" style="justify-content:center"><button class="btn" type="button" id="again">Újra</button>'+
+      (nxt?'<button class="btn primary" type="button" id="nextLv">Következő pálya →</button>':'')+
+      '<button class="btn" type="button" id="toMap">Térkép</button></div></div>';
+    $('#again').addEventListener('click',()=>openLevel(L.id));
+    if(nxt)$('#nextLv').addEventListener('click',()=>openLevel(nxt.id));
+    $('#toMap').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- adatok: számok ---------- */
+  const SZAVAZAS=[
+    {lb:'Nyílt szavazású körzet',v:199,txt:'199',i:'A 245 országgyűlési képviselői mandátumból 199 nyílt szavazású körzetben dőlt el (az 1925. évi XXVI. tc. alapján).'},
+    {lb:'Titkos szavazású körzet',v:46,txt:'46',i:'Titkos szavazás csak Budapesten és a nagyobb (törvényhatósági jogú) városokban volt: 245 − 199 = 46 mandátum.'}
+  ];
+  const KVOTA=[
+    {lb:'1920: numerus clausus (egyetemi felvétel)',v:6,txt:'6%',i:'A numerus clausus végrehajtási utasítása a zsidó hallgatók számára 6%-os arányt állapított meg.'},
+    {lb:'1938: I. zsidótörvény',v:20,txt:'20%',i:'Az 1938. évi XV. tc. a kamarai tagok és az értelmiségi munkakörök esetében legfeljebb 20%-os arányt engedett.'},
+    {lb:'1939: II. zsidótörvény',v:6,txt:'6%',i:'Az 1939. évi IV. tc. az arányt 6%-ra csökkentette, és faji (származási) alapon határozta meg, ki számít zsidónak.'}
+  ];
+  const MINISZT=[
+    {lb:'Bethlen István (1921–1931)',v:10.4,txt:'kb. 10,4',i:'1921. április 14-től 1931 augusztusáig: kb. 10,4 év.'},
+    {lb:'Gömbös Gyula (1932–1936)',v:4.0,txt:'kb. 4,0',i:'1932. október 1-jétől 1936. október 6-ig (haláláig): kb. 4 év.'},
+    {lb:'Darányi Kálmán (1936–1938)',v:1.6,txt:'kb. 1,6',i:'1936. október 6-tól 1938. május 14-ig: kb. 1,6 év.'},
+    {lb:'Károlyi Gyula (1931–1932)',v:1.1,txt:'kb. 1,1',i:'1931. augusztus 24-től 1932. október 1-jéig: kb. 1,1 év.'}
+  ];
+
+  /* ---------- tanulás: leckék ---------- */
+  const LESSONS=[
+    {id:'l1',t:'Trianon és az ellenforradalmi rendszer',per:'1918–1920',
+     goals:['hogyan került hatalomra az ellenforradalmi rendszer','mit jelent a „király nélküli királyság”','mi a kormányzó szerepe','melyek a trianoni béke fő következményei'],
+     steps:[
+      {h:'A forradalmaktól az ellenforradalomig',html:`<p>Az <b>őszirózsás forradalom</b> (1918. október 31.) és a <b>tanácsköztársaság</b> (1919) után anarchikus állapotok uralkodtak az országban. A <b>Nemzeti Hadsereg</b> fővezére, <b>Horthy Miklós</b> 1919. november 16-án bevonult Budapestre. Az ellenforradalmi hatalomátvételt a <b>fehérterror</b> kísérte: katonai különítmények erőszakkal léptek fel az előző rendszerek hívei ellen.</p>`,
+       vis:h=>{h.innerHTML=flow(['1918. okt. 31.: őszirózsás forradalom','1919: tanácsköztársaság','1919. nov. 16.: Horthy bevonul Budapestre','1920: az „ellenforradalmi” rendszer kiépítése'])},
+       terms:[['Ellenforradalmi rendszer','a rendszer önmagát így nevezte, mert elutasította az 1918–1919-es forradalmak időszakát'],['Fehérterror','az ellenforradalmi különítmények erőszakos fellépése 1919–1920-ban'],['Nemzeti Hadsereg','Horthy Miklós vezette fegyveres erő (1919)']]},
+      {h:'Az első választás és az államforma',html:`<p>1920 januárjának végén tartották meg a képviselőválasztást. A választójog <b>titkos</b> volt, és a <b>nők</b> is szavazhattak; a lakosság mintegy 40%-ának volt szavazati joga. A <b>Kisgazdapárt</b> (Nagyatádi Szabó István) nyert, második a <b>Keresztény Nemzeti Egyesülés Pártja</b> (KNEP) lett. A szociáldemokraták a fehérterror elleni tiltakozásul nem indultak.</p><p>Az államforma ismét <b>királyság</b> lett, de az antant nem engedélyezte a Habsburg-restaurációt, ezért az államfő a <b>kormányzó</b> lett: 1920. március 1-jén <b>Horthy Miklóst</b> választották meg.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Államforma','királyság – király nélkül'],['Államfő','Horthy Miklós kormányzó (1920. március 1.–1944)'],['Miért nem király?','az antant nem engedélyezte a Habsburg-restaurációt'],['Törvényhozás','egykamarás nemzetgyűlés (1920)']])},
+       terms:[['Kormányzó','a király helyettese, az államfő 1920–1944 között'],['Király nélküli királyság','az államforma királyság, de a trónon nem ül uralkodó']]},
+      {h:'A trianoni békeszerződés',html:`<p>A békét <b>1920. június 4-én</b> írták alá a versailles-i Nagy-Trianon-palotában. Magyarország <b>területének mintegy kétharmadát</b> elveszítette, a magyar lakosság jelentős része a határokon kívülre került. A hadsereg létszámát korlátozták, jóvátételt is kellett fizetni. A szerződés ugyanakkor <b>helyreállította az ország szuverenitását</b>, és véglegesítette a határokat. Ettől kezdve a <b>revízió</b> (a békeszerződés módosítása) a magyar külpolitika fő célja lett.</p>`,
+       vis:h=>{h.innerHTML=flow(['1920. június 4.: trianoni béke','területvesztés (kb. kétharmad)','magyarok a határokon túl','a revízió mint nemzeti cél'])},
+       terms:[['Trianon','az első világháborút lezáró magyar békeszerződés (1920. június 4.)'],['Revízió','a békeszerződés, a határok módosítása']]}
+     ],
+     check:[
+      {q:'Ki lett Magyarország kormányzója 1920. március 1-jén?',o:['Horthy Miklós','Teleki Pál','Bethlen István','IV. Károly'],a:0,f:'A Nemzeti Hadsereg fővezérét választották meg a király helyettesének.'},
+      {q:'Miért nem lett a királyság újra uralkodóval?',o:['Az antant nem engedélyezte a Habsburg-restaurációt','A nemzetgyűlés a köztársaságot választotta','Nem volt a Habsburgoknak trónörököse','Horthy visszautasította a királyi címet'],a:0,f:'Ezért lett „király nélküli királyság”, kormányzóval az élén.'},
+      {q:'Mikor írták alá a trianoni békeszerződést?',o:['1920. június 4.','1919. november 16.','1921. december 22.','1927. január 1.'],a:0,f:'Magyarország területének mintegy kétharmadát elvesztette.'}
+     ],
+     sum:['1919. november 16.: Horthy bevonul Budapestre; fehérterror, ellenforradalmi rendszer.','1920: választás (titkos, nők is szavaztak), királyság király nélkül; 1920. március 1.: Horthy kormányzó.','1920. június 4.: trianoni béke, területvesztés (kb. kétharmad); cél a revízió.'],
+     practice:['ido','kicsoda']},
+
+    {id:'l2',t:'A kormányzó, a királykérdés és Bethlen hatalomra jutása',per:'1920–1921',
+     goals:['milyen hatásköre volt a kormányzónak','mi történt IV. Károly két visszatérési kísérletekor','hogyan lett Bethlen István miniszterelnök'],
+     steps:[
+      {h:'A kormányzó',html:`<p>A kormányzó a <b>király helyettese</b> volt, de nem király. Hatásköre széles volt: <b>kinevezte a minisztereket</b>, összehívhatta és feloszlathatta az országgyűlést, és <b>főparancsnoka</b> volt a haderőnek. <b>Horthy Miklós</b> a Monarchia egykori tengernagya és a Nemzeti Hadsereg fővezére volt, 1944-ig maradt hivatalában.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Cím','kormányzó (a király helyettese)'],['Hivatalban','1920–1944'],['Hatáskör','a kormány kinevezése, az országgyűlés összehívása és feloszlatása, a haderő főparancsnoksága'],['Előélet','a Monarchia egykori tengernagya, a Nemzeti Hadsereg fővezére']])}},
+      {h:'IV. Károly két visszatérési kísérlete',html:`<p>A <b>legitimisták</b> a Habsburg-ház törvényes uralkodóját, <b>IV. Károlyt</b> akarták visszavinni a trónra. A <b>szabad királyválasztók</b> szerint a nemzetgyűlésnek kellett volna új királyt választania. Károly <b>1921. március 26-án</b> Szombathelyre érkezett, de Horthy nem engedett neki, ezért az ex-király elhagyta az országot. <b>Október 20-án</b> repülővel újra megjelent, és híveivel Budapest felé indult, de <b>október 23–24-én Budaörsnél</b> a kormányerők megállították. Az antant és a szomszédos országok katonai beavatkozással fenyegetőztek, ezért a nemzetgyűlés kimondta a <b>Habsburg-ház trónfosztását</b>.</p>`+srcBox('IV. Károly király uralkodói jogai megszűntek.','1921. évi XLVII. törvénycikk, 1. §'),
+       vis:h=>{h.innerHTML=tline([['1921. március 26.','Az első kísérlet: Károly Szombathelyre érkezik; Horthy nem adja át a hatalmat.'],['1921. október 20.','A második kísérlet: Károly repülővel Dénesfára érkezik.'],['1921. október 23–24.','Budaörsi csata: a kormányerők megállítják Károly híveit.',1],['1921. november','A nemzetgyűlés kimondja a Habsburg-ház trónfosztását (1921. évi XLVII. tc.).',1]])},
+       terms:[['Legitimisták','IV. Károly és a Habsburg-ház törvényes jogát hirdető politikai irányzat'],['Szabad királyválasztók','szerintük a nemzetgyűlés választ új királyt'],['Trónfosztás','a Habsburg-ház uralkodói jogainak megszüntetése (1921)']]},
+      {h:'Bethlen István miniszterelnök lesz',html:`<p>1921 áprilisában a királypárti <b>Teleki Pál</b> lemondott, helyére <b>gróf Bethlen István</b> került (1921. április 14.). Bethlen erdélyi arisztokrata és nagybirtokos volt, <b>tíz éven át (1931-ig)</b> maradt miniszterelnök. <b>Korlátozott alkotmányos</b> rendszer kiépítésére törekedett. Fő feladata a <b>konszolidáció</b> (megszilárdítás) volt: a politikai élet, a gazdaság és a kultúra rendezése, valamint a külpolitikai mozgástér megteremtése.</p>`,
+       vis:h=>{h.innerHTML=flow(['Politikai konszolidáció','Gazdasági konszolidáció','Kulturális konszolidáció','Külpolitikai mozgástér'])},
+       terms:[['Konszolidáció','megszilárdulás, a viszonyok rendezése']]}
+     ],
+     check:[
+      {q:'Mi lett IV. Károly második visszatérési kísérletének a következménye?',o:['A nemzetgyűlés kimondta a Habsburg-ház trónfosztását','Károlyt megkoronázták','Horthy lemondott','Köztársaságot kiáltottak ki'],a:0,f:'1921 novemberében a nemzetgyűlés megszüntette Károly uralkodói jogait.'},
+      {q:'Hol állították meg 1921 októberében IV. Károly híveit?',o:['Budaörsnél','Szombathelynél','Győrnél','Székesfehérvárnál'],a:0,f:'A budaörsi csatában (október 23–24.) a kormányerők győztek.'},
+      {q:'Ki volt Magyarország miniszterelnöke 1921 és 1931 között?',o:['Bethlen István','Teleki Pál','Gömbös Gyula','Károlyi Gyula'],a:0,f:'Bethlen 1921. április 14-én vette át Teleki Páltól a kormányt.'}
+     ],
+     sum:['A kormányzó a király helyettese: kinevezi a minisztereket, feloszlathatja az országgyűlést, főparancsnok.','1921: IV. Károly két visszatérési kísérlete (március 26.; október 20–24., budaörsi csata), majd a Habsburg-ház trónfosztása.','1921. április 14.: Bethlen István miniszterelnök (1931-ig); célja a konszolidáció.'],
+     practice:['kicsoda','forras']},
+
+    {id:'l3',t:'A politikai konszolidáció',per:'1921–1927',
+     goals:['mi volt a Bethlen–Peyer-paktum','hogyan jött létre az Egységes Párt','miért volt a nyílt szavazás a kormánypárt eszköze','mit jelentett a felsőház helyreállítása'],
+     steps:[
+      {h:'Megegyezés a szociáldemokratákkal',html:`<p>1921 decemberében titkos megegyezés született <b>Bethlen István</b> és a szociáldemokrata <b>Peyer Károly</b> között (<b>Bethlen–Peyer-paktum</b>). A szociáldemokraták vállalták, hogy nem szerveznek tömegsztrájkokat, nem kifogásolják az államformát, és nézeteiket csak a munkásság körében hirdetik; cserébe a kormány nem akadályozza működésüket. A paktum a legális baloldali ellenzéket kiszámíthatóvá tette, de mozgásterét szűken szabta meg.</p>`,
+       vis:h=>{h.innerHTML=cmp([['A szociáldemokraták vállalták','nem szerveznek tömegsztrájkokat; nem kifogásolják az államformát; csak a munkások között hirdetik nézeteiket; nem lépnek fel a kormány külpolitikája ellen'],['A kormány vállalta','nem akadályozza a párt működését; megszűnik az üldözés; szabadon engedi a politikai foglyokat']])},
+       terms:[['Bethlen–Peyer-paktum','1921: a kormány és a szociáldemokraták megegyezése']]},
+      {h:'Az Egységes Párt',html:`<p>Bethlen 1922 elején a <b>Kisgazdapártot</b> és a <b>KNEP-et</b> egyesítette: így jött létre az <b>Egységes Párt</b> (hivatalos nevén Keresztény-Keresztyén Földmíves-, Kisgazda- és Polgári Párt). A pártból kiszorultak a radikális földreformot és a radikális antiszemitizmust képviselő politikusok. A kormánypárt (később Nemzeti Egység Pártja, majd Magyar Élet Pártja) a korszak <b>minden választását megnyerte</b>.</p>`,
+       vis:h=>{h.innerHTML=flow(['Kisgazdapárt + KNEP','1922: Egységes Párt','1932: Nemzeti Egység Pártja','1939: Magyar Élet Pártja'])},
+       terms:[['Egységes Párt','Bethlen kormánypártja (1922-től), a Kisgazdapárt és a KNEP egyesüléséből']]},
+      {h:'Választójog és nyílt szavazás',html:`<p>A kormány <b>rendelettel szűkítette a választójogot</b> (1922), hogy kevesebben szavazhassanak a radikális programok támogatói közül. A <b>titkos szavazás</b> csak Budapesten és a nagyobb (törvényhatósági jogú) városokban maradt meg; vidéken <b>nyíltan</b> kellett szavazni, így a mandátumok mintegy négyötödét nyílt szavazású körzetekben osztották ki. Ez biztosította a kormánypárt győzelmét és háttérbe szorította az ellenzéket. Az 1925. évi XXVI. törvénycikk a rendszert törvénybe iktatta. Európában ekkor már alig volt példa a nyílt szavazásra.</p>`,
+       vis:h=>{h.innerHTML=barsHTML(SZAVAZAS,210,false)+'<p class="small muted" style="text-align:center">Országgyűlési képviselői mandátumok (245) a szavazás módja szerint, az 1925. évi XXVI. tc. alapján.</p>'},
+       terms:[['Nyílt szavazás','a választó nyilvánosan, a szavazat titkossága nélkül szavaz']]},
+      {h:'A felsőház helyreállítása',html:`<p>1927-től az országgyűlés ismét <b>kétkamarás</b> lett: helyreállították a <b>felsőházat</b>. Ebben az arisztokrácia, az egyházak és a társadalmi testületek képviselői, valamint kinevezett tagok kaptak helyet, így a rendszer konzervatív ellensúlyt kapott.</p>`,
+       vis:h=>{h.innerHTML=flow(['1920–1927: egykamarás országgyűlés (nemzetgyűlés)','1927-től: képviselőház és felsőház'])},
+       terms:[['Felsőház','az országgyűlés második kamarája (főrendek, egyházak, testületek, kinevezettek)']]}
+     ],
+     check:[
+      {q:'Mi volt a Bethlen–Peyer-paktum lényege?',o:['A szociáldemokraták korlátok között működhettek, cserébe lemondtak a tömegsztrájkokról és az államforma támadásáról','A szociáldemokraták átvették a kormányzást','A szociáldemokrata pártot betiltották','A szociáldemokraták a király visszatérését követelték'],a:0,f:'A kormány nem akadályozta a párt működését.'},
+      {q:'Melyik pártot hozta létre Bethlen a Kisgazdapárt és a KNEP egyesítésével?',o:['Az Egységes Pártot','A Fajvédő Pártot','A Független Kisgazdapártot','A Nemzeti Radikális Pártot'],a:0,f:'Az Egységes Párt a korszak minden választását megnyerte.'},
+      {q:'Hol maradt meg a titkos szavazás a Bethlen-korszakban?',o:['Budapesten és a nagyobb városokban','Az egész országban','Csak a falvakban','Sehol'],a:0,f:'Vidéken nyíltan kellett szavazni.'}
+     ],
+     sum:['1921: Bethlen–Peyer-paktum; 1922: Egységes Párt.','A választójogot rendelettel szűkítették; titkos szavazás csak Budapesten és a nagyobb városokban, vidéken nyílt szavazás (a mandátumok kb. négyötöde).','1927-től felsőház: újra kétkamarás az országgyűlés.'],
+     practice:['paktum','szav','szim']},
+
+    {id:'l4',t:'A gazdasági konszolidáció',per:'1921–1927',
+     goals:['milyen gazdasági helyzetből indult az ország','mit jelentett a népszövetségi kölcsön','milyen szerepe volt a Magyar Nemzeti Banknak és a pengőnek','mely ágazatok fejlődtek, melyek stagnáltak'],
+     steps:[
+      {h:'Kiinduló helyzet',html:`<p>A háború után <b>hiperinfláció</b> pusztított, az új határok miatt az ország <b>nyersanyagot, tőkét és piacot vesztett</b>, az utódállamokból menekültek érkeztek, és <b>jóvátételt</b> kellett fizetni. A gazdaság és az államháztartás az összeomlás szélére került.</p>`,
+       vis:h=>{h.innerHTML=flow(['Háborús infláció','Jóvátétel','Menekültáradat','Nyersanyag-, tőke- és piacvesztés','Gazdasági összeomlás'])},
+       terms:[['Hiperinfláció','elszabadult pénzromlás'],['Jóvátétel','a vesztes állam által a háborús károkért fizetendő kártérítés']]},
+      {h:'A népszövetségi kölcsön',html:`<p>Magyarországot <b>1922. szeptember 18-án</b> egyhangú döntéssel felvették a <b>Népszövetségbe</b>. A kormány előbb magánkölcsönökkel próbálkozott, hogy elkerülje a nemzetközi ellenőrzést, de a külföldi pénzügyi körök a Népszövetséghez irányították. 1924-ben végül nettó <b>250 millió aranykorona</b> népszövetségi kölcsönt kapott az ország, felhasználását népszövetségi főbiztos ellenőrizte. A kölcsön és az adóemelések stabilizálták az államháztartást.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Hitelező','több ország; a kölcsön több mint felét az angol pénzpiac vette át'],['Összeg','nettó 250 millió aranykorona'],['Feltétel','költségvetési egyensúly, népszövetségi ellenőrzés (főbiztos)'],['Eredmény','megállt az infláció, rendeződött az államháztartás']])},
+       terms:[['Népszövetségi kölcsön','1924: nettó 250 millió aranykorona hitel a Népszövetség közvetítésével'],['Népszövetség','az első világháború után létrehozott nemzetközi szervezet; Magyarország 1922-ben lett tagja']]},
+      {h:'A jegybank és a pengő',html:`<p>1924-ben megalakult a kormánytól független <b>Magyar Nemzeti Bank</b>. Ez garanciát jelentett arra, hogy a kormány nem fogja a gazdaságot <b>fedezet nélküli pénznyomtatással</b> élénkíteni, így megállt a korona elértéktelenedése. Az új, aranyalapú pénz, a <b>pengő</b> bevezetéséről 1925-ben törvény született, a pengő <b>1927. január 1-jén</b> került forgalomba. Egy pengő 12 500 koronával volt egyenértékű, váltópénze a fillér maradt.</p>`,
+       vis:h=>{h.innerHTML=flow(['1924: Magyar Nemzeti Bank','1925: törvény az új pénzről','1927. január 1.: a pengő bevezetése (1 pengő = 12 500 korona)'])},
+       terms:[['Jegybank','az állam pénzkibocsátó bankja'],['Pengő','1927. január 1-jétől a magyar pénz; váltópénze a fillér']]},
+      {h:'Ipar és mezőgazdaság',html:`<p>1925-re a gazdaság elérte a háború előtti fejlettségi szintet. A túlméretezett élelmiszeripar, vasipar és gépgyártás helyett a <b>könnyűipart</b> és az <b>építőipart</b> fejlesztették; világszínvonalú termékeket gyártott a gép- és villamossági ipar (Ganz, Egyesült Izzó). A <b>mezőgazdaság stagnált</b>: megszűntek a felvevőpiacok, csökkentek a gabonaárak, a nagybirtokon főként gabonát termeltek. Az 1920-as <b>Nagyatádi-féle földreform</b> korlátozott maradt, a nagybirtokrendszer fennmaradt.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Fejlődött','könnyűipar, építőipar, gép- és villamossági ipar'],['Stagnált','mezőgazdaság (a felvevőpiacok megszűnése, a gabonaárak csökkenése, kis termelékenység)'],['Új életmód','a telefon, a rádió és az automobil terjedése']])}}
+     ],
+     check:[
+      {q:'Mikor került forgalomba a pengő?',o:['1927. január 1-jén','1924-ben','1920. június 4-én','1931 augusztusában'],a:0,f:'A pengő bevezetéséről 1925-ben törvény született.'},
+      {q:'Miért volt fontos a független jegybank létrehozása?',o:['Garantálta, hogy a kormány nem finanszíroz pénznyomtatással, fedezet nélkül','Átvette a miniszterelnök hatáskörét','Eltörölte az adókat','Visszaállította az Osztrák–Magyar Bankot'],a:0,f:'Így megállt a korona elértéktelenedése.'},
+      {q:'Mekkora összegű (nettó) népszövetségi kölcsönt kapott Magyarország 1924-ben?',o:['250 millió aranykorona','25 millió aranykorona','2,5 milliárd aranykorona','1 milliárd pengő'],a:0,f:'A kölcsön és az adóemelések stabilizálták az államháztartást.'}
+     ],
+     sum:['1922. szeptember 18.: Magyarország a Népszövetség tagja; 1924: nettó 250 millió aranykorona kölcsön, főbiztos ellenőrzés.','1924: független Magyar Nemzeti Bank; 1927. január 1.: pengő (1 P = 12 500 korona).','Ipar fejlődött (könnyűipar, építőipar, gép- és villamossági ipar), a mezőgazdaság stagnált; a földreform korlátozott maradt.'],
+     practice:['szim','szav','harom']},
+
+    {id:'l5',t:'Klebelsberg és a kulturális konszolidáció',per:'1920–1931',
+     goals:['mit jelent a „kultúrfölény” gondolata','mit változtatott a népiskolai program és a középiskolai rendszer','mi volt a szerepe az egyetemeknek és a külföldi magyar intézeteknek'],
+     steps:[
+      {h:'A kultúrfölény gondolata',html:`<p>A kormány a trianoni veszteségre <b>keresztény-nemzeti</b> kultúrpolitikával válaszolt. <b>Klebelsberg Kunó</b> gróf vallás- és közoktatásügyi miniszter (1922–1931) szerint a magyarságnak <b>kulturális és tudományos teljesítményével</b> kell megmutatnia fölényét a szomszéd népekkel szemben (<b>„kultúrfölény”</b>, neonacionalizmus). A rendszer a katonai érdemeket is jutalmazta: 1920-ban létrehozták a <b>Vitézi Rendet</b> (cím és föld adományozása).</p>`+srcBox('A magyarság művelődési fölényét a környező keleteurópai népekkel szemben meg kell őrizni.','Klebelsberg Kunó 1926-os gondolatmenete nyomán (átfogalmazva)'),
+       vis:h=>{h.innerHTML=cmp([['Klebelsberg Kunó','vallás- és közoktatásügyi miniszter, 1922–1931'],['Kultúrfölény','a kulturális és tudományos teljesítmény révén szerzett fölény a szomszédos népekkel szemben'],['Vitézi Rend (1920)','földet és címet adtak katonai érdemekért']])},
+       terms:[['Kultúrfölény','Klebelsberg elve: kulturális teljesítménnyel kell megmutatni a magyarság fölényét'],['Vitézi Rend','Horthy 1920-ban alapította; cím és föld katonai érdemekért']]},
+      {h:'Iskolák és nevelés',html:`<p>Az <b>1926-os népiskolai törvény</b> és a hozzá kapcsolódó program javította a falusi és tanyai gyerekek iskoláztatását: új iskolák és tantermek épültek. A nyolc évfolyamos középiskolák <b>humán vagy természettudományos irányba</b> szakosodhattak. A <b>levente-mozgalom</b> a 12–21 éves fiúk számára előírta a rendszeres testedzést. Ösztöndíjakkal is támogatták a tanulókat.</p>`,
+       vis:h=>{h.innerHTML=tline([['1920','Vitézi Rend; a Nagyatádi-féle földreform.'],['1922–1931','Klebelsberg Kunó a vallás- és közoktatásügyi miniszter.',1],['1926','Népiskolai törvény: új iskolák, tantermek.',1],['1927','Törvény a collegium hungaricumok alapításáról (1927. évi XIII. tc.).']])},
+       terms:[['Népiskolai program','Klebelsberg iskolaépítési programja a falvak és tanyák számára'],['Levente','12–21 éves fiúk számára előírt testnevelési, katonai jellegű mozgalom']]},
+      {h:'Egyetemek és külföldi magyar intézetek',html:`<p>A trianoni határok miatt a pozsonyi és a kolozsvári egyetem <b>menekült egyetemként</b> működött tovább (Pécsett, illetve Szegeden). Klebelsberg ragaszkodott megtartásukhoz, így a két világháború között négy tudományegyetem működött: <b>Budapest, Debrecen, Pécs, Szeged</b>. Külföldön <b>Collegium Hungaricumot</b> alapítottak <b>Bécsben, Berlinben és Rómában</b>; az ösztöndíjak a magyar kutatók és diákok külföldi tanulmányait segítették. A cél a magyar kultúra nemzetközi megismertetése volt.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Egyetemek','Budapest, Debrecen, Pécs, Szeged'],['Menekült egyetemek','Pozsonyból Pécsre, Kolozsvárról Szegedre'],['Collegium Hungaricum','Bécs, Berlin, Róma'],['Ösztöndíj','magyar fiatalok és kutatók külföldi tanulmányaira']])},
+       terms:[['Collegium Hungaricum','külföldi magyar kulturális intézet és kollégium (Bécs, Berlin, Róma)']]}
+     ],
+     check:[
+      {q:'Ki volt a vallás- és közoktatásügyi miniszter 1922 és 1931 között?',o:['Klebelsberg Kunó','Hóman Bálint','Bethlen István','Teleki Pál'],a:0,f:'Nevéhez fűződik a népiskolai program és a collegium hungaricumok alapítása.'},
+      {q:'Mit jelent a „kultúrfölény” Klebelsberg elgondolásában?',o:['A magyarságnak kulturális és tudományos teljesítménnyel kell fölényét megmutatnia a szomszédokkal szemben','A katonai fölény kulturális eszközökkel való elérése','A kultúra államosítása','A külföldi kultúra tilalma'],a:0,f:'A „kultúrfölény” a trianoni sokkra adott kulturális válasz volt.'},
+      {q:'Melyik városokban alapítottak Collegium Hungaricumot?',o:['Bécsben, Berlinben és Rómában','Párizsban, Londonban és Moszkvában','Prágában, Varsóban és Belgrádban','Bécsben, Párizsban és Washingtonban'],a:0,f:'Az intézetek a külföldi tanulmányokat és a magyar kultúra megismertetését szolgálták.'}
+     ],
+     sum:['Klebelsberg Kunó (1922–1931): „kultúrfölény”, neonacionalizmus.','1926: népiskolai törvény, tanyai iskolák; középiskolák humán/reál irányban; levente-mozgalom.','Négy egyetem (Budapest, Debrecen, Pécs, Szeged); Collegium Hungaricum Bécsben, Berlinben, Rómában.'],
+     practice:['harom','forras']},
+
+    {id:'l6',t:'Revízió és külpolitika',per:'1920–1931',
+     goals:['milyen típusai voltak a revíziós elképzeléseknek','mi volt a kisantant','mikor és hogyan lett Magyarország a Népszövetség tagja','mit jelentett az olasz barátság és a soproni népszavazás'],
+     steps:[
+      {h:'A revízió célja és típusai',html:`<p>A Bethlen-kormány külpolitikájának középpontjában a trianoni béke <b>revíziója</b> állt, de Bethlen a <b>békés revíziót</b> szorgalmazta. A korabeli elképzelések típusai: <b>etnikai</b>, <b>optimális</b>, <b>teljes (integrális)</b> revízió és a <b>Dunai Konföderáció</b>. A külügyminisztérium jelentős összeget fordított arra, hogy a nyugati országokban népszerűsítse a revízió ügyét.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Etnikai revízió','a magyarlakta területek visszaszerzése'],['Optimális revízió','köztes megoldás: az etnikai és a gazdasági-földrajzi szempontok együttes figyelembevétele'],['Teljes (integrális) revízió','a történelmi Magyarország helyreállítása'],['Dunai Konföderáció','a térség államainak szövetsége']])},
+       terms:[['Békés revízió','Bethlen elve: a határok módosítása tárgyalások útján']]},
+      {h:'Kisantant és Népszövetség',html:`<p>A magyar revízió ellen jött létre 1920–1921-ben a <b>kisantant</b> (Csehszlovákia, Románia és a Szerb–Horvát–Szlovén Királyság; 1938-ban szűnt meg). A Bethlen-kormány <b>teljesítési politikát</b> folytatott, vagyis vállalta a békeszerződés végrehajtását, és <b>1922. szeptember 18-án</b> felvették Magyarországot a <b>Népszövetségbe</b>. A tagság megnyitotta az utat a népszövetségi kölcsön felé.</p>`,
+       vis:h=>{h.innerHTML=flow(['1920–21: kisantant','1922: Népszövetség','1924: népszövetségi kölcsön','1927: olasz–magyar barátság'])},
+       terms:[['Kisantant','Csehszlovákia, Románia és a Szerb–Horvát–Szlovén Királyság szövetsége a magyar revízió és a Habsburg-restauráció ellen'],['Teljesítési politika','a békeszerződés kötelezettségeinek vállalása']]},
+      {h:'Az olasz barátság és Sopron',html:`<p><b>1927. április 5-én</b> Rómában <b>Bethlen István</b> és <b>Mussolini</b> barátsági, békéltető eljárási és választott bírósági szerződést írt alá; az első cikk szerint „állandó béke és örökös barátság” áll fenn a két ország között. Olaszország támogatta a magyar revíziót, mindkét ország követelésekkel lépett fel Jugoszláviával szemben.</p><p>Korábban, <b>1921. december 14–16-án</b> Sopronban és nyolc környékbeli községben népszavazást tartottak, amelyen a szavazók mintegy 65%-a Magyarország mellett döntött. A város ezért kapta a <b>„civitas fidelissima”</b>, vagyis a leghűségesebb város nevet.</p>`,
+       vis:h=>{h.innerHTML=tline([['1921. december 14–16.','Soproni népszavazás: a város és környéke Magyarországon marad.',1],['1927. április 5.','Olasz–magyar barátsági szerződés Rómában (Bethlen és Mussolini).',1]])},
+       terms:[['Soproni népszavazás','1921. december 14–16.: Sopron és nyolc község Magyarország mellett döntött'],['Olasz–magyar barátsági szerződés','1927. április 5., Róma: Olaszország a magyar revízió támogatója']]}
+     ],
+     check:[
+      {q:'Kik alkották a kisantantot?',o:['Csehszlovákia, Románia és a Szerb–Horvát–Szlovén Királyság','Ausztria, Olaszország és Lengyelország','Franciaország, Anglia és Belgium','Románia, Bulgária és Görögország'],a:0,f:'A kisantant a magyar revízió ellen jött létre 1920–1921-ben.'},
+      {q:'Mikor írták alá az olasz–magyar barátsági szerződést?',o:['1927. április 5-én','1921. december 14-én','1922. szeptember 18-án','1938. november 2-án'],a:0,f:'A szerződést Rómában Bethlen István és Mussolini írta alá.'},
+      {q:'Mi lett az 1921-es soproni népszavazás eredménye?',o:['Sopron és környéke Magyarországon maradt','Sopron Ausztriához került','Sopron önálló állam lett','A népszavazás eredménytelen volt'],a:0,f:'A szavazók mintegy 65%-a Magyarország mellett döntött.'}
+     ],
+     sum:['Cél a revízió; Bethlen a békés revízió híve (etnikai, optimális, teljes, Dunai Konföderáció).','1920–21: kisantant; 1922. szeptember 18.: Magyarország a Népszövetség tagja.','1921. december 14–16.: soproni népszavazás; 1927. április 5.: olasz–magyar barátsági szerződés.'],
+     practice:['kulp','forras']},
+
+    {id:'l7',t:'A Horthy-kor társadalma',per:'1920–1940',
+     goals:['milyen rétegei voltak a társadalomnak','mi jellemezte az úri középosztályt, a kispolgárságot, a parasztságot és a munkásságot','milyen szociális intézkedések születtek'],
+     steps:[
+      {h:'Az elit és a középosztály',html:`<p>A két világháború között a <b>torlódott társadalom</b> maradt fenn: az agrár- és a polgári társadalom egymás mellett élt, a rétegek alig érintkeztek. A csúcson az <b>arisztokrácia</b> állt (néhány száz család, ezer hold feletti birtokok), utána a <b>nagypolgárság</b> (például a Weiss, Hatvany-Deutsch, Dreher, Kornfeld, Richter család). A harmadik réteg az <b>úri (keresztény) középosztály</b> volt: magasabb rangú hivatalnokok, katonatisztek, orvosok, mérnökök, tanárok. Jellemzője az „N+1” lakásszabály (eggyel több szoba, mint ahányan laktak) és a cselédszoba.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Arisztokrácia','néhány száz család, ezer hold feletti birtok, saját klubok'],['Nagypolgárság','a második leggazdagabb réteg, gazdasági vezető szerep, nem arisztokraták'],['Úri középosztály','magasabb hivatalnokok, tisztek, orvosok, mérnökök, tanárok; a lecsúszástól tartottak']])},
+       terms:[['Torlódott társadalom','a régi (agrár-) és az új (polgári) társadalmi rétegek egymás mellett élnek, a polgárosodás felemás'],['Úri középosztály','a hivatalnokok, tisztek, értelmiségiek rétege, „keresztény” önképpel']]},
+      {h:'Kispolgárság, parasztság, munkásság',html:`<p>A <b>kispolgárság</b> (kisiparosok, kiskereskedők, kisebb hivatalnokok, például postások, rendőrök, kalauzok) havi kb. 200 pengőből élt, tisztes szegénységben. A <b>parasztság</b> birtoknagyság szerint rétegződött: gazdagparasztok (50–200 hold), középparasztok (10–50 hold), kis- és törpebirtokosok (1–10 hold), valamint a <b>földnélküli agrárproletárok</b> (cselédek, napszámosok, summások, kubikosok). A <b>munkásság</b> főként a városokban élt: a szakmunkások jól kerestek, a betanított munkások bére alacsony volt.</p>`,
+       vis:h=>{h.innerHTML=tline([['50–200 hold','gazdagparasztság'],['10–50 hold','középparasztság'],['1–10 hold','kis-, szegény- és törpebirtokos parasztság (rendszeres bérmunkára szorultak)'],['nincs föld','agrárproletárok: cselédek, napszámosok, summások, kubikosok']])},
+       terms:[['Agrárproletár','földnélküli mezőgazdasági bérmunkás']]},
+      {h:'Nemzetiségek és szociális intézkedések',html:`<p>A trianoni határok között <b>magyar nemzetállam</b> jött létre; legnagyobb nemzetisége a kb. félmilliós német (sváb) közösség volt, a lakosság 1%-át tették ki a szlovák anyanyelvűek. A háború következményeinek enyhítésére létrejött a <b>Népjóléti Minisztérium</b>, bevezették a kötelező beteg- és balesetbiztosítást, amelyet rokkantsági, öregségi, özvegységi és árvasági ellátás egészített ki. 1928-ban megalakult az <b>Országos Társadalombiztosító Intézet</b>.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Legnagyobb nemzetiség','német (sváb), kb. félmillió fő'],['Szlovákok','a lakosság kb. 1%-a'],['Roma lakosság','kb. 100 ezer fő'],['Társadalombiztosítás','kötelező beteg- és balesetbiztosítás; 1928: Országos Társadalombiztosító Intézet']])},
+       terms:[['Nemzetállam','az államban egyetlen nemzet van többségben, a kisebbségek aránya csekély']]}
+     ],
+     check:[
+      {q:'Melyik réteghez tartozott a Weiss, a Dreher vagy a Kornfeld család a tananyag szerint?',o:['A nagypolgársághoz','Az arisztokráciához','A kispolgársághoz','Az agrárproletárokhoz'],a:0,f:'A nagypolgárság a második leggazdagabb réteg volt, tagjai nem voltak arisztokraták.'},
+      {q:'Mit jelentett az „N+1” szabály?',o:['A lakásban eggyel több szobának kellett lennie, mint ahányan laktak','Egy családban N+1 gyermek volt','Egy hold földre N+1 munkás jutott','Minden diák után egy pengő támogatás járt'],a:0,f:'Az úri középosztály életmódjának része volt, a cselédszobával együtt.'},
+      {q:'Melyik csoportba tartoztak a summások és a kubikosok?',o:['A földnélküli agrárproletárok közé','A gazdagparasztok közé','A szakmunkások közé','Az úri középosztály közé'],a:0,f:'A földnélküli agrárproletárok sokszor nyomorban éltek.'}
+     ],
+     sum:['Torlódott társadalom: arisztokrácia, nagypolgárság, úri középosztály, kispolgárság, parasztság (birtoknagyság szerint), munkásság.','Legnagyobb nemzetiség a kb. félmilliós német (sváb); magyar nemzetállam jött létre.','Szociális intézkedések: Népjóléti Minisztérium, kötelező biztosítás, 1928: Országos Társadalombiztosító Intézet.'],
+     practice:['tars']},
+
+    {id:'l8',t:'Numerus clausus és zsidótörvények',per:'1920–1941',
+     goals:['mi az antiszemitizmus és hogyan jelent meg a korszakban','mit mondott ki a numerus clausus (1920)','miben különbözik az első, a második és a harmadik zsidótörvény'],
+     steps:[
+      {h:'Az antiszemitizmus a Horthy-korszakban',html:`<p>A korszakban erősödött az <b>antiszemitizmus</b>, amely a zsidóságot a többségi társadalomtól elkülönülő nemzeti vagy faji csoportnak tekintette. A korabeli antiszemita felfogás a zsidóságot azonosította a <b>kapitalizmussal</b> és a <b>kommunizmussal</b> (mert sokan részt vettek az 1919-es tanácsköztársaságban). A dualizmus kori asszimilációs politika megváltozott: az első világháború után a beolvadást már veszélyesnek ítélték. Ez a felfogás előítéleteken alapult, nem igazolható tényeken.</p>`,
+       vis:h=>{h.innerHTML=cmp([['Azonosítás a kapitalizmussal','a zsidóság nagy számban jelent meg a gazdasági vállalkozásokban, polgári és értelmiségi pályákon'],['Azonosítás a kommunizmussal','sokan részt vettek az 1919-es tanácsköztársaságban (a korabeli vád)'],['Az asszimiláció elutasítása','a beolvadást már veszélyesnek ítélték']])},
+       terms:[['Antiszemitizmus','a zsidók elleni előítélet és ellenséges megkülönböztetés'],['Asszimiláció','beolvadás a többségi társadalomba']]},
+      {h:'A numerus clausus (1920)',html:`<p>1920-ban, Teleki Pál első kormánya alatt fogadták el a <b>numerus clausus</b> (zárt szám) törvényt (1920. évi XXV. tc.). Az egyetemi hallgatók arányának az egyes népfajok és nemzetiségek országos arányához kellett igazodnia. A gyakorlatban ez a <b>zsidó származású hallgatók</b> kiszorítását jelentette (a végrehajtási utasítás 6%-os arányt állapított meg számukra), a lányokat pedig szintén korlátozott számban vették fel. A törvényt <b>1928-ban módosították</b>: a Bethlen-kormány konszolidációja és a nemzetközi nyomás enyhítette a korlátozást.</p>`+srcBox('A hallgatók aránya lehetőleg érje el az illető népfaj vagy nemzetiség országos arányát.','1920. évi XXV. törvénycikk (rövidítve, átfogalmazva)'),
+       terms:[['Numerus clausus','zárt szám: az egyetemi felvétel korlátozása származási alapon (1920)']]},
+      {h:'A zsidótörvények (1938–1941)',html:`<p>Az <b>első zsidótörvény</b> (1938. évi XV. tc., 1938. május 29.) a kamarai tagok és az értelmiségi munkakörök esetében legfeljebb <b>20%-ban</b> engedte a zsidó vallásúak arányát. A <b>második zsidótörvény</b> (1939. évi IV. tc., 1939. május 5.) már <b>faji (származási) alapon</b> határozta meg, ki számít zsidónak (aki maga, legalább egy szülője vagy két nagyszülője izraelita felekezetű volt), és az arányt <b>6%-ra</b> csökkentette. A <b>harmadik törvény</b> (1941. évi XV. tc.) megtiltotta a zsidók és nem zsidók közötti házasságot. A törvények a radikális jobboldal erősödésének hatására születtek.</p>`,
+       vis:h=>{h.innerHTML=barsHTML(KVOTA,25,false)+'<p class="small muted" style="text-align:center">Legfeljebb megengedett arány (%). A korlátozások különböző területekre vonatkoztak.</p>'},
+       terms:[['Zsidótörvények','1938, 1939, 1941: a zsidók jogait és megélhetését korlátozó törvények'],['Származási elv','a zsidóságot nem vallás, hanem származás alapján határozzák meg (1939-től)']]}
+     ],
+     check:[
+      {q:'Mikor vezették be a numerus clausust?',o:['1920-ban','1938-ban','1927-ben','1931-ben'],a:0,f:'Teleki Pál első kormánya alatt; 1928-ban módosították.'},
+      {q:'Hány százalékos arányt engedett az első zsidótörvény (1938)?',o:['20%','6%','12%','50%'],a:0,f:'A második törvény (1939) az arányt 6%-ra csökkentette.'},
+      {q:'Miben tért el a második zsidótörvény az elsőtől?',o:['Faji (származási) alapon határozta meg, ki zsidó, és az arányt 6%-ra szállította le','Eltörölte a korlátozásokat','Csak az egyetemekre vonatkozott','Csak a vallást vette figyelembe'],a:0,f:'Az első törvény még a vallási hovatartozásra épült.'}
+     ],
+     sum:['1920: numerus clausus (1928-ban módosították); a gyakorlatban a zsidó hallgatókat sújtotta.','1938. évi XV. tc. (I. zsidótörvény): legfeljebb 20%; 1939. évi IV. tc. (II.): származási elv, 6%.','1941. évi XV. tc. (III.): házassági tilalom zsidók és nem zsidók között.'],
+     practice:['szav','forras','ok']},
+
+    {id:'l9',t:'A válság, a jobbratolódás és a revíziós sikerek',per:'1929–1941',
+     goals:['mi okozta Bethlen bukását','kik alkották a radikális jobboldalt','mi volt a győri program','hogyan jutott Magyarország területi nyereséghez 1938–1941 között'],
+     steps:[
+      {h:'A világválság és Bethlen bukása',html:`<p>A <b>világgazdasági válság</b> (1929–1933) a mezőgazdasági országot súlyosan érintette: csökkentek a gabonaárak, nőtt a munkanélküliség és a szegénység. Megerősödött a <b>radikális jobboldal</b> és a kommunista agitáció, újra elterjedt az antiszemitizmus. <b>1931 augusztusában</b> Bethlen István lemondott; utóda <b>Károlyi Gyula</b> (1931–1932) nem tudta kezelni a helyzetet. Horthy <b>1932. október 1-jén</b> <b>Gömbös Gyulát</b> nevezte ki miniszterelnökké.</p>`,
+       vis:h=>{h.innerHTML=flow(['1929: világgazdasági válság','1931. augusztus: Bethlen lemond','1931–32: Károlyi Gyula','1932. október 1.: Gömbös Gyula'])+barsHTML(MINISZT,12,false)+'<p class="small muted" style="text-align:center">Miniszterelnökök hivatali ideje (év, kb.)</p>'},
+       terms:[['Világgazdasági válság','1929-től a termelés és a kereskedelem összeomlása, tömeges munkanélküliség']]},
+      {h:'A radikális jobboldal',html:`<p>A válság nyomán a belpolitika <b>jobbra tolódott</b>. A munkások érdekeit az MSZDP képviselte, a parasztságét a <b>Független Kisgazdapárt</b> (1930). A radikális jobboldal vezetője <b>Gömbös Gyula</b> volt (Fajvédő Párt); mellette a német mintára szerveződő <b>nyilasok</b> (jelképük a zöld nyilaskereszt) vették át a náci program elemeit, rohamosztagot szerveztek, és a válság megoldását a zsidók vagyonának elvételétől és szétosztásától ígérték. Legismertebb vezetőjük <b>Szálasi Ferenc</b> volt, ideológiájuk a <b>hungarizmus</b> (nacionalista, szocialista, keresztény és antiszemita nézetek keveréke).</p>`,
+       vis:h=>{h.innerHTML=cmp([['Gömbös Gyula','a Fajvédő Párt vezetője, 1932–1936 miniszterelnök'],['Nyilasok','német mintára szerveződő nemzetiszocialista mozgalmak; zöld nyilaskereszt'],['Szálasi Ferenc','a legismertebb nyilas vezető; hungarizmus'],['Ígéret','a zsidók vagyonának elvétele és szétosztása']])},
+       terms:[['Nyilasok','magyar nemzetiszocialista mozgalmak (nyilaskeresztesek)'],['Hungarizmus','Szálasi Ferenc ideológiája']]},
+      {h:'Darányi, Imrédy, Teleki',html:`<p>A kormánypárton belül két irány vetélkedett: az egyik <b>engedni</b> akart a radikális jobboldalnak, a másik <b>visszaszorítani</b>. <b>Darányi Kálmán</b> (1936–1938) <b>1938. március 5-én</b> Győrben meghirdette a <b>győri programot</b>: egymilliárd pengőt szántak a hadsereg fejlesztésére. <b>Imrédy Béla</b> (1938–1939) idején fogadták el az első zsidótörvényt; Imrédy lemondott, mert kiderült, hogy távolabbi felmenői között zsidó származású is volt. <b>Teleki Pál</b> (1939–1941) idején jött a második zsidótörvény; Teleki a nyilasokkal szemben is fellépett.</p>`,
+       vis:h=>{h.innerHTML=tline([['1936. október','Gömbös halála után Darányi Kálmán lesz a miniszterelnök.'],['1938. március 5.','Győri program: egymilliárd pengő a hadsereg fejlesztésére.',1],['1938. május','Imrédy Béla miniszterelnök; az első zsidótörvény (május 29.).'],['1939','Teleki Pál miniszterelnök; a második zsidótörvény (május 5.).']])},
+       terms:[['Győri program','1938. március 5.: egymilliárd pengős fegyverkezési program']]},
+      {h:'A revíziós sikerek',html:`<p>A Harmadik Birodalom megerősödése (1938. március 12-én az <b>Anschluss</b>) új helyzetet teremtett. Az <b>első bécsi döntéssel</b> (1938. november 2.), amelyet Németország és Olaszország hozott meg, Magyarország visszakapta a <b>Felvidék és Kárpátalja déli, döntően magyarlakta részét</b>. 1939 márciusában magyar csapatok vonultak be <b>Kárpátaljára</b>, 1940. augusztus 30-án a <b>második bécsi döntés</b> Észak-Erdélyt juttatta Magyarországnak, 1941 áprilisában pedig a magyar hadsereg a Délvidék egy részét szállta meg. A revíziós sikerek együtt jártak a Németországhoz fűződő függés erősödésével.</p>`,
+       vis:h=>{h.innerHTML=tline([['1938. november 2.','Első bécsi döntés: a Felvidék déli sávja és Kárpátalja déli része.',1],['1939. március','Magyar csapatok bevonulnak Kárpátaljára.'],['1940. augusztus 30.','Második bécsi döntés: Észak-Erdély.',1],['1941. április','A magyar hadsereg bevonul a Délvidékre.']])},
+       terms:[['Bécsi döntés','német–olasz döntőbíráskodás a magyar–csehszlovák (1938), illetve magyar–román (1940) határvitában'],['Anschluss','Ausztria Németországhoz csatolása (1938. március 12.)']]}
+     ],
+     check:[
+      {q:'Mikor mondott le Bethlen István a miniszterelnökségről?',o:['1931 augusztusában','1927 januárjában','1932 októberében','1938 márciusában'],a:0,f:'A világgazdasági válság idején mondott le; utóda Károlyi Gyula lett.'},
+      {q:'Mit hirdetett meg a győri program (1938. március 5.)?',o:['Egymilliárd pengős fegyverkezési programot','A földreform kiterjesztését','A pengő bevezetését','A zsidótörvények eltörlését'],a:0,f:'A programot Darányi Kálmán miniszterelnök hirdette meg Győrben.'},
+      {q:'Mit juttatott Magyarországnak az első bécsi döntés (1938. november 2.)?',o:['A Felvidék és Kárpátalja déli, magyarlakta részét','Észak-Erdélyt','A Délvidéket','Burgenlandot'],a:0,f:'A döntést Németország és Olaszország hozta meg Bécsben.'}
+     ],
+     sum:['1931. augusztus: Bethlen lemond; 1932. október 1.: Gömbös Gyula miniszterelnök (1936-ig).','A radikális jobboldal: Gömbös (Fajvédő Párt), nyilasok (Szálasi, hungarizmus).','1938. március 5.: győri program; 1938. november 2.: első bécsi döntés; 1940. augusztus 30.: második bécsi döntés.'],
+     practice:['ok','ido','kicsoda']}
+  ];
+
+  /* ---------- gyakorló pályák: adatok ---------- */
+  const WHO=[
+    ['Államfő 1920 és 1944 között, kormányzói címmel.',0,'Horthy Miklós.'],
+    ['A Nemzeti Hadsereg fővezéreként 1919. november 16-án bevonult Budapestre.',0,'Horthy Miklós.'],
+    ['Miniszterelnök 1921 és 1931 között.',1,'Bethlen István.'],
+    ['Az Egységes Párt megszervezője.',1,'Bethlen István 1922-ben egyesítette a Kisgazdapártot és a KNEP-et.'],
+    ['Rómában aláírta az 1927-es barátsági szerződést Mussolinival.',1,'Bethlen István.'],
+    ['A szociáldemokraták vezetője, a Bethlennel kötött 1921-es paktum másik fele.',2,'Peyer Károly.'],
+    ['Vallás- és közoktatásügyi miniszter 1922 és 1931 között.',3,'Klebelsberg Kunó.'],
+    ['Nevéhez fűződik a „kultúrfölény” gondolata és a népiskolai program.',3,'Klebelsberg Kunó.'],
+    ['A collegium hungaricumok (Bécs, Berlin, Róma) megalapítása fűződik hozzá.',3,'Klebelsberg Kunó.'],
+    ['A Fajvédő Párt vezetője, 1932-től haláláig miniszterelnök.',4,'Gömbös Gyula.'],
+    ['Bethlen korábbi bírálója, akit Horthy 1932. október 1-jén nevezett ki miniszterelnökké.',4,'Gömbös Gyula.']
+  ].map(x=>({q:'Kiről szól a leírás: „'+x[0]+'”?',a:x[1],f:x[2]}));
+
+  const IDO=[
+    {t:'Horthy Miklós bevonul Budapestre',y:'1919. november 16.',ry:'1919',v:1919.87},
+    {t:'Aláírják a trianoni békeszerződést',y:'1920. június 4.',ry:'1920',v:1920.42},
+    {t:'Bethlen István lesz a miniszterelnök',y:'1921. április 14.',ry:'1921',v:1921.28},
+    {t:'Magyarországot felveszik a Népszövetségbe',y:'1922. szeptember 18.',ry:'1922',v:1922.72},
+    {t:'Népszövetségi kölcsön, a Magyar Nemzeti Bank megalakulása',y:'1924',ry:'1924',v:1924.5},
+    {t:'Bevezetik a pengőt',y:'1927. január 1.',ry:'1927',v:1927.0},
+    {t:'Bethlen lemond, Károlyi Gyula a miniszterelnök',y:'1931. augusztus',ry:'1931',v:1931.65},
+    {t:'Az első zsidótörvény',y:'1938. május 29.',ry:'1938',v:1938.41}
+  ];
+
+  const SZAVQ=[
+    {q:'A 245 országgyűlési mandátumból 199 nyílt szavazású körzetben dőlt el. Hány mandátum jutott titkos szavazású körzetre?',o:['46','54','36','199'],a:0,f:'245 − 199 = 46 mandátum.'},
+    {q:'A mandátumok körülbelül hány százaléka dőlt el nyílt szavazású körzetben (199 a 245-ből)?',o:['Kb. 81%','Kb. 60%','Kb. 50%','Kb. 95%'],a:0,f:'199 ÷ 245 ≈ 0,81, vagyis kb. négyötöd.'},
+    {q:'Körülbelül hányszor több volt a nyílt szavazású körzet, mint a titkos szavazású (199 és 46)?',o:['Kb. 4-szer','Kb. 2-szer','Kb. 8-szor','Kb. 12-szer'],a:0,f:'199 ÷ 46 ≈ 4,3.'},
+    {q:'Hány százalékponttal csökkent a megengedett arány az első (1938, 20%) és a második zsidótörvény (1939, 6%) között?',o:['14','26','6','20'],a:0,f:'20 − 6 = 14 százalékpont.'},
+    {q:'Az 1939-es arány (6%) az 1938-as (20%) hány százaléka?',o:['30%','14%','70%','3%'],a:0,f:'6 ÷ 20 = 0,3, vagyis 30%.'},
+    {q:'Egy kamara 500 tagot számlál. Legfeljebb hány tag lehetett zsidónak minősülő az 1938-as, 20%-os korlát szerint?',o:['100','20','50','250'],a:0,f:'500 × 0,20 = 100 fő.'},
+    {q:'Körülbelül hányszor hosszabb ideig volt miniszterelnök Bethlen (kb. 10,4 év), mint Károlyi Gyula (kb. 1,1 év)?',o:['Kb. 9-szer','Kb. 2-szer','Kb. 4-szer','Kb. 15-ször'],a:0,f:'10,4 ÷ 1,1 ≈ 9,5.'},
+    {q:'Körülbelül hány évvel volt hosszabb Bethlen miniszterelnöksége (kb. 10,4 év) Gömbösénél (kb. 4,0 év)?',o:['Kb. 6 évvel','Kb. 3 évvel','Kb. 9 évvel','Kb. 14 évvel'],a:0,f:'10,4 − 4,0 = 6,4 év.'},
+    {q:'1927. január 1-jén 1 pengő 12 500 koronával volt egyenértékű. Hány koronát ért 8 pengő?',o:['100 000','25 000','62 500','12 508'],a:0,f:'8 × 12 500 = 100 000 korona.'}
+  ];
+
+  const PAKTUM_ITEMS=[
+    ['Nem szerveznek tömegsztrájkokat.',0,'A szociáldemokraták vállalták.'],
+    ['Nem kifogásolják az államformát.',0,'A szociáldemokraták vállalták.'],
+    ['Nézeteiket csak a munkásság körében hirdetik.',0,'A szociáldemokraták vállalták.'],
+    ['Nem lépnek fel a kormány külpolitikája ellen.',0,'A szociáldemokraták vállalták.'],
+    ['Nem akadályozza a párt működését.',1,'A kormány vállalta.'],
+    ['Megszünteti az üldözést.',1,'A kormány vállalta.'],
+    ['Szabadon engedi a politikai foglyokat.',1,'A kormány vállalta.']
+  ].map(x=>({q:'Ki vállalta a Bethlen–Peyer-paktumban (1921): „'+x[0]+'”?',a:x[1],f:x[2]}));
+
+  const HAR=[
+    {n:'Bethlen–Peyer-paktum',c:0,f:'1921: a kormány és a szociáldemokraták megegyezése.'},
+    {n:'Egységes Párt',c:0,f:'1922: az új kormánypárt.'},
+    {n:'Nyílt szavazás vidéken',c:0,f:'A titkos szavazás csak Budapesten és a nagyobb városokban maradt.'},
+    {n:'Felsőház helyreállítása',c:0,f:'1927-től újra kétkamarás az országgyűlés.'},
+    {n:'Népszövetségi kölcsön',c:1,f:'1924: nettó 250 millió aranykorona.'},
+    {n:'Magyar Nemzeti Bank',c:1,f:'1924: független jegybank.'},
+    {n:'Pengő bevezetése',c:1,f:'1927. január 1.'},
+    {n:'Adóemelések',c:1,f:'Az adóemelések is hozzájárultak az államháztartás stabilizálásához.'},
+    {n:'Népiskolai program',c:2,f:'Klebelsberg 1926-os népiskolai törvénye és iskolaépítési programja.'},
+    {n:'Collegium Hungaricumok',c:2,f:'Bécs, Berlin, Róma.'},
+    {n:'Ösztöndíjrendszer',c:2,f:'Külföldi tanulmányutak támogatása.'},
+    {n:'Levente-mozgalom',c:2,f:'A 12–21 éves fiúk rendszeres testedzése.'}
+  ];
+  const HARQ=[
+    {q:'Melyik intézkedés garantálta, hogy a kormány nem finanszíroz pénznyomtatással?',o:['A független Magyar Nemzeti Bank létrehozása','A felsőház helyreállítása','A Vitézi Rend alapítása','A numerus clausus módosítása'],a:0,f:'A független jegybank megállította a korona elértéktelenedését.'},
+    {q:'Mi volt a vidéki nyílt szavazás következménye?',o:['A kormánypárt győzelme, az ellenzék háttérbe szorulása','Az ellenzék megerősödése','A választójog kiterjesztése','A kormányzó lemondása'],a:0,f:'Európában ekkor már alig volt példa nyílt szavazásra.'},
+    {q:'Melyik intézmények szolgálták a magyar kultúra külföldi megismertetését és az ösztöndíjakat?',o:['A Collegium Hungaricumok','A kisantant követségei','A levente-egyesületek','A Vitézi Rend'],a:0,f:'Bécsben, Berlinben és Rómában működtek.'}
+  ];
+
+  const PROBLEMS=[
+    ['A királykérdés (IV. Károly visszatérési kísérletei)'],['A szociáldemokrata ellenzék kiszámíthatatlansága'],['Stabil kormánypárt hiánya'],['Nemzetközi elszigeteltség'],['Hiperinfláció'],['Államháztartási hiány'],['Független jegybank hiánya'],['A korona elértéktelenedése, hiányzó stabil pénz'],['Egykamarás országgyűlés (felsőház hiánya)'],['A falusi gyerekek iskoláztatásának hiányosságai'],['Szövetséges hiánya a revízióhoz']
+  ];
+  const STEPS=[
+    {d:'1921. november',t:'Trónfosztás',x:'IV. Károly két kísérlete után a nemzetgyűlés kimondja a Habsburg-ház trónfosztását. A királykérdés lezárult.',off:[0]},
+    {d:'1921. december',t:'Bethlen–Peyer-paktum',x:'A szociáldemokraták korlátok között működhetnek; lemondanak a tömegsztrájkokról és az államforma támadásáról.',off:[1]},
+    {d:'1922 elején',t:'Egységes Párt',x:'Bethlen egyesíti a Kisgazdapártot és a KNEP-et: stabil kormánytöbbség jön létre.',off:[2]},
+    {d:'1922. szeptember 18.',t:'A Népszövetség tagja',x:'Magyarországot egyhangú döntéssel felveszik a Népszövetségbe: vége a nemzetközi elszigeteltségnek.',off:[3]},
+    {d:'1924',t:'Népszövetségi kölcsön és jegybank',x:'Nettó 250 millió aranykorona kölcsön, adóemelések, független Magyar Nemzeti Bank: megfékezik az inflációt, rendeződik az államháztartás.',off:[4,5,6]},
+    {d:'1926',t:'Népiskolai törvény',x:'Klebelsberg népiskolai programja: új iskolák és tantermek a falvakban és a tanyákon.',off:[9]},
+    {d:'1927. január 1.',t:'A pengő bevezetése',x:'Az új, aranyalapú pénz felváltja a koronát (1 pengő = 12 500 korona).',off:[7]},
+    {d:'1927',t:'A felsőház helyreállítása',x:'Újra kétkamarás az országgyűlés.',off:[8]},
+    {d:'1927. április 5.',t:'Olasz–magyar barátsági szerződés',x:'Bethlen és Mussolini szerződést ír alá Rómában; Olaszország támogatja a magyar revíziót.',off:[10]}
+  ];
+  const SIMQ=[
+    {q:'Mi zárta le 1921 novemberében a királykérdést?',o:['A nemzetgyűlés kimondta a Habsburg-ház trónfosztását','IV. Károlyt megkoronázták','Horthy lett a király','Köztársaságot hirdettek'],a:0,f:'1921. évi XLVII. tc.: IV. Károly uralkodói jogai megszűntek.'},
+    {q:'Melyik lépés fékezte meg az inflációt és rendezte az államháztartást?',o:['A népszövetségi kölcsön és a független jegybank (1924)','A pengő bevezetése 1927-ben','A felsőház helyreállítása','A győri program'],a:0,f:'A kölcsön és az adóemelések stabilizálták az államháztartást, a jegybank pedig garancia volt a pénznyomtatás ellen.'},
+    {q:'Mikor került forgalomba a pengő?',o:['1927. január 1-jén','1922. szeptember 18-án','1924-ben','1931 augusztusában'],a:0,f:'1 pengő 12 500 korona volt.'},
+    {q:'Miért volt fontos az 1922-es felvétel a Népszövetségbe?',o:['Megnyitotta az utat a nemzetközi kölcsön felé és véget vetett az elszigeteltségnek','Eltörölte a trianoni határokat','Visszaállította a Habsburg-házat','Megszüntette a jóvátételt'],a:0,f:'A kölcsönt a Népszövetség közvetítésével kapta az ország.'},
+    {q:'Mi változott a törvényhozásban 1927-től?',o:['Újra kétkamarás lett az országgyűlés','Megszűnt az országgyűlés','A kormányzó vette át a törvényhozást','Általános és titkos választójog lépett életbe'],a:0,f:'Helyreállították a felsőházat.'},
+    {q:'Melyik ország támogatta a magyar revíziót az 1927-es szerződéssel?',o:['Olaszország','Csehszlovákia','Románia','Jugoszlávia'],a:0,f:'Mussolini Olaszországa; mindkét ország követelésekkel lépett fel Jugoszláviával szemben.'}
+  ];
+
+  const TARS=[
+    ['Néhány száz család, ezer hold feletti birtokok, fővárosi paloták.',0,'Az arisztokrácia.'],
+    ['Rangon aluli házasságot ritkán kötöttek, saját klubjaik voltak.',0,'Az arisztokrácia.'],
+    ['A Weiss, Hatvany-Deutsch, Dreher, Kornfeld és Richter család.',1,'A nagypolgárság példái.'],
+    ['A második leggazdagabb réteg: gazdasági vezető szerep, de nem arisztokraták.',1,'A nagypolgárság.'],
+    ['Magasabb rangú hivatalnokok, katonatisztek, orvosok, mérnökök, tanárok.',2,'Az úri (keresztény) középosztály.'],
+    ['Az „N+1” szabály: eggyel több szoba, mint ahányan laktak, cselédszobával.',2,'Az úri középosztály életmódja.'],
+    ['Kisiparosok, kiskereskedők, postások, rendőrök, kalauzok; havi kb. 200 pengő.',3,'A kispolgárság.'],
+    ['Tisztes szegénységben éltek városi bérlakásokban, garzonokban.',3,'A kispolgárság.'],
+    ['Birtoknagyság szerint rétegződött: 50–200 hold, 10–50 hold, 1–10 hold.',4,'A parasztság.'],
+    ['Cselédek, napszámosok, summások, kubikosok: földnélküli agrárproletárok.',4,'A parasztság legszegényebb rétege.'],
+    ['Szakmunkások jó bérrel, betanított munkások alacsony bérrel; ágybérlet, munkásszálló.',4,'A munkásság.']
+  ].map(x=>({q:'Melyik társadalmi réteghez tartozik a leírás: „'+x[0]+'”?',a:x[1],f:x[2]}));
+
+  const KULP=[
+    ['Csehszlovákia, Románia és a Szerb–Horvát–Szlovén Királyság szövetsége.',0,'A kisantant, 1920–1921.'],
+    ['A magyar revízió és a Habsburg-restauráció ellen jött létre.',0,'A kisantant.'],
+    ['Magyarországot 1922. szeptember 18-án vették fel.',1,'A Népszövetség.'],
+    ['Főbiztosa ellenőrizte a kölcsön felhasználását.',1,'A Népszövetség.'],
+    ['1927. április 5-én írták alá Rómában.',2,'Az olasz–magyar barátsági szerződés.'],
+    ['Mussolini és Bethlen között jött létre; Olaszország támogatta a magyar revíziót.',2,'Az olasz–magyar barátsági szerződés.'],
+    ['1921. december 14–16-án Sopron és nyolc község szavazott.',3,'A soproni népszavazás.'],
+    ['Ezért kapta Sopron a „civitas fidelissima” (leghűségesebb város) nevet.',3,'A soproni népszavazás.'],
+    ['A trianoni határok módosítása; típusai: etnikai, optimális, teljes, Dunai Konföderáció.',4,'A revízió fogalma.'],
+    ['Bethlen a békés útját szorgalmazta.',4,'A revízió, békés eszközökkel.']
+  ].map(x=>({q:'Melyik fogalomról szól a leírás: „'+x[0]+'”?',a:x[1],f:x[2]}));
+
+  const OKQ=[
+    {q:'Miért ellenezte az antant és a kisantant IV. Károly visszatérését?',o:['A Habsburg-restaurációtól, a Habsburg-birodalom újjáélesztésétől tartottak','Mert Károly nem volt katolikus','Mert Magyarország köztársaság akart lenni','Mert Horthy lemondott a kormányzóságról'],a:0,f:'Az antant és a környező országok katonai beavatkozással fenyegetőztek.'},
+    {q:'Miért volt szükség 1924-ben népszövetségi kölcsönre?',o:['A háború utáni infláció és az államháztartási hiány megfékezésére','A fegyverkezés finanszírozására','A földreform kártalanításaira','A pengő nyomdai költségeire'],a:0,f:'A kölcsön és az adóemelések stabilizálták az államháztartást.'},
+    {q:'Mi volt a független jegybank szerepe?',o:['Garancia arra, hogy a kormány nem finanszíroz fedezet nélküli pénznyomtatással','A kormányzó irányította a pénzkibocsátást','Megszüntette a jóvátételt','Átvette a kölcsön fedezetét'],a:0,f:'Így megállt a korona elértéktelenedése.'},
+    {q:'Mit eredményezett a vidéki nyílt szavazás?',o:['A kormánypárt győzelmét és az ellenzék háttérbe szorulását','A szociáldemokraták győzelmét','A választójog kiterjesztését a nőkre','A titkos szavazás bevezetését'],a:0,f:'Biztosította a kormánypárt győzelmét a választásokon.'},
+    {q:'Miért nem oldotta meg a szegényparasztság helyzetét az 1920-as földreform?',o:['Korlátozott földosztás volt, a nagybirtokrendszer fennmaradt','Nem osztottak földet senkinek','Csak a nagybirtokosok kaptak földet','A földeket Ausztriának adták'],a:0,f:'A szegényebbek a városokba vándoroltak.'},
+    {q:'Miért támogatta Olaszország a magyar revíziót?',o:['Mindkét ország területi követelésekkel lépett fel Jugoszláviával szemben','Mert Magyarország Olaszországhoz csatlakozott','Mert Olaszország a Habsburgokat akarta visszahozni','Mert Magyarország megszerezte Dél-Tirolt'],a:0,f:'Ezt rögzítette az 1927-es barátsági szerződés.'},
+    {q:'Miért módosították 1928-ban a numerus clausust?',o:['A konszolidáció enyhítette az antiszemitizmust, és nemzetközi nyomás is volt','Mert az egyetemek bezártak','Mert a zsidótörvények hatályba léptek','Mert Horthy lemondott'],a:0,f:'A módosítás a Bethlen-kormány idején történt.'},
+    {q:'Mi volt a világgazdasági válság politikai hatása Magyarországon?',o:['Megerősödött a radikális jobboldal, Bethlen lemondott','Megszűnt az Egységes Párt','A szociáldemokraták átvették a hatalmat','Visszatért IV. Károly'],a:0,f:'1932-ben Gömbös Gyula lett a miniszterelnök.'},
+    {q:'Mit ígértek a nyilasok a gazdasági válság megoldására?',o:['A zsidók vagyonának elvételét és szétosztását','A pengő leértékelését','A felsőház megszüntetését','A népszövetségi kölcsön visszafizetését'],a:0,f:'Programjuk antiszemita volt, a német nemzetiszocializmus mintáját követték.'}
+  ];
+
+  const SRCQ=[
+    {src:['IV. Károly király uralkodói jogai megszűntek.','1921. évi XLVII. törvénycikk, 1. §'],q:'Mit mondott ki a törvény?',o:['Megszűntek IV. Károly uralkodói jogai (trónfosztás)','IV. Károlyt visszavezették a trónra','Horthy lemondott a kormányzóságról','A királyságot köztársaságra cserélték'],a:0,f:'A nemzetgyűlés 1921 novemberében szüntette meg a Habsburg-ház uralkodói jogait.'},
+    {src:['IV. Károly király uralkodói jogai megszűntek.','1921. évi XLVII. törvénycikk, 1. §'],q:'Melyik eseménysorozat után született a törvény?',o:['IV. Károly két visszatérési kísérlete után (1921)','Az őszirózsás forradalom után','A trianoni béke aláírása után','A pengő bevezetése után'],a:0,f:'A második kísérletet Budaörsnél fegyverrel állították meg.'},
+    {src:['A magyarság művelődési fölényét a környező keleteurópai népekkel szemben meg kell őrizni.','Klebelsberg Kunó 1926-os gondolatmenete nyomán (átfogalmazva)'],q:'Melyik fogalom foglalja össze Klebelsberg kultúrpolitikájának alapgondolatát?',o:['Kultúrfölény','Teljesítési politika','Nyílt szavazás','Békés revízió'],a:0,f:'A „kultúrfölény” a trianoni veszteségre adott kulturális válasz.'},
+    {src:['A magyarság művelődési fölényét a környező keleteurópai népekkel szemben meg kell őrizni.','Klebelsberg Kunó 1926-os gondolatmenete nyomán (átfogalmazva)'],q:'Melyik intézkedés illeszkedik ehhez a gondolathoz?',o:['A népiskolai program és a Collegium Hungaricumok','A numerus clausus bevezetése','A győri program','A felsőház helyreállítása'],a:0,f:'Iskolaépítés, egyetemek megtartása és külföldi magyar intézetek.'},
+    {src:['A hallgatók aránya lehetőleg érje el az illető népfaj vagy nemzetiség országos arányát.','1920. évi XXV. törvénycikk (rövidítve, átfogalmazva)'],q:'Melyik kifejezést használta a törvény a zsidók említése helyett?',o:['Népfaj és nemzetiség','Felekezet és vallás','Foglalkozás és vagyon','Lakóhely és életkor'],a:0,f:'A törvény nem nevezte meg a zsidókat, a gyakorlatban mégis őket sújtotta.'},
+    {src:['A hallgatók aránya lehetőleg érje el az illető népfaj vagy nemzetiség országos arányát.','1920. évi XXV. törvénycikk (rövidítve, átfogalmazva)'],q:'Mi lett a törvény gyakorlati következménye?',o:['A zsidó származású hallgatók felvételét korlátozták','Minden felekezet több helyet kapott','Az egyetemek ingyenessé váltak','A nők kizárólagos felvételt nyertek'],a:0,f:'A végrehajtási utasítás 6%-os arányt állapított meg a zsidók számára; 1928-ban módosították.'},
+    {src:['Az ügyvédi, mérnöki és orvosi kamarák tagjai közül a zsidónak minősülők száma nem haladhatja meg az összes tag húsz százalékát.','1938. évi XV. törvénycikk, 7. § (átfogalmazva)'],q:'Melyik törvényről van szó?',o:['Az első zsidótörvényről','A második zsidótörvényről','A numerus claususról','A népiskolai törvényről'],a:0,f:'Az 1938. évi XV. tc. május 29-én lépett hatályba.'},
+    {src:['Az ügyvédi, mérnöki és orvosi kamarák tagjai közül a zsidónak minősülők száma nem haladhatja meg az összes tag húsz százalékát.','1938. évi XV. törvénycikk, 7. § (átfogalmazva)'],q:'Hogyan változott ez az arány a második zsidótörvényben (1939)?',o:['6%-ra csökkent','50%-ra nőtt','Nem változott','Megszűnt'],a:0,f:'A második törvény faji (származási) alapon határozta meg, ki számít zsidónak.'},
+    {src:['A Magyar Királyság és az Olasz Királyság között állandó béke és örökös barátság fog fennállani.','Az 1927. április 5-i olasz–magyar barátsági szerződés 1. cikke'],q:'Kik írták alá a szerződést Rómában?',o:['Bethlen István és Mussolini','Horthy Miklós és III. Viktor Emánuel','Gömbös Gyula és Hitler','Teleki Pál és Mussolini'],a:0,f:'A szerződés Olaszországot a magyar revízió támogatójává tette.'},
+    {src:['A Magyar Királyság és az Olasz Királyság között állandó béke és örökös barátság fog fennállani.','Az 1927. április 5-i olasz–magyar barátsági szerződés 1. cikke'],q:'Mit szolgált a szerződés a magyar külpolitika számára?',o:['Kitörést az elszigeteltségből, támogatót a revízióhoz','Trianon elismerését','A kisantant megerősítését','A Népszövetségből való kilépést'],a:0,f:'Olaszország mellett Magyarország nemzetközi mozgástere nőtt.'}
+  ];
+
+  const TERMS=[
+    ['Ellenforradalmi rendszer','Az 1919-es tanácsköztársaság és az 1918–1919-es forradalmak elutasítására épülő rendszer (1919/1920-tól).'],
+    ['Fehérterror','Az ellenforradalmi különítmények erőszakos fellépése 1919–1920-ban.'],
+    ['Nemzeti Hadsereg','Horthy Miklós vezette fegyveres erő; 1919. november 16-án bevonult Budapestre.'],
+    ['Kormányzó','A király helyettese, államfő 1920–1944 között: Horthy Miklós.'],
+    ['Király nélküli királyság','Az államforma királyság, de a trónon nem ül uralkodó.'],
+    ['Trianon','1920. június 4.: békeszerződés; az ország területének kb. kétharmada elveszett.'],
+    ['Revízió','A trianoni béke, a határok módosítása; típusai: etnikai, optimális, teljes, Dunai Konföderáció.'],
+    ['Kisantant','Csehszlovákia, Románia és a Szerb–Horvát–Szlovén Királyság szövetsége a revízió ellen.'],
+    ['Legitimisták','IV. Károly és a Habsburg-ház törvényes jogát hirdető irányzat.'],
+    ['Szabad királyválasztók','Szerintük a nemzetgyűlésnek kell királyt választania.'],
+    ['Trónfosztás','1921. novemberi törvény: a Habsburg-ház uralkodói jogai megszűntek.'],
+    ['Bethlen–Peyer-paktum','1921: a kormány és a szociáldemokraták megegyezése.'],
+    ['Egységes Párt','Bethlen kormánypártja 1922-től (Kisgazdapárt + KNEP).'],
+    ['Nyílt szavazás','Vidéken a választók nyíltan szavaztak; a titkos szavazás csak Budapesten és a nagyobb városokban volt.'],
+    ['Felsőház','1927-től ismét kétkamarás országgyűlés: képviselőház és felsőház.'],
+    ['Népszövetség','Nemzetközi szervezet; Magyarországot 1922. szeptember 18-án vették fel.'],
+    ['Népszövetségi kölcsön','1924: nettó 250 millió aranykorona hitel, főbiztosi ellenőrzéssel.'],
+    ['Magyar Nemzeti Bank','1924-ben alapított, a kormánytól független jegybank.'],
+    ['Pengő','1927. január 1-jétől a magyar pénz (1 pengő = 12 500 korona); váltópénze a fillér.'],
+    ['Kultúrfölény','Klebelsberg Kunó elve: kulturális teljesítménnyel kell megmutatni a magyarság fölényét.'],
+    ['Collegium Hungaricum','Külföldi magyar kulturális intézet és kollégium (Bécs, Berlin, Róma).'],
+    ['Numerus clausus','Zárt szám: az egyetemi felvétel korlátozása (1920), gyakorlatban a zsidó hallgatókat sújtotta.'],
+    ['Úri középosztály','Hivatalnokok, tisztek, értelmiségiek „keresztény” rétege (N+1 szabály, cselédszoba).'],
+    ['Torlódott társadalom','Az agrár- és a polgári társadalmi rétegek egymás mellett élnek, a polgárosodás felemás.'],
+    ['Nyilasok','Magyar nemzetiszocialista mozgalmak; vezetőjük Szálasi Ferenc, ideológiájuk a hungarizmus.'],
+    ['Győri program','1938. március 5.: egymilliárd pengős fegyverkezési program (Darányi Kálmán).'],
+    ['Zsidótörvények','1938. évi XV. (20%), 1939. évi IV. (6%, származási elv), 1941. évi XV. tc. (házassági tilalom).'],
+    ['Első bécsi döntés','1938. november 2.: a Felvidék és Kárpátalja déli, magyarlakta része visszakerült Magyarországhoz.']
+  ];
+
+  const POOL=[].concat(LESSONS.map(l=>l.check)).reduce((a,b)=>a.concat(b),[]).concat(SZAVQ,HARQ,SIMQ,OKQ);
+
+  /* ---------- pályák ---------- */
+  function runCards(items,options,fact,L){
+    play($('#game'),items,{options:options},()=>finish(L,fact));
+  }
+
+  function railHTML(items){
+    const A=1918.5,B=1939;const pos=y=>(y-A)/(B-A)*100;let h='<div class="rail" style="height:120px" aria-hidden="true">';
+    items.forEach((it,k)=>{const d=(k%3)*18;h+='<div class="pt rp" style="left:'+pos(it.v)+'%"><i></i><b style="height:'+(d+10)+'px"></b><span>'+it.ry+'</span></div>'});
+    return h+'</div><p class="small muted" style="text-align:center">Léptékhelyes idővonal, 1919 – 1938</p>';
+  }
+  function runIdo(L){
+    const game=$('#game'), N=IDO.length;
+    let pool=shuffle(IDO.map((x,i)=>i)), slots=IDO.map(()=>null), sel=null, locked=IDO.map(()=>false), attempts=0;
+    function draw(){
+      game.innerHTML='<p class="muted">Koppints egy kártyára, majd arra a helyre, ahova szerinted tartozik. Egy kitöltött helyre koppintva visszaveheted a kártyát.</p>'+
+        '<div class="pool" id="pool"></div><div class="slots" id="slots"></div><div class="row"><button class="btn primary" type="button" id="chk">Ellenőrzés</button></div><div id="msg" aria-live="polite"></div>';
+      const p=$('#pool');
+      pool.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=IDO[i].t;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!pool.length)p.innerHTML='<span class="muted">Minden kártya a helyén van.</span>';
+      const s=$('#slots');
+      slots.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(v!==null?' full':'')+(locked[k]?' ok':'');
+        b.setAttribute('aria-label',(k+1)+'. hely'+(v!==null?': '+IDO[v].t:', üres'));
+        b.innerHTML=v!==null?'<span>'+IDO[v].t+'</span>'+(locked[k]?'<span class="yr">'+IDO[v].y+'</span>':''):'';
+        b.addEventListener('click',()=>{
+          if(locked[k])return;
+          if(v!==null){pool.push(v);slots[k]=null;draw();return}
+          if(sel!==null){slots[k]=sel;pool=pool.filter(x=>x!==sel);sel=null;draw()}
+        });s.appendChild(b)});
+      $('#chk').disabled=slots.some(v=>v===null);
+      $('#chk').addEventListener('click',check);
+    }
+    function check(){
+      attempts++;let wrong=0;
+      slots.forEach((v,k)=>{if(v===k)locked[k]=true;else wrong++});
+      if(wrong===0){
+        G.total=N-1;G.ok=Math.max(0,N-attempts);G.xp=Math.max(20,50-(attempts-1)*10);
+        game.innerHTML='<div class="verdict ok">Helyes sorrend! '+(attempts===1?'Elsőre sikerült.':attempts+'. próbálkozásra sikerült.')+'</div>'+
+          '<div class="slots">'+IDO.map(x=>'<div class="slot full ok"><span>'+x.t+'</span><span class="yr">'+x.y+'</span></div>').join('')+'</div>'+railHTML(IDO)+
+          '<div class="row"><button class="btn primary" type="button" id="done">Tovább</button></div>';
+        $('#done').addEventListener('click',()=>finish(L,'1919. november 16.: Horthy bevonul Budapestre → 1920. június 4.: trianoni béke → 1921. április 14.: Bethlen miniszterelnök → 1922. szeptember 18.: Népszövetség → 1924: népszövetségi kölcsön, Magyar Nemzeti Bank → 1927. január 1.: pengő → 1931. augusztus: Bethlen lemond → 1938. május 29.: első zsidótörvény.'));
+      }else{
+        slots.forEach((v,k)=>{if(!locked[k]&&v!==null){pool.push(v);slots[k]=null}});
+        draw();
+        $('#msg').innerHTML='<div class="verdict bad">'+(N-wrong)+' kártya a helyén van, '+wrong+' nem. A jó helyen lévők rögzültek, a többit rakd újra.</div>';
+      }
+    }
+    draw();
+  }
+
+  /* diagramok: oszlopok + számolós kérdések */
+  function runChart(L,cfg){
+    const game=$('#game');let cur=0;
+    function draw(){
+      const set=cfg.sets[cur];
+      game.innerHTML='<p class="muted">'+cfg.intro+'</p>'+
+        (cfg.sets.length>1?'<div class="legend" role="group" aria-label="Adatsor">'+cfg.sets.map((s,i)=>'<button type="button" data-s="'+i+'" aria-pressed="'+(i===cur)+'">'+s.name+'</button>').join('')+'</div>':'')+
+        barsHTML(set.rows,set.max,true)+'<div class="vinfo" aria-live="polite">Koppints egy oszlopra a részletekért.</div><p class="small muted" style="text-align:center">'+set.note+'</p>'+
+        '<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="goQ">Kérdések</button></div>';
+      $$('.vb',game).forEach(b=>b.addEventListener('click',()=>{const r=set.rows[+b.dataset.i];$$('.vb',game).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.vinfo',game).innerHTML='<b>'+r.lb+': '+r.txt+'</b><br>'+r.i}));
+      $$('[data-s]',game).forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.s;draw()}));
+      $('#goQ').addEventListener('click',()=>play(game,cfg.q,{},()=>finish(L,cfg.fact)));
+    }
+    draw();
+  }
+
+  /* kategória-építő */
+  function runBuild(L,cfg){
+    const game=$('#game');
+    let items=shuffle(cfg.items.map((x,i)=>i)), sel=null, missed={}, tried={};
+    function draw(msg){
+      const stones=cfg.cats.map(()=>[]);
+      cfg.items.forEach((b,i)=>{if(items.indexOf(i)<0)stones[b.c].push(b.n)});
+      game.innerHTML='<p class="muted">'+cfg.intro+'</p>'+
+        '<div class="pool" id="pool"></div>'+
+        '<div class="temple"><div class="pedi">'+cfg.title+'</div><div class="entab"></div><div class="tcols" id="tc"></div><div class="base"></div><div class="base two"></div></div>'+
+        '<div id="msg" aria-live="polite">'+(msg||'')+'</div>';
+      const p=$('#pool');
+      items.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=cfg.items[i].n;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!items.length)p.innerHTML='<span class="muted">Minden elem a helyén van.</span>';
+      const tc=$('#tc');
+      cfg.cats.forEach((c,ci)=>{const b=document.createElement('button');b.type='button';b.className='tcol '+c[1];
+        b.innerHTML='<span class="cat">'+c[0]+'</span><span class="stones">'+stones[ci].map(n=>'<span class="stone">'+n+'</span>').join('')+'</span>';
+        b.addEventListener('click',()=>place(ci,b));tc.appendChild(b)});
+    }
+    function place(ci,btn){
+      if(sel===null){$('#msg').innerHTML='<div class="verdict bad">Előbb válassz egy elemet.</div>';return}
+      const it=cfg.items[sel];
+      if(!tried[sel]){tried[sel]=true;G.total++}
+      if(it.c===ci){
+        if(!missed[sel]){G.ok++;G.xp+=10}else{G.xp+=4}
+        const f=it.f;items=items.filter(x=>x!==sel);sel=null;
+        if(!items.length){draw('<div class="verdict ok">Kész! '+f+'</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="toQ">Kérdések</button></div>');$('#toQ').addEventListener('click',()=>play(game,cfg.q,{},()=>finish(L,cfg.fact)))}
+        else draw('<div class="verdict ok">Helyes! '+f+'</div>');
+      }else{
+        missed[sel]=true;
+        btn.classList.add('shake');
+        $('#msg').innerHTML='<div class="verdict bad">Ez nem ennek az oszlopnak a csoportja. Próbáld újra!</div>';
+        setTimeout(()=>btn.classList.remove('shake'),400);
+      }
+    }
+    draw();
+  }
+
+  /* az alkotmány lebontása: lépésenként kapcsolódnak ki az intézmények */
+  function runSim(L){
+    const game=$('#game');let k=-1;
+    function draw(){
+      const off={};for(let i=0;i<=k;i++)STEPS[i].off.forEach(x=>off[x]=true);
+      const n=Object.keys(off).length;
+      game.innerHTML='<p class="muted">Lépj végig 1921 és 1927 eseményein. Minden lépésnél figyeld, mely problémák oldódnak meg. A végén kérdések következnek.</p>'+
+        '<div class="missions"><span class="miss on">Rendeződött: '+n+' / '+PROBLEMS.length+'</span><span class="miss">Lépés: '+Math.max(k+1,0)+' / '+STEPS.length+'</span></div>'+
+        '<div class="dem rev" role="list">'+PROBLEMS.map((d,i)=>'<div class="dm'+(off[i]?' off':'')+'" role="listitem"><span class="lamp" aria-hidden="true"></span><span class="nm">'+d[0]+'</span><span class="st">'+(off[i]?'rendeződött':'fennáll')+'</span></div>').join('')+'</div>'+
+        (k>=0?'<div class="stepbox" aria-live="polite"><span class="d">'+STEPS[k].d+'</span><b>'+STEPS[k].t+'</b><span>'+STEPS[k].x+'</span></div>':'<div class="stepbox"><span>Minden probléma fennáll. Indítsd az első lépéssel.</span></div>')+
+        '<div class="row">'+(k<STEPS.length-1?'<button class="btn primary" type="button" id="nx">'+(k<0?'Első lépés: '+STEPS[0].d:'Következő lépés: '+STEPS[k+1].d)+'</button>':'<button class="btn primary" type="button" id="toQ">Kész, jöhetnek a kérdések</button>')+(k>=0?'<button class="btn" type="button" id="rs">Elölről</button>':'')+'</div>';
+      const nx=$('#nx');if(nx)nx.addEventListener('click',()=>{k++;draw()});
+      const rs=$('#rs');if(rs)rs.addEventListener('click',()=>{k=-1;draw()});
+      const q=$('#toQ');if(q)q.addEventListener('click',()=>play(game,SIMQ,{},()=>finish(L,'1921. november: trónfosztás → 1921. december: Bethlen–Peyer-paktum → 1922: Egységes Párt, Népszövetség → 1924: népszövetségi kölcsön és jegybank → 1926: népiskolai törvény → 1927: pengő, felsőház, olasz–magyar barátsági szerződés. A konszolidáció több területen, lépésről lépésre épült ki.')));
+    }
+    draw();
+  }
+
+  /* fogalomkártyák */
+  function runFlash(L){
+    const game=$('#game');
+    let queue=shuffle(TERMS.map((t,i)=>i)), flipped=false, seen={};
+    G.done=0;
+    function draw(){
+      if(!queue.length){finish(L,'Kulcsfogalmak: '+TERMS.map(t=>t[0]).join(', ')+'.');return}
+      const t=TERMS[queue[0]];
+      game.innerHTML='<div class="pbar"><span style="width:'+Math.round(G.done/TERMS.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő kártya: '+queue.length+'</span><span>Elsőre tudtam: '+G.ok+'</span></div>'+
+        '<button class="fc" type="button" id="fc"><span class="t">'+t[0]+'</span>'+(flipped?'<span class="d">'+t[1]+'</span>':'<span class="hint">Gondold végig a magyarázatot, majd koppints a kártyára.</span>')+'</button>'+
+        (flipped?'<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="know">Tudtam</button><button class="btn" type="button" id="no">Még nem</button></div>':'');
+      $('#fc').addEventListener('click',()=>{flipped=!flipped;draw()});
+      if(flipped){
+        $('#know').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;G.ok++;G.xp+=3}seen[i]=true;G.done++;flipped=false;draw()});
+        $('#no').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;seen[i]=true}queue.push(i);flipped=false;draw()});
+      }
+    }
+    draw();
+  }
+
+  const LEVELS=[
+    {id:'kicsoda',t:'Ki volt ő?',g:'Horthy, Bethlen, Peyer, Klebelsberg, Gömbös',i:'people',intro:'Melyik személyről szól a leírás? A billentyűzeten az 1–5 számok is működnek.',run:L=>runCards(WHO,['Horthy Miklós','Bethlen István','Peyer Károly','Klebelsberg Kunó','Gömbös Gyula'],'Horthy Miklós: kormányzó 1920–1944. Bethlen István: miniszterelnök 1921–1931. Peyer Károly: a szociáldemokraták vezetője (Bethlen–Peyer-paktum). Klebelsberg Kunó: kultuszminiszter 1922–1931. Gömbös Gyula: a Fajvédő Párt vezetője, miniszterelnök 1932–1936.',L)},
+    {id:'ido',t:'Idősor-rakó',g:'Állítsd időrendbe a fordulópontokat',i:'line',intro:'Rakd időrendbe a nyolc eseményt. Megoldás után előkerülnek a dátumok és a léptékhelyes idővonal.',run:runIdo},
+    {id:'szav',t:'Számok és arányok',g:'Szavazás, aránykorlátok, kormányfők',i:'bars',intro:'Nézd meg az adatokat, majd válaszolj a számolós kérdésekre.',run:L=>runChart(L,{intro:'Három adatsor: a mandátumok a szavazás módja szerint, a megengedett arányok a numerus clausus és a zsidótörvények idején, valamint a miniszterelnökök hivatali ideje. Koppints egy oszlopra a részletekért, váltogathatsz az adatsorok között.',sets:[{name:'Szavazás módja (1925)',rows:SZAVAZAS,max:210,note:'Országgyűlési képviselői mandátumok (245) az 1925. évi XXVI. tc. alapján.'},{name:'Aránykorlátok (%)',rows:KVOTA,max:25,note:'Legfeljebb megengedett arány; a korlátozások különböző területekre vonatkoztak.'},{name:'Miniszterelnökök (év)',rows:MINISZT,max:12,note:'A hivatali idő hossza években, kerekítve.'}],q:SZAVQ,fact:'Mandátumok: 245-ből 199 nyílt szavazású körzet (kb. 81%), 46 titkos. Aránykorlátok: numerus clausus 6% (1920), I. zsidótörvény 20% (1938), II. zsidótörvény 6% (1939). Bethlen kb. 10,4 évig volt miniszterelnök.'})},
+    {id:'paktum',t:'Bethlen–Peyer-paktum',g:'Ki mit vállalt?',i:'promise',intro:'Ki vállalta az adott kötelezettséget a paktumban: a szociáldemokraták vagy a kormány? A hibás kártyák a végén még egyszer előkerülnek.',run:L=>runCards(PAKTUM_ITEMS,['A szociáldemokraták vállalták','A kormány vállalta'],'A szociáldemokraták: nem szerveznek tömegsztrájkokat, nem kifogásolják az államformát, nézeteiket csak a munkások között hirdetik. A kormány: nem akadályozza a párt működését, megszünteti az üldözést, szabadon engedi a politikai foglyokat.',L)},
+    {id:'harom',t:'A konszolidáció három síkja',g:'Politika, gazdaság, kultúra',i:'front',intro:'Építsd fel a konszolidációt: koppints egy intézkedésre, majd arra az oszlopra, amelyikbe tartozik.',run:L=>runBuild(L,{title:'KONSZOLIDÁCIÓ · 1921–1927',cats:[['Politikai','leg'],['Gazdasági','exe'],['Kulturális','jud']],items:HAR,intro:'Építsd fel a konszolidációt: koppints egy intézkedésre, majd arra az oszlopra, amelyikbe tartozik.',q:HARQ,fact:'Politikai: Bethlen–Peyer-paktum, Egységes Párt, nyílt szavazás, felsőház. Gazdasági: népszövetségi kölcsön, Magyar Nemzeti Bank, pengő, adóemelések. Kulturális: népiskolai program, Collegium Hungaricumok, ösztöndíjak, levente-mozgalom.'})},
+    {id:'ok',t:'Ok és következmény',g:'Miért történt, és mi lett belőle?',i:'gear',intro:'Kilenc kérdés az okokról és a következményekről. Olvasd el figyelmesen a kérdést.',run:L=>play($('#game'),OKQ,{},()=>finish(L,'Az események összefüggnek: a Habsburg-restaurációtól való félelem a trónfosztáshoz, az infláció és a hiány a népszövetségi kölcsönhöz és a jegybankhoz, a nyílt szavazás a kormánypárt tartós győzelméhez, a világválság a radikális jobboldal erősödéséhez vezetett.'))},
+    {id:'szim',t:'Válságból konszolidáció',g:'Problémák megoldása 1921–1927',i:'switch',intro:'Kövesd lépésről lépésre, hogyan oldódtak meg a konszolidáció problémái.',run:runSim},
+    {id:'tars',t:'Társadalmi rétegek',g:'Ki melyik réteghez tartozik?',i:'frame',intro:'Melyik társadalmi réteghez tartozik a leírás? A billentyűzeten az 1–5 számok is működnek.',run:L=>runCards(TARS,['Arisztokrácia','Nagypolgárság','Úri (keresztény) középosztály','Kispolgárság','Parasztság és munkásság'],'Arisztokrácia: néhány száz család, ezer hold felett. Nagypolgárság: gazdasági vezető réteg (Weiss, Dreher, Kornfeld). Úri középosztály: hivatalnokok, tisztek, értelmiségiek. Kispolgárság: kisiparosok, kiskereskedők, kisebb hivatalnokok. Parasztság: birtoknagyság szerint; munkásság: főként városi.',L)},
+    {id:'kulp',t:'Revízió és külpolitika',g:'Kisantant, Népszövetség, Olaszország, Sopron',i:'radio',intro:'Melyik fogalomról szól a leírás? A billentyűzeten az 1–5 számok is működnek.',run:L=>runCards(KULP,['Kisantant','Népszövetség','Olasz–magyar barátsági szerződés','Soproni népszavazás','A revízió fogalma'],'Kisantant: 1920–21, a revízió ellen. Népszövetség: 1922. szeptember 18-án vették fel Magyarországot. Olasz–magyar barátsági szerződés: 1927. április 5., Róma. Soproni népszavazás: 1921. december 14–16. Revízió: a trianoni határok módosítása.',L)},
+    {id:'forras',t:'Forrásnyomozó',g:'Mit mond a forrás?',i:'doc',intro:'Törvényszövegek és idézetek (több esetben rövidítve, átfogalmazva) és kérdések: olvasd el figyelmesen, mielőtt válaszolsz.',run:L=>play($('#game'),SRCQ,{},()=>finish(L,'A források a rendszer fő elemeit mutatják: a Habsburg-ház trónfosztása (1921), Klebelsberg kultúrfölény-elve, a numerus clausus (1920), az első zsidótörvény 20%-os korlátja (1938) és az olasz–magyar barátsági szerződés (1927).'))},
+    {id:'fogalom',t:'Fogalomkártyák',g:TERMS.length+' kulcsfogalom',i:'cards',intro:'Olvasd el a fogalmat, mondd el magadban a magyarázatot, majd fordítsd meg a kártyát és jelöld, tudtad-e.',run:runFlash},
+    {id:'zaro',t:'Záró kvíz',g:'12 véletlen kérdés',i:'trophy',intro:'12 véletlenszerűen kiválasztott kérdés a teljes témakörből.',run:L=>play($('#game'),shuffle(POOL).slice(0,12),{},()=>finish(L,'Ha még bizonytalan vagy, ismételd át a gyengébb pályákat: a csillagokból látszik, hol van még mit gyakorolni.'))}
+  ];
+
+  /* ---------- tanulás: nézetek ---------- */
+  let LS=null;
+  function openLesson(id){
+    const L=LESSONS.filter(l=>l.id===id)[0];
+    LS={L:L,step:0,quiz:false};
+    $('#vHome').hidden=true;$('#vLevel').hidden=true;$('#vLesson').hidden=false;
+    keyHandler=function(e){
+      if(!LS||LS.quiz)return;
+      if(e.key==='ArrowRight'){e.preventDefault();lsGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lsGo(-1)}
+    };
+    renderLesson();
+  }
+  function renderLesson(){
+    const L=LS.L, n=L.steps.length, st=L.steps[LS.step], i=LESSONS.indexOf(L);
+    $('#lsNo').textContent=String(i+1);$('#lsTitle').textContent=L.t;$('#lsPer').textContent=L.per;
+    const box=$('#lesson');
+    box.innerHTML='<div class="ls-dots" aria-hidden="true">'+L.steps.map((s,k)=>'<i class="'+(k<LS.step?'done':k===LS.step?'now':'')+'"></i>').join('')+'<i class="q"></i></div>'+
+      '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>A végén: gyors ellenőrzés</span></div>'+
+      (LS.step===0?'<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>':'')+
+      '<article class="ls-card"><h3 class="ls-h">'+st.h+'</h3><div class="ls-body">'+st.html+'</div>'+(st.vis?'<div class="ls-vis" id="lsVis"></div>':'')+
+      (st.terms?'<div class="ls-terms"><span class="small muted">Fogalmak:</span>'+st.terms.map(t=>'<span class="term"><b>'+t[0]+':</b> '+t[1]+'</span>').join('')+'</div>':'')+'</article>'+
+      '<div class="row ls-nav"><button class="btn" type="button" id="lsPrev"'+(LS.step===0?' disabled':'')+'>← Vissza</button><button class="btn primary" type="button" id="lsNext">'+(LS.step===n-1?'Gyors ellenőrzés →':'Tovább →')+'</button></div>';
+    if(st.vis)st.vis($('#lsVis'));
+    $('#lsPrev').addEventListener('click',()=>lsGo(-1));
+    $('#lsNext').addEventListener('click',()=>lsGo(1));
+    window.scrollTo(0,0);
+  }
+  function lsGo(d){
+    const n=LS.L.steps.length, s=LS.step+d;
+    if(s<0)return;
+    if(s>=n){lsCheck();return}
+    LS.step=s;renderLesson();
+  }
+  function lsCheck(){
+    const L=LS.L;LS.quiz=true;G={ok:0,total:0,xp:0};
+    $('#lesson').innerHTML='<div class="goals"><h3>Gyors ellenőrzés</h3><p>'+L.check.length+' kérdés a leckéből. Ha hibázol, a kérdés a végén újra előkerül.</p></div><div class="game" id="lsQ"></div>';
+    play($('#lsQ'),L.check,{},()=>lsFinish(L));
+    window.scrollTo(0,0);
+  }
+  function lsFinish(L){
+    keyHandler=null;LS.quiz=false;
+    S.learn[L.id]=true;
+    const xp=10+G.xp, key='lecke-'+L.id;
+    S.best[key]=Math.max(S.best[key]||0,xp);save();updateTop();
+    const i=LESSONS.indexOf(L), nx=LESSONS[i+1];
+    const pr=L.practice.map(id=>{const lv=LEVELS.filter(x=>x.id===id)[0];return '<button class="btn" type="button" data-lv="'+id+'">'+icon(lv.i)+lv.t+'</button>'}).join('');
+    $('#lesson').innerHTML='<div class="result"><div class="done-badge" aria-hidden="true">✓</div><h2>Lecke kész!</h2>'+
+      '<p>Elsőre helyes: <span class="big">'+G.ok+' / '+G.total+'</span> · Pont: <span class="big">'+xp+'</span></p>'+
+      '<div class="fact"><h3>Összefoglalás: ezt jegyezd meg</h3><ul>'+L.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+      '<p class="muted">Gyakorold most a hozzá tartozó pályán:</p><div class="row" style="justify-content:center">'+pr+'</div>'+
+      '<div class="row" style="justify-content:center">'+(nx?'<button class="btn primary" type="button" id="lsNextL">Következő lecke: '+nx.t+' →</button>':'')+'<button class="btn" type="button" id="lsAgain">Lecke újra</button><button class="btn" type="button" id="lsHome">Vissza a kezdőlapra</button></div></div>';
+    $$('[data-lv]',$('#lesson')).forEach(b=>b.addEventListener('click',()=>openLevel(b.dataset.lv)));
+    if(nx)$('#lsNextL').addEventListener('click',()=>openLesson(nx.id));
+    $('#lsAgain').addEventListener('click',()=>openLesson(L.id));
+    $('#lsHome').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+  function buildLessons(){
+    const m=$('#lessons');m.innerHTML='';
+    LESSONS.forEach((l,i)=>{
+      const done=!!S.learn[l.id];
+      const b=document.createElement('button');b.type='button';b.className='tile ltile'+(done?' done':'');
+      b.innerHTML='<span class="no">'+(done?'✓':(i+1))+'</span><span><span class="tt">'+l.t+'</span><br><span class="tg">'+l.per+' · '+l.steps.length+' rész + ellenőrzés</span><br><span class="tg lstate">'+(done?'Kész':'Még nem tanultad')+'</span></span>';
+      b.setAttribute('aria-label',(i+1)+'. lecke: '+l.t+(done?', kész':''));
+      b.addEventListener('click',()=>openLesson(l.id));m.appendChild(b);
+    });
+  }
+
+  /* ---------- nézetek ---------- */
+  function updateTop(){
+    const x=totalXP(), r=rankOf(x), n=nextRank(x);
+    $('#rankPill').textContent=r[1];
+    $('#xpPill').textContent=x+' pont';
+    let c=0;LEVELS.forEach(l=>{if(S.stars[l.id])c++});
+    let lc=0;LESSONS.forEach(l=>{if(S.learn[l.id])lc++});
+    $('#meterBar').style.width=((c+lc)/(LEVELS.length+LESSONS.length)*100)+'%';
+    $('#meterTxt').textContent='Leckék: '+lc+' / '+LESSONS.length+' · Pályák: '+c+' / '+LEVELS.length+(n?' · következő rang: '+n[1]+' ('+n[0]+' pontnál)':' · elérted a legmagasabb rangot');
+  }
+  function buildMap(){
+    const m=$('#map');m.innerHTML='';
+    LEVELS.forEach((l,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='tile'+(S.stars[l.id]?' done':'');
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span><span class="tt">'+icon(l.i)+l.t+'</span><br><span class="tg">'+l.g+'</span><span class="st">'+starsRow(S.stars[l.id]||0)+'</span></span>';
+      b.addEventListener('click',()=>openLevel(l.id));m.appendChild(b);
+    });
+  }
+  function showHome(){
+    keyHandler=null;
+    $('#vLevel').hidden=true;$('#vLesson').hidden=true;$('#vHome').hidden=false;
+    buildLessons();buildMap();updateTop();window.scrollTo(0,0);
+  }
+  function openLevel(id){
+    const L=LEVELS.filter(l=>l.id===id)[0], i=LEVELS.indexOf(L);
+    G={ok:0,total:0,xp:0};keyHandler=null;
+    $('#vHome').hidden=true;$('#vLesson').hidden=true;$('#vLevel').hidden=false;
+    $('#lvNo').textContent=String(i+1);$('#lvTitle').textContent=L.t;$('#lvIntro').textContent=L.intro;
+    $('#game').innerHTML='';
+    L.run(L);window.scrollTo(0,0);
+  }
+  $('#homeBtn').addEventListener('click',showHome);
+  $('#backBtn').addEventListener('click',showHome);
+  $('#lsBack').addEventListener('click',showHome);
+  let confirmReset=false;
+  $('#resetBtn').addEventListener('click',function(){
+    const b=this;
+    if(!confirmReset){confirmReset=true;b.textContent='Biztosan törlöd? Kattints még egyszer';setTimeout(()=>{confirmReset=false;b.textContent='Haladás törlése'},4000);return}
+    S={best:{},stars:{},learn:{}};save();confirmReset=false;b.textContent='Haladás törlése';showHome();
+  });
+  document.addEventListener('keydown',function(e){if(keyHandler)keyHandler(e)});
+  showHome();
+})();
+</script>
+
+</body></html>

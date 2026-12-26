@@ -283,7 +283,7 @@ h1,h2,h3{color:var(--ink);font-family:'Cinzel',Georgia,serif;letter-spacing:.01e
     <a href="#hub" class="brand" aria-label="Tanári Játéktár főoldal"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 13 20 4l16 9M7 16h26M8 32h24M5 36h30M11 18v12m9-12v12m9-12v12"/></svg>TANÁRI JÁTÉKTÁR</a>
     <button class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false" aria-label="Navigáció megnyitása" onclick="toggleSiteNav()">☰</button>
     <nav class="site-nav" id="siteNav" aria-label="Fő navigáció">
-      <a href="#gamesSection" onclick="closeSiteNav()">Játékok</a><a href="#escapesSection" onclick="closeSiteNav()">Szabadulószobák</a><a href="#presSection" onclick="closeSiteNav()">Bemutatók</a><a href="#demosSection" onclick="closeSiteNav()">Szemléltetés</a><a href="#guideSection" onclick="closeSiteNav()">Tanári segítség</a>
+      <a href="#gamesSection" onclick="closeSiteNav()">Játékok</a><a href="#lessonsSection" onclick="closeSiteNav()">Tananyagok</a><a href="#escapesSection" onclick="closeSiteNav()">Szabadulószobák</a><a href="#presSection" onclick="closeSiteNav()">Bemutatók</a><a href="#demosSection" onclick="closeSiteNav()">Szemléltetés</a><a href="#guideSection" onclick="closeSiteNav()">Tanári segítség</a>
     </nav>
   </header>
   <section class="hero" aria-labelledby="heroTitle">
@@ -316,7 +316,7 @@ h1,h2,h3{color:var(--ink);font-family:'Cinzel',Georgia,serif;letter-spacing:.01e
   <aside class="sidebar" aria-label="Szűrők">
     <div><div class="side-label">Tantárgy</div><div class="subjectbar" id="subjectbar"></div></div>
     <div class="filters">
-      <div class="fgroup"><div class="flabel">Évfolyam</div><div class="side-note">A gyakorlófeladatokra érvényes.</div><div class="chips" id="fGrade"></div></div>
+      <div class="fgroup"><div class="flabel">Évfolyam</div><div class="side-note">A gyakorlófeladatokra és a tananyagokra érvényes.</div><div class="chips" id="fGrade"></div></div>
       <div class="fgroup"><div class="flabel">Típus</div><div class="chips" id="fType"></div></div>
       <div class="count" id="count" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
@@ -328,6 +328,20 @@ h1,h2,h3{color:var(--ink);font-family:'Cinzel',Georgia,serif;letter-spacing:.01e
 
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none;">Nincs a szűrésnek megfelelő feladat — próbálj más kombinációt.</div>
+
+  <div class="divider"><div class="line"></div><span>tananyagok</span><div class="line"></div></div>
+
+  <div id="lessonsSection" class="section-head"><h2>Tananyag és gyakorló</h2></div>
+  <p class="section-note">Leckék gyakorló pályákkal — önálló tanuláshoz és órai feldolgozáshoz.</p>
+  <div class="grid" id="lessonGrid"></div>
+  <div class="empty" id="lessonEmpty" style="display:none;">Nincs a szűrésnek megfelelő tananyag.</div>
+
+  <div class="divider"><div class="line"></div><span>3D felfedezések</span><div class="line"></div></div>
+
+  <div id="exploreSection" class="section-head"><h2>3D felfedezések</h2></div>
+  <p class="section-note">Bejárható modellek és térbeli bemutatók. Nagyobb letöltés, régebbi eszközön lassú lehet.</p>
+  <div class="grid" id="exploreGrid"></div>
+  <div class="empty" id="exploreEmpty" style="display:none;">Nincs a szűrésnek megfelelő 3D anyag.</div>
 
   <div class="divider"><div class="line"></div><span>szabadulószobák</span><div class="line"></div></div>
 
@@ -411,7 +425,56 @@ h1,h2,h3{color:var(--ink);font-family:'Cinzel',Georgia,serif;letter-spacing:.01e
 const GAMES = [{"id": "iranyitsd-romat", "title": "Irányítsd Rómát! – Császári stratégia", "accent": "#B68235", "kind": "Stratégiai szimuláció", "subject": "tortenelem", "grade": ["9"], "type": "strategia", "desc": "Nyolc császári tanácsülés: hadsereg, kincstár, tartományok és gabonaellátás. Indokold a döntéseidet, figyeld meg a hosszú távú következményeket! Beépített történelmi tudástárral."}, {"id": "korona", "title": "A korona nyomában", "accent": "#FFC24B", "kind": "Nyomozójáték", "subject": "tortenelem", "grade": ["9", "10"], "type": "kaland", "desc": "Térképes nyomozás a középkori magyar államon át — az államalapítástól Mohácsig. Topográfiai kapu, forráselemzés, hat állomás."}, {"id": "athen-nyomozas", "title": "Gyilkosság az athéni demokráciában", "accent": "#FFC24B", "kind": "Nyomozójáték", "subject": "tortenelem", "grade": ["9"], "type": "kaland", "desc": "Hat feladat, nyomnapló és bizonyítéktár: a tettes az athéni intézmények (népgyűlés, bulé, prütaneiszek, areopagosz, metoikosz) ismeretéből, kizárásos úton azonosítható."}, {"id": "allampolgari-nyomozas", "title": "Az eltűnt árvízvédelmi alap", "accent": "#9E8BFF", "kind": "Nyomozójáték", "subject": "allampolgari", "grade": ["12"], "type": "kaland", "desc": "Kitalált település, hat feladat: a magyar állam szervei, hatáskörei és az eljárások ismeretéből kell azonosítani az alap eltüntetőjét (OH-ALP12TA, 4. lecke)."}, {"id": "rome-nyomozas", "title": "Gyilkosság a Forumon", "accent": "#FFC24B", "kind": "Nyomozójáték", "subject": "tortenelem", "grade": ["9"], "type": "kaland", "desc": "Hat feladat, nyomnapló és bizonyíték raktár: a tettes a római köztársaság intézményeinek (senatus, magistratusok, néptribunus, dictator, zsoldoshadsereg) ismeretéből, kizárásos úton azonosítható."}, {"id": "kivagyok", "title": "Ki vagyok én?", "accent": "#3DDC97", "kind": "Portréjáték", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "portre", "desc": "42 történelmi személy a hivatalos érettségi névsorból, évfolyamonkénti válogatással — szabad felidézés fokozatosan könnyülő nyomokkal, szabadon újrajátszható."}, {"id": "reformkor", "title": "A reformkor vitaterme", "accent": "#5FD3F0", "kind": "Álláspont-szortírozó", "subject": "tortenelem", "grade": ["10"], "type": "vita", "desc": "Három reformkori vita — Széchenyi–Kossuth, Dessewffy–Széchenyi, centralisták–Kossuth: melyik állítás kié, és mi az, amiben egyetértettek? Esszévázlattal zárul."}, {"id": "leveltar", "title": "A titkos levéltár", "accent": "#FF7A8A", "kind": "Szabadulószoba", "subject": "tortenelem", "grade": ["11", "12"], "type": "szabadulo", "desc": "Négy zár — évszám, fogalom, név, térkép —, majd egy hamisítvány leleplezése. Visszaszámlálóval és hibaprofillal."}, {"id": "szokereso", "title": "Szókereső", "accent": "#9E8BFF", "kind": "Lexikagyakorló", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "szokereso", "desc": "428 fogalom, név és helyszín az ókortól napjainkig. Klasszikus és körülírásos nehézség, rejtvénykóddal és nyomtatható feladatlappal."}, {"id": "ketforras", "title": "Két forrás, két igazság", "accent": "#5FD3F0", "kind": "Forráselemzés", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "forras", "desc": "21 esetpár mind a négy évfolyamról — két egymásnak ellentmondó forrás, három lépésben: közös alap, eltérés magyarázata, epistemikus besorolás."}, {"id": "keresztrejtveny", "title": "Keresztrejtvény", "accent": "#FF9A2E", "kind": "Keresztrejtvény", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "kereszt", "desc": "Klasszikus, kereszteződő szavas rejtvény — válaszd ki az évfolyamot és a témát, a gép generálja a rácsot. Szabadon újrasorsolható, megoldás- és nyomtatási funkcióval."}, {"id": "eszperente", "title": "Csak E!", "accent": "#FF6EA0", "kind": "Nyelvi rejtvény", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "eszperente", "desc": "Történelmi események és szereplők — de a leírásukban csak \"e\"/\"é\" magánhangzó szerepelhet. Feleletválasztós rejtvény, három nehézségi szinttel."}, {"id": "domino", "title": "Dominó – fogalomlánc", "accent": "#FFC24B", "kind": "Fogalomlánc", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "domino", "desc": "Klasszikus dominó történelmi fogalmakkal: a lapok két fele egy meghatározás és egy fogalom, a láncba csak az illeszkedő lap kerülhet. Évfolyam és korszak szerint választható, tanulórésszel, gép ellen vagy egyedül."}, {"id": "oh-rovid-feladatok", "title": "Rövid feladatok – hivatalos gyakorlógyűjtemény", "accent": "#5FD3F0", "kind": "Feladatgyakorló", "subject": "tortenelem", "grade": ["9", "10", "11", "12"], "type": "rovid", "desc": "195 egyszerű, rövid választ igénylő feladat hét korszakra bontva, hivatalos megoldásokkal (OH-TOR912GY). Önellenőrzéssel, vegyes gyakorlással, kereséssel, eredménymentéssel."}, {"id": "vilagvalsag", "title": "A nagy gazdasági világválság – kattintható ábrák", "accent": "#FFC24B", "kind": "Kattintható ábra", "subject": "tortenelem", "grade": ["11", "12"], "type": "kattinthato", "desc": "Fényképelemzés, hitelkörforgás-séma, okok láncolata és adatgrafikon: a pontokra kattintva információ és ellenőrző kérdés jelenik meg (30 kérdés, a tankönyv 18. leckéje alapján). Tanári móddal szerkeszthető."}, {"id": "nagy-valsag", "title": "Nagy Válság – kormányzati döntések (diákváltozat)", "accent": "#FF7A8A", "kind": "Gazdaságpolitikai szimuláció", "subject": "tortenelem", "grade": ["11", "12"], "type": "strategia", "desc": "1933–1938: egy kormány gazdaságpolitikáját irányítjátok csoportban (USA vagy Magyarország). Éves események, szakértői becslés, pontozás és eredménykód. Telefonra optimalizált; a modell didaktikai, a számértékek illusztratívak."}, {"id": "nagy-valsag-tanari", "title": "Nagy Válság – kormányzati döntések (tanári változat)", "accent": "#FF7A8A", "kind": "Gazdaságpolitikai szimuláció", "subject": "tortenelem", "grade": ["11", "12"], "type": "strategia", "desc": "Ugyanaz a szimuláció, kiegészítve a tanári eredménytáblával: a csoportok eredménykódját beillesztve rangsor és összehasonlító táblázat készül. Osztálykóddal azonos kezdőhelyzet."}, {"id": "agora", "title": "Az Agóra urai – A demokrácia próbája", "accent": "#FFC24B", "kind": "Stratégiai társasjáték", "subject": "tortenelem", "grade": ["9"], "type": "strategia", "desc": "2–4 játékos egy eszközön: az athéni Akropolisz körüli táblán haladtok, kártyakérdésekre papíron válaszoltok, népgyűlési szavazásokon döntötök. Teljes szabályleírás a játékban; a tartalom egyszerűsített átdolgozás, tanári ellenőrzéssel használandó."}, {"id": "nemet-nacizmus", "title": "A nemzetiszocialista Németország – érettségi felkészítő", "accent": "#2A4A72", "kind": "Rövid feladatok", "subject": "tortenelem", "grade": ["11", "12"], "type": "rovid", "desc": "Idővonal-rendezés, fogalomkártyák, csoportosítás, forráselemzési gyakorlat, 26 kérdéses kvíz és kifejtési vázlatok a tankönyv 19. leckéje alapján."}, {"id": "hanza", "title": "A Hanza kereskedői – Hálózat és hatalom", "accent": "#FF7A8A", "kind": "Stratégiai társasjáték", "subject": "tortenelem", "grade": ["11", "12"], "type": "strategia", "desc": "2–4 játékos egy eszközön: a hanzavárosok között szállítotok árut, megbízásokat teljesítetek és kereskedőtelepeket építetek. Minden kör elején a Hansetag-kártya kérdéseire papíron válaszoltok. A térkép földrajzi vázlat; a szabályok a játékban olvashatók."}];
 const PRESENTATIONS = [{"id": "bemutato_athen_demokracia", "title": "Az athéni demokrácia", "accent": "#5FD3F0", "subject": "tortenelem", "grade": "9. évf.", "topic": "Ókor – az athéni demokrácia", "desc": "20 diás, interaktív bemutató a tankönyv ábráival és forrásaival: az athéni államberendezkedés kialakulása, a cserépszavazás, a vagyoni osztályok, időrend, igaz–hamis játék és kvíz. „Részletesebben” panelekkel."}, {"id": "bemutato_vallalkozas", "title": "Vállalkozás és vállalat", "accent": "#3DDC97", "subject": "allampolgari", "grade": "12. évf.", "topic": "Piacgazdaság, vállalkozási formák, üzleti terv", "desc": "20 diás, interaktív bemutató a tankönyv ábráival: gazdasági körforgás, kereslet–kínálat, verseny és monopólium, felelősség- és költségszimulátor, árdiszkrimináció, SWOT és PESTEL, záró kvíz."}, {"id": "bemutato_kornyezet_1_4", "title": "Az ember környezetformáló tevékenysége – 1–4. lecke", "accent": "#2F5BEA", "subject": "termeszettudomany", "grade": "9. évf.", "topic": "Hatás, technológia, helyreállítás, letelepedés", "slides": 31, "desc": "31 diás, interaktív bemutató: CO₂-görbe, hazai hőmérsékleti adatok, a Tisza szabályozása, Kis-Balaton, urbanizáció. Lépésenként felfedhető tartalom, kvíz magyarázatokkal, „Gondolkodj kritikusan!” és IKT-feladat; a számozott források az egyesített tankönyv jegyzékével egyeznek."}, {"id": "bemutato_kornyezet_5_8", "title": "Az ember környezetformáló tevékenysége – 5–8. lecke", "accent": "#0A7C72", "subject": "termeszettudomany", "grade": "9. évf.", "topic": "Túllépési nap, közlekedés, népesség, demográfia", "slides": 30, "desc": "30 diás, interaktív bemutató: ökológiai lábnyom és túllépési nap, hazai közlekedéstörténeti idővonal, a Föld népessége, magyar demográfiai adatok. Lépésenként felfedhető tartalom, kvíz magyarázatokkal, „Gondolkodj kritikusan!” és IKT-feladat."}, {"id": "bemutato_kornyezet_9_12", "title": "Az ember környezetformáló tevékenysége – 9–12. lecke", "accent": "#B3248F", "subject": "termeszettudomany", "grade": "9. évf.", "topic": "Katasztrófák, fogyasztás, fenntarthatóság, gyakorlás", "slides": 32, "desc": "32 diás, interaktív bemutató: a Duna vízállásai, természeti katasztrófák adatai, hulladék és körforgásos gazdaság, fenntartható fejlődés, megújuló energia. Lépésenként felfedhető tartalom, kvíz magyarázatokkal, „Gondolkodj kritikusan!” és IKT-feladat."}, {"id": "bemutato_nemet_nacizmus", "title": "A nemzetiszocialista Németország", "accent": "#E0A63C", "subject": "tortenelem", "grade": "11. évf.", "topic": "A nemzetiszocialista Németország (19. lecke)", "slides": 17, "desc": "17 diás tanórai bemutató a tankönyv ábráival: háttér és ideológia, a hatalom megragadása, a diktatúra kiépítése 1933–1938, gazdaság- és külpolitika, összegzés. Tanári jegyzetekkel."}, {"id": "bemutato_reformkor_politika", "title": "A politika színterei és vitái – reformkor", "accent": "#C99A3B", "subject": "tortenelem", "grade": "10–11. évf.", "topic": "Reformkor – országgyűlés, nyilvánosság, Széchenyi és Kossuth vitája", "desc": "16 diás, interaktív bemutató a tankönyv 112–115. oldala alapján: rendi országgyűlés és törvényalkotás, cenzúra-szimulátor, Pest-Buda, Széchenyi és Kossuth programja, idézetpárosítás és 10 kérdéses záró kvíz."}];
 const DEMOS = [{"id": "demo_felfedezesek", "title": "A nagy földrajzi felfedezések", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "Kora újkor", "desc": "Animált bemutató a felfedezések okairól és a legfontosabb utakról — óra közbeni magyarázathoz."}, {"id": "demo_roma", "title": "A Római Birodalom", "accent": "#FFC24B", "subject": "tortenelem", "topic": "Ókor", "desc": "Animált áttekintés a Római Birodalomról — kivetíthető szemléltetés az órai magyarázathoz."}, {"id": "demo_wwi", "title": "Az első világháború frontjai", "accent": "#FF7A8A", "subject": "tortenelem", "topic": "XX. század", "desc": "Interaktív térkép az első világháború frontvonalairól — a hadszínterek és a frontok bemutatásához."}, {"id": "demo_legkor", "title": "A légkör rétegei", "accent": "#60A5FA", "subject": "foldrajz", "topic": "Fizikai földrajz", "desc": "Animált bemutató a légkör szerkezetéről és rétegeiről — kivetíthető szemléltetés az órai magyarázathoz."}];
-const SUBJECTS = [["tortenelem", "Történelem"], ["foldrajz", "Földrajz"], ["turizmus", "Turizmus-vendéglátás"], ["allampolgari", "Állampolgári ismeretek"], ["termeszettudomany", "Komplex természettudomány"]];
+/* 2026-12: claude.ai-ról átvett anyagok. */
+GAMES.push(
+  {"id": "tempus-okor", "title": "TEMPUS – Az ókor elveszett titkai", "accent": "#B68235", "kind": "Nyomozó kalandjáték", "subject": "tortenelem", "grade": ["9"], "type": "kaland", "desc": "Athén és Róma: hamis bejegyzések felderítése bizonyítékok alapján. Magyar és kínai nyelven."},
+  {"id": "tempus-1848", "title": "TEMPUS – A szabadság évei (1830–1849)", "accent": "#B68235", "kind": "Nyomozó kalandjáték", "subject": "tortenelem", "grade": ["10"], "type": "kaland", "desc": "Reformkor, forradalom és szabadságharc: nyomozás a hamisított időrekordok után."},
+  {"id": "tempus-1920-1939", "title": "TEMPUS – Trianontól a jobbratolódásig", "accent": "#B68235", "kind": "Nyomozó kalandjáték", "subject": "tortenelem", "grade": ["11"], "type": "kaland", "desc": "A Horthy-korszak 1920 és 1939 között, nyomozós feladatokban."},
+  {"id": "tempus-nyugat-dunantul", "title": "TEMPUS – Nyugat-Dunántúl: a hamis prospektus", "accent": "#2F855A", "kind": "Turisztikai nyomozás", "subject": "turizmus", "grade": ["13"], "type": "kaland", "desc": "A régió prospektusába csempészett hibák felkutatása (60–70 perc)."},
+  {"id": "tempus-kozep-dunantul", "title": "TEMPUS – Közép-Dunántúl: a hamis kalauz", "accent": "#2F855A", "kind": "Turisztikai nyomozás", "subject": "turizmus", "grade": ["13"], "type": "kaland", "desc": "A régió kalauzába csempészett hibák felkutatása."},
+  {"id": "tempus-karacsony", "title": "TEMPUS – A karácsony története", "accent": "#A23B3B", "kind": "Osztályfőnöki nyomozás", "subject": "osztalyfonoki", "grade": ["9", "10", "11", "12", "13"], "type": "kaland", "desc": "Karácsonyi különkiadás osztályfőnöki órára, négy nyelven."},
+  {"id": "tempus-advent", "title": "TEMPUS – Az adventi vásár", "accent": "#A23B3B", "kind": "Osztályfőnöki nyomozás", "subject": "osztalyfonoki", "grade": ["9", "10", "11", "12", "13"], "type": "kaland", "desc": "A karácsonyi különkiadás bővített változata, adventi vásárral."},
+  {"id": "varosalapitok", "title": "Városalapítók", "accent": "#B68235", "kind": "Döntési játék", "subject": "tortenelem", "grade": ["9"], "type": "strategia", "desc": "Középkori város alapítása és vezetése 1240-től a nagy pestisig (35–40 perc).", "path": "games/varosalapitok/index.html"},
+  {"id": "agyus-roma", "title": "Ókori Róma – ágyús játék", "accent": "#B68235", "kind": "Ügyességi játék", "subject": "tortenelem", "grade": ["9"], "type": "arcade", "desc": "A leereszkedő mondatok hibás kifejezésének eltalálása és javítása."},
+  {"id": "agyus-athen", "title": "Az athéni demokrácia – ágyús játék", "accent": "#B68235", "kind": "Ügyességi játék", "subject": "tortenelem", "grade": ["9"], "type": "arcade", "desc": "Hibakeresés és javítás az athéni demokrácia témakörében."},
+  {"id": "topografia-a", "title": "Topográfia-gyakorló A – domborzati térkép", "accent": "#2F855A", "kind": "Térképes gyakorló", "subject": "turizmus", "grade": ["13"], "type": "terkep", "desc": "Magyarországi látnivalók helyének gyakorlása domborzati térképen."},
+  {"id": "topografia-b", "title": "Topográfia-gyakorló B – tankönyvi vaktérkép", "accent": "#2F855A", "kind": "Térképes gyakorló", "subject": "turizmus", "grade": ["13"], "type": "terkep", "desc": "Magyarországi látnivalók helyének gyakorlása vaktérképen."},
+  {"id": "adventi-falu", "title": "Adventi falu", "accent": "#A23B3B", "kind": "3D adventi naptár", "subject": "osztalyfonoki", "grade": ["9", "10", "11", "12", "13"], "type": "kattinthato", "desc": "24 házikó, 24 tekercs a karácsony történetéről és szokásairól."},
+  {"id": "egy-hullamhosszon", "title": "Egy hullámhosszon!", "accent": "#7A5AA8", "kind": "Közösségépítő játék", "subject": "osztalyfonoki", "grade": ["9", "10", "11", "12", "13"], "type": "rovid", "desc": "Kivetített kérdések: a diákok a többség válaszát próbálják eltalálni."}
+);
+PRESENTATIONS.push(
+  {"id": "iparosodas", "title": "Az iparosodás hullámai", "accent": "#5FD3F0", "subject": "tortenelem", "grade": "10. évf.", "topic": "Iparosodás", "desc": "Kattintós tanóra térképpel, forráselemzéssel és kvízzel."},
+  {"id": "tengelyhatalmak", "title": "A tengelyhatalmak sikerei", "accent": "#5FD3F0", "subject": "tortenelem", "grade": "11. évf.", "topic": "II. világháború", "desc": "Kattintós tanóra 1939–1941 eseményeiről, forráselemzéssel és kvízzel."},
+  {"id": "anim_rakoczi", "title": "Rákóczi-szabadságharc (1703–1711)", "accent": "#5FD3F0", "subject": "tortenelem", "grade": "10. évf.", "topic": "Kora újkor", "desc": "Érettségi felkészítő diasor."},
+  {"id": "anim_vilagvalsag", "title": "A Nyugat és a gazdasági világválság", "accent": "#5FD3F0", "subject": "tortenelem", "grade": "11. évf.", "topic": "A két világháború között", "desc": "Diasor a 18. lecke anyagához."},
+  {"id": "fenntarthato-vizhasznalat", "title": "Fenntartható vízhasználat", "accent": "#5FD3F0", "subject": "termeszettudomany", "grade": "9. évf.", "topic": "Környezet – 2. lecke", "desc": "Lapozható bemutató a víz útjáról."},
+  {"id": "levegoszennyezes", "title": "Levegőszennyezés", "accent": "#5FD3F0", "subject": "termeszettudomany", "grade": "9. évf.", "topic": "Környezet – 3. lecke", "desc": "Lapozható bemutató a forrásokról, a terjedésről és a mérésről."}
+);
+DEMOS.push(
+  {"id": "anim_antropogenezis", "title": "Az emberré válás", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "Őskor · 9. évf.", "desc": "Animáció az emberré válás folyamatáról."},
+  {"id": "anim_okori_roma", "title": "A római köztársaság", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "Ókor · 9. évf.", "desc": "Animáció a társadalomról, az államszervezetről és a válságról."},
+  {"id": "anim_fuggetlensegi_haboru", "title": "Az amerikai függetlenségi háború", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "Újkor · 10. évf.", "desc": "Animált térkép, 1775–1783."},
+  {"id": "anim_parizsi_bekek", "title": "A Párizs környéki békerendszer", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "1919–1920 · 11. évf.", "desc": "Szakaszokra bontott animáció."},
+  {"id": "anim_trianon", "title": "A trianoni békeszerződés következményei", "accent": "#5FD3F0", "subject": "tortenelem", "topic": "1920 · 11. évf.", "desc": "Animált bemutató térképpel és adatokkal."},
+  {"id": "anim_naptar", "title": "Ökológiai lábnyom és a túlfogyasztás napja", "accent": "#5FD3F0", "subject": "termeszettudomany", "topic": "Környezet · 9. évf.", "desc": "Rövid narrált animáció."}
+);
+const LESSONS = [
+  {"id": "tananyag-romai-koztarsasag", "title": "Római Köztársaság", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["9"], "section": "tananyag", "desc": "Hat lecke és tizenkét gyakorló pálya."},
+  {"id": "athen-agora", "title": "Athéni Agora", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["9"], "section": "tananyag", "desc": "Hét lecke és tizenegy gyakorló pálya az athéni demokráciáról."},
+  {"id": "hidverok", "title": "Hídverők – a reformkor", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["10"], "section": "tananyag", "desc": "Nyolc lecke és tizenkét gyakorló pálya (1830–1848)."},
+  {"id": "pilvax-kor", "title": "Pilvax Kör – 1848", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["10"], "section": "tananyag", "desc": "A forradalom és az áprilisi törvények: nyolc lecke, tizenkét pálya."},
+  {"id": "szabadsagharc-1848", "title": "Szabadságharc 1848–49", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["10"], "section": "tananyag", "desc": "Hat lecke és tizenöt gyakorló pálya."},
+  {"id": "weimar", "title": "Weimartól 1938-ig", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["11"], "section": "tananyag", "desc": "Kilenc lecke és tizenkét gyakorló pálya.", "path": "games/weimar/index.html"},
+  {"id": "tananyag-horthy", "title": "Horthy-korszak és konszolidáció", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "tortenelem", "grade": ["11"], "section": "tananyag", "desc": "Kilenc lecke és tizenkét gyakorló pálya (1919–1941)."},
+  {"id": "utlevel-eszak", "title": "Északi Útlevél", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "turizmus", "grade": ["13"], "section": "tananyag", "desc": "Észak-Magyarország turisztikai régiója: kilenc lecke, tizenkét pálya."},
+  {"id": "utlevel-kozep-dunantul", "title": "Közép-Dunántúli Útlevél", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "turizmus", "grade": ["13"], "section": "tananyag", "desc": "A Közép-Dunántúl régió: nyolc lecke, tizenkét pálya."},
+  {"id": "utlevel-nyugat-dunantul", "title": "Nyugat-Dunántúli Útlevél", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "turizmus", "grade": ["13"], "section": "tananyag", "desc": "A Nyugat-Dunántúl régió: nyolc lecke, tizenhét pálya."},
+  {"id": "hosok-tere", "title": "Hősök tere – interaktív tankönyv", "accent": "#1F6F8B", "kind": "Interaktív tankönyv", "subject": "turizmus", "grade": ["13"], "section": "tananyag", "desc": "Idegenvezető-képzéshez: tankönyvi lapok, feladatok, magyar–angol szószedet."},
+  {"id": "vizfogyasztas", "title": "Vízfogyasztás és vízszennyezés", "accent": "#1F6F8B", "kind": "Tananyag és gyakorló", "subject": "termeszettudomany", "grade": ["9"], "section": "tananyag", "desc": "Hét lecke és tizenöt gyakorló pálya."},
+  {"id": "roma-3d", "title": "Ókori Róma 3D", "accent": "#1F6F8B", "kind": "3D felfedezés", "subject": "tortenelem", "grade": ["9"], "section": "terido", "desc": "Kilenc nevezetes építmény a Kr. u. 315 körüli Rómában."},
+  {"id": "ford-t-modell", "title": "A Ford T-modell összeszerelése", "accent": "#1F6F8B", "kind": "3D felfedezés", "subject": "tortenelem", "grade": ["10"], "section": "terido", "desc": "3D-s film a futószalagos gyártásról, fázisonként léptethető.", "path": "games/ford-t-modell/index.html"}
+];
+const SUBJECTS = [["tortenelem", "Történelem"], ["foldrajz", "Földrajz"], ["turizmus", "Turizmus-vendéglátás"], ["allampolgari", "Állampolgári ismeretek"], ["termeszettudomany", "Komplex természettudomány"], ["osztalyfonoki", "Osztályfőnöki"]];
 /* 3D szabadulószobák: önálló oldalak (jatekok/<azonosító>/), ugyanazon a lapon nyílnak.
    Adatforrás: jatekok/jatekok.json (a mezők 1:1 átvéve). */
 const ESCAPES = [
@@ -424,8 +487,8 @@ const ESCAPES = [
 ];
 
 
-const GRADES=['9','10','11','12'];
-const TYPES=[['kaland','Kaland'],['portre','Portré'],['vita','Vita'],['szabadulo','Szabaduló'],['szokereso','Szókereső'],['forras','Forrás'],['kereszt','Keresztrejtvény'],['eszperente','Nyelvi rejtvény'],['domino','Fogalomlánc'],['strategia','Stratégia'],['rovid','Rövid feladatok'],['kattinthato','Kattintható ábra']];
+const GRADES=['9','10','11','12','13'];
+const TYPES=[['kaland','Kaland'],['portre','Portré'],['vita','Vita'],['szabadulo','Szabaduló'],['szokereso','Szókereső'],['forras','Forrás'],['kereszt','Keresztrejtvény'],['eszperente','Nyelvi rejtvény'],['domino','Fogalomlánc'],['strategia','Stratégia'],['rovid','Rövid feladatok'],['kattinthato','Kattintható ábra'],['arcade','Ügyességi'],['terkep','Térképes']];
 const state={subject:null,grade:null,type:null,open:null,openKind:null,openTrigger:null};
 
 function openFeaturedRome(btn){openItem('iranyitsd-romat','game',btn)}
@@ -439,7 +502,7 @@ function renderSubjectBar(){
     '<button class="schip '+(state.subject===null?'on':'')+'" onclick="setSubject(null)">Minden tantárgy</button>' +
     SUBJECTS.map(function(s){return '<button class="schip '+(state.subject===s[0]?'on':'')+'" onclick="setSubject(\''+s[0]+'\')">'+s[1]+'</button>';}).join('');
 }
-function setSubject(v){ const restore=rememberFilterFocus(); state.subject=v; renderSubjectBar(); renderGrid(); renderEscapes(); renderPres(); renderDemos(); renderFoot(); syncFilterStates(); restore(); }
+function setSubject(v){ const restore=rememberFilterFocus(); state.subject=v; renderSubjectBar(); renderGrid(); renderLessons(); renderEscapes(); renderPres(); renderDemos(); renderFoot(); syncFilterStates(); restore(); }
 
 function renderFilters(){
   document.getElementById('fGrade').innerHTML =
@@ -449,7 +512,7 @@ function renderFilters(){
     '<button class="chip '+(state.type===null?'on':'')+'" onclick="setF(\'type\',null)">Mind</button>' +
     TYPES.map(function(t){return '<button class="chip '+(state.type===t[0]?'on':'')+'" onclick="setF(\'type\',\''+t[0]+'\')">'+t[1]+'</button>';}).join('');
 }
-function setF(k,v){ const restore=rememberFilterFocus(); state[k]=v; renderFilters(); renderGrid(); syncFilterStates(); restore(); }
+function setF(k,v){ const restore=rememberFilterFocus(); state[k]=v; renderFilters(); renderGrid(); renderLessons(); syncFilterStates(); restore(); }
 function rememberFilterFocus(){
   const active=document.activeElement;
   const group=active.closest('#subjectbar, #fGrade, #fType');
@@ -503,6 +566,7 @@ const CARD_ARTWORK = {
   "demo_legkor": "demo-legkor"
 };
 const CINEMATIC_WEBP = new Set(['roma','korona','leveltar','ketforras','kivagyok','nyolckor','junius','demo-felfedezesek','demo-roma','grof','reformkor','szokereso','keresztrejtveny','eszperente','arpadok','iuti','demo-wwi','demo-legkor']);
+['tempus-okor','tempus-1848','tempus-1920-1939','tempus-nyugat-dunantul','tempus-kozep-dunantul','tempus-karacsony','tempus-advent','varosalapitok','agyus-roma','agyus-athen','topografia-a','topografia-b','adventi-falu','egy-hullamhosszon','tananyag-romai-koztarsasag','athen-agora','hidverok','pilvax-kor','szabadsagharc-1848','weimar','tananyag-horthy','utlevel-eszak','utlevel-kozep-dunantul','utlevel-nyugat-dunantul','hosok-tere','vizfogyasztas','roma-3d','ford-t-modell','iparosodas','tengelyhatalmak','anim_rakoczi','anim_vilagvalsag','fenntarthato-vizhasznalat','levegoszennyezes','anim_antropogenezis','anim_okori_roma','anim_fuggetlensegi_haboru','anim_parizsi_bekek','anim_trianon','anim_naptar'].forEach(function(id){ CARD_ARTWORK[id]=id; CINEMATIC_WEBP.add(id); });
 function cardArtwork(id){
   const key=CARD_ARTWORK[id];
   const ext=CINEMATIC_WEBP.has(key)?'webp':'svg';
@@ -523,6 +587,21 @@ function renderGrid(){
       '<div class="tags"><span class="tag fill">'+subjectLabel(g.subject)+'</span>'+g.grade.map(function(x){return '<span class="tag outline">'+x+'. évf.</span>';}).join('')+'</div>'+
       '<div class="go">Megnyitás <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></button>';
   }).join('');
+}
+function renderLessons(){
+  [['tananyag','lessonGrid','lessonEmpty'],['terido','exploreGrid','exploreEmpty']].forEach(function(s){
+    const list=LESSONS.filter(function(g){
+      return g.section===s[0] && (state.subject===null || g.subject===state.subject) &&
+             (state.grade===null || g.grade.indexOf(state.grade)>=0); });
+    document.getElementById(s[2]).style.display = list.length? 'none':'block';
+    document.getElementById(s[1]).innerHTML = list.map(function(g){
+      return '<button class="card" onclick="openItem(\''+g.id+'\',\'lesson\',this)">'+
+        cardArtwork(g.id)+
+        '<div class="kind">'+g.kind+'</div><h3>'+g.title+'</h3><p>'+g.desc+'</p>'+
+        '<div class="tags"><span class="tag fill">'+subjectLabel(g.subject)+'</span>'+g.grade.map(function(x){return '<span class="tag outline">'+x+'. évf.</span>';}).join('')+'</div>'+
+        '<div class="go">Megnyitás <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></button>';
+    }).join('');
+  });
 }
 function renderEscapes(){
   const list=ESCAPES.filter(function(e){ return state.subject===null || e.subject===state.subject; });
@@ -570,15 +649,17 @@ function renderFoot(){
   const pc=PRESENTATIONS.filter(function(d){return state.subject===null||d.subject===state.subject;}).length;
   const ec=ESCAPES.filter(function(e){return state.subject===null||e.subject===state.subject;}).length;
   document.getElementById('footText').textContent =
-    gc+' gyakorlófeladat · '+ec+' szabadulószoba · '+pc+' interaktív bemutató · '+dc+' szemléltető anyag — Tanári Játéktár';
+    gc+' gyakorlófeladat · '+LESSONS.filter(function(x){return state.subject===null||x.subject===state.subject;}).length+' tananyag és 3D felfedezés · '+ec+' szabadulószoba · '+pc+' interaktív bemutató · '+dc+' szemléltető anyag — Tanári Játéktár';
 }
 
 /* Relatív útvonalak a lejátszóhoz. */
 function resolvePath(id, kind){
+  const item=[].concat(GAMES,LESSONS,PRESENTATIONS,DEMOS).filter(function(x){return x.id===id;})[0];
+  if(item && item.path) return item.path;
   return (kind==='demo' || kind==='pres' ? 'demos/' : 'games/') + id + '.html';
 }
 function openItem(id, kind, triggerEl){
-  const src = kind==='demo' ? DEMOS : (kind==='pres' ? PRESENTATIONS : GAMES);
+  const src = kind==='demo' ? DEMOS : (kind==='pres' ? PRESENTATIONS : (kind==='lesson' ? LESSONS : GAMES));
   const g = src.filter(function(x){return x.id===id;})[0];
   if(!g || state.open) return;
   state.open = g; state.openKind = kind;
@@ -641,7 +722,7 @@ document.addEventListener('click',function(e){
 });
 window.matchMedia('(min-width:801px)').addEventListener('change',closeSiteNav);
 
-renderSubjectBar(); renderFilters(); renderGrid(); renderEscapes(); renderPres(); renderDemos(); renderFoot(); syncFilterStates();
+renderSubjectBar(); renderFilters(); renderGrid(); renderLessons(); renderEscapes(); renderPres(); renderDemos(); renderFoot(); syncFilterStates();
 </script>
 </body>
 </html>

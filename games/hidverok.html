@@ -1,0 +1,1066 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hídverők</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Elrendezés: kezdőlap (leckék + pályák), lecke- és pályanézet; tintakék fejléc aranyló lánccsíkkal, Lánchíd-hero, bordó kiemelés. */
+:root{
+  --bg:#F6F4F1; --panel:#FFFFFF; --panel2:#EFEAE4; --fg:#1C1A22; --muted:#5A5560; --line:#D6CEC6;
+  --accent:#7D2638; --on-accent:#FFFFFF; --head:#5E1B2A; --red:#94570F; --gold:#B07D18;
+  --sea:#1F2A3A; --on-sea:#FFFFFF; --sea-line:#B07D18; --hero-gold:#E7B75A;
+  --ok:#2F7A46; --bad:#B03A2E; --okbg:#DDEFE3; --badbg:#F6DEDA;
+  --c1:#7D2638; --c2:#2F5D8A; --c3:#B07D18; --c4:#6B6670;
+  --t-fh:#2F5D8A; --t-lib:#7D2638; --t-cen:#3E7A57; --t-fm:#B07D18;
+  --disp:'Libre Caslon Text',Georgia,'Times New Roman',serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141218; --panel:#1E1B23; --panel2:#28232F; --fg:#ECE8EF; --muted:#ADA6B3; --line:#3A3342;
+    --accent:#E08A9B; --on-accent:#141218; --head:#F2B3C0; --red:#E3A85A; --gold:#F0C14B;
+    --sea:#1A2230; --on-sea:#FFFFFF; --sea-line:#B07D18; --hero-gold:#E7B75A;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#E08A9B; --c2:#86B4E3; --c3:#F0C14B; --c4:#ADA6B3;
+    --t-fh:#86B4E3; --t-lib:#E08A9B; --t-cen:#7CC596; --t-fm:#F0C14B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#141218; --panel:#1E1B23; --panel2:#28232F; --fg:#ECE8EF; --muted:#ADA6B3; --line:#3A3342;
+    --accent:#E08A9B; --on-accent:#141218; --head:#F2B3C0; --red:#E3A85A; --gold:#F0C14B;
+    --sea:#1A2230; --on-sea:#FFFFFF; --sea-line:#B07D18; --hero-gold:#E7B75A;
+    --ok:#7CCB92; --bad:#EE8F83; --okbg:#173B26; --badbg:#46201C;
+    --c1:#E08A9B; --c2:#86B4E3; --c3:#F0C14B; --c4:#ADA6B3;
+    --t-fh:#86B4E3; --t-lib:#E08A9B; --t-cen:#7CC596; --t-fm:#F0C14B;
+    color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0; padding-inline:clamp(16px,4vw,32px); background:var(--bg); color:var(--fg); font-family:var(--body); font-size:17px; line-height:1.5}
+button,input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.wrap{max-width:960px; margin-inline:auto; width:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1{font-family:var(--disp); font-weight:700; font-size:clamp(2.3rem,7vw,3.8rem); line-height:1.02}
+h2{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.12; color:var(--head)}
+h3{font-size:1.1rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+/* fejléc */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--sea)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px}
+.brand{background:none; border:0; padding:6px 0; cursor:pointer; font-family:var(--disp); font-weight:700; font-size:1.3rem; letter-spacing:.04em; color:var(--on-sea)}
+.stat{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+.pill{display:inline-flex; gap:6px; align-items:center; padding:4px 12px; border:1px solid var(--line); background:var(--panel); border-radius:999px; font-weight:700; font-size:.92rem; font-variant-numeric:tabular-nums}
+.pill.xp{border-color:var(--gold)}
+.tricolor{display:flex; height:6px}
+.tricolor i{flex:1}
+.tricolor i:nth-child(1){background:var(--fr)} .tricolor i:nth-child(2){background:var(--fw)} .tricolor i:nth-child(3){background:var(--fg2)}
+
+/* hero */
+.hero{margin-top:18px; background:var(--sea); color:var(--on-sea); border-radius:6px; padding:clamp(18px,4vw,32px); display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; align-items:center; border:4px solid var(--sea-line)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.hero p{max-width:48ch}
+.hero .eyebrow{font-family:var(--disp); font-style:italic; letter-spacing:.06em; color:var(--hero-gold); font-size:1.05rem}
+.hero svg{width:100%; max-width:230px; height:auto; justify-self:center}
+.meter{height:10px; background:rgba(255,255,255,.2); border-radius:5px; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--hero-gold); width:0; transition:width .4s}
+
+/* szakaszok, csempék */
+.sec{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.secnum{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:1.1rem; margin-right:8px; vertical-align:4px; font-family:var(--body)}
+.map{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:12px}
+.tile{display:grid; grid-template-columns:44px 1fr; gap:12px; text-align:left; padding:12px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; min-width:0}
+.tile:hover{border-color:var(--accent); background:var(--panel2)}
+.tile .no{width:44px; height:44px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.25rem}
+.tile.done .no{background:var(--gold); color:#14201A}
+.tile .tt{font-weight:700; line-height:1.2}
+.tile .tg{font-size:.9rem; color:var(--muted)}
+.tile .st{margin-top:4px; display:flex; gap:2px}
+.ltile .no{border-radius:10px; background:var(--panel2); color:var(--accent); border:2px solid var(--accent)}
+.ltile.done .no{background:var(--ok); color:var(--on-accent); border-color:var(--ok)}
+.ltile .lstate{font-weight:700}
+.ltile.done .lstate{color:var(--ok)}
+.star{width:18px; height:18px}
+.star path{fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linejoin:round}
+.star.on path{fill:var(--gold)}
+.ico{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:-4px; margin-right:6px}
+
+/* gombok */
+.btn{min-height:46px; padding:8px 18px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.small{min-height:38px; padding:4px 12px; font-size:.92rem}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.back{margin-top:14px}
+
+/* pálya- és leckenézet */
+.lvhead{display:flex; gap:14px; align-items:flex-start; margin:14px 0 18px}
+.lvno{flex:none; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-family:var(--disp); font-weight:700; font-size:1.4rem}
+.lsno{border-radius:10px}
+.lvhead p{margin-top:4px}
+.eyebrow-s{font-family:var(--disp); font-style:italic; color:var(--red); font-size:1rem}
+.game{display:flex; flex-direction:column; gap:14px; min-width:0}
+.pbar{height:8px; background:var(--line); border-radius:4px; overflow:hidden}
+.pbar span{display:block; height:100%; background:var(--accent); transition:width .25s}
+.pmeta{display:flex; justify-content:space-between; gap:10px; font-size:.9rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.pcard{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:clamp(18px,4vw,30px); min-height:130px; display:flex; align-items:center; justify-content:center; text-align:center; animation:pop .25s ease-out}
+.pq{font-size:clamp(1.15rem,3vw,1.45rem); font-weight:600; line-height:1.35; text-wrap:balance}
+@keyframes pop{from{transform:translateY(8px) scale(.98); opacity:0} to{transform:none; opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.ctx{margin:0; background:var(--panel2); border-left:5px solid var(--red); border-radius:0 6px 6px 0; padding:12px 16px; font-family:var(--disp); font-size:1.08rem}
+.ctx b{font-family:var(--body)}
+.popts{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{padding:14px 16px; min-height:54px; border:2px solid var(--line); background:var(--panel); border-radius:8px; cursor:pointer; font-weight:700; text-align:center; min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.bad{border-color:var(--bad); background:var(--badbg)}
+.opt:disabled{cursor:default; color:var(--fg)}
+.pfb{border-radius:6px; padding:12px 16px; display:flex; flex-direction:column; gap:10px}
+.pfb.ok{background:var(--okbg); border:1px solid var(--ok)}
+.pfb.bad{background:var(--badbg); border:1px solid var(--bad)}
+.verdict{padding:10px 14px; border-radius:6px; font-weight:600}
+.verdict.ok{background:var(--okbg)} .verdict.bad{background:var(--badbg)}
+
+/* eredmény */
+.result{text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; padding-block:10px}
+.result .stars{display:flex; gap:6px}
+.result .star{width:48px; height:48px}
+.big{font-variant-numeric:tabular-nums; font-weight:700}
+.fact{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; text-align:left; max-width:62ch}
+.fact h3{margin-bottom:6px; color:var(--red)}
+.done-badge{width:64px; height:64px; border-radius:50%; background:var(--ok); color:var(--on-accent); display:grid; place-items:center; font-size:2rem; font-weight:700}
+
+/* sorrend-rakó */
+.pool{display:flex; flex-wrap:wrap; gap:10px}
+.ocard{padding:10px 14px; background:var(--panel); border:2px solid var(--line); border-radius:6px; cursor:pointer; text-align:left; max-width:100%; min-width:0}
+.ocard[aria-pressed=true]{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; counter-reset:sl}
+.slot{counter-increment:sl; min-height:96px; padding:10px; border:2px dashed var(--line); border-radius:6px; background:transparent; cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:4px; min-width:0}
+.slot::before{content:counter(sl) "."; font-family:var(--disp); font-weight:700; color:var(--red)}
+.slot.full{border-style:solid; background:var(--panel)}
+.slot.ok{border-color:var(--ok); background:var(--okbg)}
+.slot .yr{font-weight:700; color:var(--accent)}
+
+/* tanulás */
+.goals{background:var(--panel2); border-radius:8px; padding:14px 16px}
+.goals h3{margin-bottom:6px; color:var(--head)}
+.goals ul,.ls-body ul,.fact ul,.pc ul{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:4px}
+.ls-card{background:var(--panel); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:8px; padding:clamp(16px,4vw,26px); display:flex; flex-direction:column; gap:16px; animation:pop .25s ease-out; min-width:0}
+.ls-h{font-family:var(--disp); font-size:clamp(1.35rem,3.5vw,1.75rem); color:var(--head)}
+.ls-body{font-size:1.08rem; line-height:1.6; max-width:68ch; display:flex; flex-direction:column; gap:10px}
+.ls-body b{color:var(--head)}
+.ls-vis{min-width:0}
+.ls-terms{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.term{background:var(--panel2); border-radius:6px; padding:6px 10px; font-size:.92rem}
+.term b{color:var(--accent)}
+.ls-dots{display:flex; gap:6px; align-items:center}
+.ls-dots i{flex:1; height:8px; border-radius:4px; background:var(--line)}
+.ls-dots i.done{background:var(--accent)}
+.ls-dots i.now{background:var(--red)}
+.ls-dots i.q{flex:.5; background:transparent; outline:2px dashed var(--muted); outline-offset:-2px}
+.ls-nav{justify-content:space-between}
+.flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.flow-b{flex:1 1 140px; background:var(--panel2); border:2px solid var(--accent); border-radius:8px; padding:10px 12px; font-weight:600; text-align:center; min-width:0}
+.flow-b small{display:block; color:var(--red); font-weight:700}
+.flow-ar{font-size:1.4rem; color:var(--accent); font-weight:700}
+@media (max-width:520px){.flow{flex-direction:column; align-items:stretch} .flow-ar{transform:rotate(90deg); text-align:center}}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px}
+.pc > div{border-radius:8px; padding:12px 14px; border:2px solid var(--line); background:var(--panel2); display:flex; flex-direction:column; gap:6px; min-width:0}
+.pc .pro{border-color:var(--ok); background:var(--okbg)}
+.pc .con{border-color:var(--bad); background:var(--badbg)}
+.pc .neu{border-color:var(--accent)}
+.tip{border-left:5px solid var(--gold); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0}
+.quote{border-left:5px solid var(--red); background:var(--panel2); padding:10px 14px; border-radius:0 6px 6px 0; font-family:var(--disp); font-size:1.1rem}
+.quote small{display:block; font-family:var(--body); font-size:.85rem; color:var(--muted); margin-top:4px}
+.groups{display:flex; flex-wrap:wrap; gap:8px}
+.grp{padding:8px 12px; border-radius:999px; font-weight:700; font-size:.92rem; border:2px solid var(--accent); background:var(--panel2)}
+.grp.out{border-color:var(--bad); background:var(--badbg)}
+
+/* napi idővonal */
+.day{display:flex; flex-direction:column; gap:0; border-left:4px solid var(--accent); margin-left:10px}
+.day .ev{position:relative; padding:4px 0 14px 22px}
+.day .ev::before{content:''; position:absolute; left:-11px; top:6px; width:18px; height:18px; border-radius:50%; background:var(--panel); border:4px solid var(--accent)}
+.day .ev.red::before{border-color:var(--red)}
+.day .tm{font-family:var(--disp); font-style:italic; color:var(--red); font-weight:700}
+
+/* 12 pont nyomtatvány */
+.sheet{background:var(--panel); border:1px solid var(--line); box-shadow:0 2px 0 var(--line); padding:clamp(16px,4vw,28px); max-width:560px; margin-inline:auto; font-family:var(--disp); width:100%}
+.sheet h4{text-align:center; font-size:clamp(1.3rem,4vw,1.7rem); letter-spacing:.04em; margin-bottom:4px}
+.sheet .sub{text-align:center; font-style:italic; color:var(--muted); margin-bottom:12px; font-size:.95rem}
+.sheet ol{margin:0; padding-left:2em; display:flex; flex-direction:column; gap:4px; font-size:1.06rem}
+.sheet li{padding:2px 6px; border-radius:3px; transition:background .2s, opacity .2s}
+.sheet .motto{text-align:center; font-weight:700; letter-spacing:.06em; margin-top:12px; font-size:1.15rem}
+.sheet.filt li{opacity:.3}
+.sheet.filt li.hl{opacity:1}
+.sheet li.cat0.hl{background:color-mix(in srgb,var(--c1) 22%,transparent)}
+.sheet li.cat1.hl{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.sheet li.cat2.hl{background:color-mix(in srgb,var(--c3) 30%,transparent)}
+.chipbar{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.chipbtn{min-height:40px; padding:4px 14px; border:2px solid var(--line); background:var(--panel); border-radius:999px; cursor:pointer; font-weight:700; font-size:.92rem; display:inline-flex; gap:8px; align-items:center}
+.chipbtn[aria-pressed=true]{border-color:var(--accent); background:var(--panel2)}
+.chipbtn i{width:12px; height:12px; border-radius:50%; display:inline-block}
+.tbl-wrap{overflow-x:auto}
+table.st{border-collapse:collapse; width:100%; min-width:520px; font-size:.95rem}
+table.st th,table.st td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+table.st th{font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap}
+.badge.y{background:var(--okbg); color:var(--ok); border:1px solid var(--ok)}
+.badge.p{background:color-mix(in srgb,var(--gold) 18%,transparent); color:var(--gold); border:1px solid var(--gold)}
+.badge.n{background:var(--badbg); color:var(--bad); border:1px solid var(--bad)}
+
+/* kormány */
+.cab{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); gap:10px}
+.mn{display:flex; flex-direction:column; gap:2px; text-align:left; padding:10px 12px; border-radius:6px; border:2px solid var(--line); background:var(--panel); cursor:pointer; border-left-width:8px; min-width:0}
+.mn b{font-size:1rem}
+.mn span{font-size:.88rem; color:var(--muted)}
+.mn.pm{grid-column:1/-1; border-left-width:8px}
+.mn[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.k-lib{border-left-color:var(--k-lib)} .k-cen{border-left-color:var(--k-cen)} .k-kl{border-left-color:var(--k-kl)} .k-pk{border-left-color:var(--k-pk)} .k-kon{border-left-color:var(--k-kon)}
+.klegend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.88rem}
+.klegend span{display:inline-flex; gap:6px; align-items:center}
+.klegend i{width:14px; height:14px; border-radius:3px; display:inline-block}
+.infobox{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-height:60px}
+
+/* államszervezet */
+.state{display:grid; grid-template-columns:1fr; gap:8px; max-width:620px; margin-inline:auto; width:100%}
+.sbox{border:2px solid var(--accent); border-radius:8px; padding:10px 14px; background:var(--panel); text-align:center}
+.sbox b{display:block; font-family:var(--disp); font-size:1.12rem}
+.sbox span{font-size:.9rem; color:var(--muted)}
+.sbox.king{border-color:var(--gold)}
+.sbox.gov{border-color:var(--red)}
+.sarrow{text-align:center; font-size:.85rem; font-weight:700; color:var(--muted)}
+.srow{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sbox.dash{border-style:dashed; border-color:var(--bad)}
+
+/* diagram */
+.charts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px}
+.chart{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.chart svg{width:100%; height:auto}
+.chart h4{font-size:.95rem}
+.chart .cap{font-size:.82rem; color:var(--muted)}
+.ax{stroke:var(--line); stroke-width:1}
+.axt{fill:var(--muted); font:12px var(--body)}
+.lbl{fill:var(--fg); font:700 14px var(--body)}
+
+/* emlékezet idővonal */
+.yl{display:flex; flex-direction:column; gap:8px}
+.yl .y{display:grid; grid-template-columns:64px 1fr; gap:10px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px}
+.yl .y b{font-family:var(--disp); font-size:1.15rem; color:var(--red)}
+.yl .y.hi{border-color:var(--accent); background:var(--panel2)}
+
+/* kártyák */
+.fc{width:100%; min-height:190px; background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:20px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:pop .25s ease-out}
+.fc .t{font-family:var(--disp); font-weight:700; font-size:clamp(1.5rem,5vw,2.2rem); color:var(--accent)}
+.fc .d{font-size:1.1rem; max-width:46ch}
+.fc .hint{font-size:.85rem; color:var(--muted)}
+
+/* térkép */
+.amap{display:flex; flex-direction:column; gap:10px; min-width:0}
+.amap-layers{display:flex; flex-wrap:wrap; gap:8px}
+.amap-tg{min-height:40px; padding:4px 12px; border:2px solid var(--line); background:var(--panel); border-radius:999px; cursor:pointer; font-weight:700; font-size:.92rem}
+.amap-tg[aria-pressed=true]{border-color:var(--accent); background:var(--panel2)}
+.amap-tg[aria-pressed=false]{opacity:.6; text-decoration:line-through}
+.amap-frame{border:3px solid var(--accent); border-radius:8px; overflow:hidden; background:var(--map-sea); max-width:100%}
+.amap-frame svg{display:block; width:100%; height:auto}
+.am-sea{fill:var(--map-sea)}
+.am-land{fill:var(--map-land); stroke:var(--map-coast); stroke-width:.7}
+.am-layer{transition:opacity .2s}
+.am-off{opacity:0; pointer-events:none}
+.am-ppl{fill:var(--map-reg); font:italic 600 13px var(--body)}
+.am-emp{fill:var(--map-reg); font:700 13px var(--disp); letter-spacing:.22em}
+.am-arrow{stroke:var(--map-arrow); stroke-width:2.2; fill:none; stroke-dasharray:6 4}
+.am-mk{cursor:pointer; outline:none}
+.am-hit{fill:transparent}
+.am-rev{fill:var(--map-rev); stroke:var(--map-halo); stroke-width:2.5}
+.am-gath{fill:var(--map-gath); stroke:var(--map-halo); stroke-width:2}
+.am-other{fill:var(--panel); stroke:var(--map-text); stroke-width:2}
+.am-name{fill:var(--map-text); font:700 13px var(--body); paint-order:stroke; stroke:var(--map-halo); stroke-width:3.5px; stroke-linejoin:round}
+.am-date{fill:var(--map-rev); font:700 12px var(--body); paint-order:stroke; stroke:var(--map-halo); stroke-width:3.5px}
+.am-nonames .am-name,.am-nonames .am-date{display:none}
+.am-mk:focus-visible .am-hit,.am-mk.am-sel .am-hit{stroke:var(--accent); stroke-width:3; fill:var(--map-halo); fill-opacity:.35}
+.am-mk.am-good .am-hit{stroke:var(--ok); stroke-width:4; fill:var(--okbg); fill-opacity:.85}
+.am-mk.am-bad .am-hit{stroke:var(--bad); stroke-width:4; fill:var(--badbg); fill-opacity:.85}
+.am-mk.am-good .am-name,.am-mk.am-bad .am-name{display:inline}
+.amap-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9rem; align-items:center}
+.amap-legend span{display:inline-flex; gap:6px; align-items:center}
+.amap-legend i{display:inline-block; width:14px; height:14px; border-radius:50%}
+.amap-legend .lg-rev{background:var(--map-rev)}
+.amap-legend .lg-gath{background:var(--map-gath)}
+.amap-legend .lg-oth{background:var(--panel); border:2px solid var(--map-text)}
+.amap-legend .lg-arr{width:22px; height:0; border-radius:0; border-top:3px dashed var(--map-arrow)}
+.amap-src{width:100%; color:var(--muted); font-size:.82rem}
+.amap-info{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 14px; min-height:64px}
+.amap-info h3{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:4px}
+.amap-tag{font-size:.75rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--panel2)}
+.amap-tag.rev{background:var(--map-rev); color:#FFFFFF}
+
+
+/* reformkor */
+.chainbar{height:6px; background:repeating-linear-gradient(90deg,var(--hero-gold) 0 16px,transparent 16px 20px)}
+.waffle{display:grid; grid-template-columns:repeat(20,1fr); gap:5px; max-width:460px; margin-inline:auto; width:100%}
+.waffle i{aspect-ratio:1; border-radius:50%; background:var(--line)}
+.waffle i.hl{background:var(--accent); box-shadow:0 0 0 3px var(--hero-gold)}
+.dietbar{display:flex; flex-wrap:wrap; gap:8px}
+.tend{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:10px}
+.tcard{background:var(--panel); border:1px solid var(--line); border-top:6px solid; border-radius:6px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.tcard h4{font-family:var(--disp); font-size:1.1rem}
+.t-fh{border-top-color:var(--t-fh)} .t-lib{border-top-color:var(--t-lib)} .t-cen{border-top-color:var(--t-cen)} .t-fm{border-top-color:var(--t-fm)}
+.cmp{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-top:12px}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}}
+.cside{background:var(--panel); border:2px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+.cside.sz{border-color:var(--c2)} .cside.ko{border-color:var(--c1)}
+.cside h4{font-family:var(--disp); margin-bottom:6px}
+.cmid{align-self:center; justify-self:center; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.82rem; color:var(--muted); text-align:center; max-width:140px}
+.works{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); gap:8px; margin-top:12px}
+.wk{background:var(--panel); border:1px solid var(--line); border-left:6px solid; border-radius:6px; padding:10px 12px; font-weight:600; transition:opacity .2s}
+.wk.c0{border-left-color:var(--c1)} .wk.c1{border-left-color:var(--c2)} .wk.c2{border-left-color:var(--c3)}
+.wk.dimmed{opacity:.25}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+.foot{margin-block:30px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button">Hídverők</button>
+    <div class="stat"><span class="pill" id="rankPill"></span><span class="pill xp" id="xpPill"></span></div>
+  </div>
+  <div class="chainbar" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Tananyag és gyakorló · 16. lecke · Reformkor</p>
+        <h1>Hídverők</h1>
+        <p style="margin-top:10px">Nyolc lecke és tizenkét gyakorló pálya a reformkorról (1830–1848), amikor hidat kezdtek építeni a rendi és a polgári Magyarország között. Tanuld meg lépésről lépésre a tankönyv 112–115. oldalának anyagát, aztán gyűjts pontokat, és lépj feljebb a joghallgatótól „a legnagyobb magyarig”.</p>
+        <div style="margin-top:12px"><div class="meter"><span id="meterBar"></span></div><p class="small" id="meterTxt" style="margin-top:6px"></p></div>
+      </div>
+      <svg viewBox="0 0 320 190" role="img" aria-label="A Lánchíd sziluettje">
+        <rect x="0" y="150" width="320" height="40" fill="rgba(255,255,255,.10)"/>
+        <path d="M0 162 Q40 156 80 162 T160 162 T240 162 T320 162" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+        <g stroke="var(--hero-gold)" stroke-width="1.2" opacity=".8"><line x1="8.7" y1="97.5" x2="8.7" y2="120" /><line x1="17.3" y1="97.9" x2="17.3" y2="120" /><line x1="26.0" y1="97.2" x2="26.0" y2="120" /><line x1="34.7" y1="95.6" x2="34.7" y2="120" /><line x1="43.3" y1="92.8" x2="43.3" y2="120" /><line x1="52.0" y1="89.0" x2="52.0" y2="120" /><line x1="60.7" y1="84.1" x2="60.7" y2="120" /><line x1="69.3" y1="78.2" x2="69.3" y2="120" /><line x1="78.0" y1="71.2" x2="78.0" y2="120" /><line x1="86.7" y1="63.2" x2="86.7" y2="120" /><line x1="95.3" y1="54.1" x2="95.3" y2="120" /><line x1="130.3" y1="56.8" x2="130.3" y2="120" /><line x1="138.7" y1="67.3" x2="138.7" y2="120" /><line x1="147.0" y1="75.5" x2="147.0" y2="120" /><line x1="155.3" y1="81.3" x2="155.3" y2="120" /><line x1="163.7" y1="84.8" x2="163.7" y2="120" /><line x1="172.0" y1="86.0" x2="172.0" y2="120" /><line x1="180.3" y1="84.8" x2="180.3" y2="120" /><line x1="188.7" y1="81.3" x2="188.7" y2="120" /><line x1="197.0" y1="75.5" x2="197.0" y2="120" /><line x1="205.3" y1="67.3" x2="205.3" y2="120" /><line x1="213.7" y1="56.8" x2="213.7" y2="120" /><line x1="248.6" y1="54.1" x2="248.6" y2="120" /><line x1="257.2" y1="63.2" x2="257.2" y2="120" /><line x1="265.8" y1="71.2" x2="265.8" y2="120" /><line x1="274.2" y1="78.2" x2="274.2" y2="120" /><line x1="282.6" y1="84.1" x2="282.6" y2="120" /><line x1="291.0" y1="89.0" x2="291.0" y2="120" /><line x1="299.3" y1="92.8" x2="299.3" y2="120" /><line x1="307.6" y1="95.6" x2="307.6" y2="120" /><line x1="315.8" y1="97.2" x2="315.8" y2="120" /></g>
+        <g fill="none" stroke="var(--hero-gold)" stroke-width="3.2" stroke-linecap="round">
+          <path d="M0 96 Q52 108 104 44"/><path d="M0 104 Q52 116 104 52"/>
+          <path d="M122 44 Q172 128 222 44"/><path d="M122 52 Q172 136 222 52"/>
+          <path d="M240 44 Q292 108 340 96"/><path d="M240 52 Q292 116 340 104"/>
+        </g>
+        <rect x="0" y="120" width="320" height="8" fill="var(--on-sea)"/>
+        <g fill="var(--on-sea)"><rect x="96" y="34" width="34" height="116"/><rect x="214" y="34" width="34" height="116"/><rect x="92" y="28" width="42" height="8"/><rect x="210" y="28" width="42" height="8"/></g>
+        <g fill="var(--sea)"><path d="M104 150V82a9 9 0 0 1 18 0v68z"/><path d="M222 150V82a9 9 0 0 1 18 0v68z"/></g>
+      </svg>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">1</span>Tanulj</h2>
+      <p class="muted">Nyolc rövid lecke a tankönyv és a tanári jegyzet alapján. Olvasd végig a saját tempódban, nézd meg az ábrákat, a végén ellenőrizd magad. Billentyűzeten a ← és → nyilakkal is lapozhatsz.</p>
+      <div class="map" id="lessons"></div>
+    </div>
+    <div class="sec">
+      <h2><span class="secnum">2</span>Gyakorolj</h2>
+      <p class="muted">Tizenkét pálya. Bármelyiket kezdheted, de a legjobb, ha előbb a hozzá tartozó leckét tanulod meg. A pontjaid és csillagaid ezen az eszközön megmaradnak.</p>
+      <div class="map" id="levels"></div>
+    </div>
+    <div class="foot">
+      <p class="small muted">Forrás: tankönyv, 16. A politika színterei és vitái (112–115. o.), valamint a tanári jegyzet (Reformkor, 1830–48).</p>
+      <button class="btn small" type="button" id="resetBtn">Haladás törlése</button>
+    </div>
+  </section>
+
+  <section id="vLesson" hidden>
+    <button class="btn small back" type="button" id="lsBack">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno lsno" id="lsNo"></span><div><p class="eyebrow-s" id="lsPer"></p><h2 id="lsTitle"></h2></div></div>
+    <div class="game" id="lesson"></div>
+  </section>
+
+  <section id="vLevel" hidden>
+    <button class="btn small back" type="button" id="backBtn">← Kezdőlap</button>
+    <div class="lvhead"><span class="lvno" id="lvNo"></span><div><h2 id="lvTitle"></h2><p class="muted" id="lvIntro"></p></div></div>
+    <div class="game" id="game" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const $=(s,r)=>(r||document).querySelector(s);
+  const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+  const NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* ---------- mentett haladás ---------- */
+  const KEY='hidverok-v1';
+  let S={best:{},stars:{},learn:{}};
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.best&&o.stars)S=o}}catch(e){}
+  if(!S.learn)S.learn={};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function totalXP(){let t=0;for(const k in S.best)t+=S.best[k];return t}
+  const RANKS=[[0,'Joghallgató'],[60,'Hírlapolvasó'],[160,'Kaszinótag'],[300,'Megyei követ'],[500,'Vezércikkíró'],[760,'A legnagyobb magyar']];
+  function rankOf(x){let r=RANKS[0];RANKS.forEach(k=>{if(x>=k[0])r=k});return r}
+  function nextRank(x){return RANKS.filter(k=>k[0]>x)[0]}
+
+  const ICONS={
+    columns:'<path d="M3 9l9-5 9 5zM4 20h16M6 10v10M10 10v10M14 10v10M18 10v10"/>',
+    bridge:'<path d="M2 16h20M6 8v12M18 8v12M2 12q4 5 4-4M6 8q6 10 12 0M18 8q0 9 4 4"/>',
+    city:'<path d="M3 21V9l5-3v15M8 21V4l7 3v14M15 21v-9l6 2v7M2 21h20"/>',
+    news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/>',
+    line:'<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 5v5M12 14v5M18 5v5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    press:'<path d="M6 3h12v5H6zM4 8h16v8H4zM7 16v5h10v-5"/><path d="M8 12h8"/>',
+    people:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14.5 20c0-3 1.8-5 4-5s3.5 2 3.5 5"/>',
+    scroll:'<path d="M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H7a3 3 0 0 0 3-3V6a2 2 0 0 0-3-2zM7 4a2 2 0 0 0-2 2v2h3"/><path d="M12 9h5M12 13h5"/>',
+    ballot:'<path d="M4 11h16v9H4z"/><path d="M8 11V4h8v7M10 7h4"/>',
+    split:'<path d="M12 3v6M12 9l-7 5M12 9l7 5M5 14v6M19 14v6M12 9v11"/>',
+    map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    lens:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+    flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    cards:'<rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
+    trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>'
+  };
+  function icon(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>'}
+  function starSvg(on){return '<svg class="star'+(on?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7 6.1 20.8l1.2-6.5L2.5 9.7l6.6-.9z"/></svg>'}
+  function starsRow(n){return starSvg(n>=1)+starSvg(n>=2)+starSvg(n>=3)}
+
+  /* ---------- játékmotor ---------- */
+  let G=null, keyHandler=null;
+  function play(box,items,cfg,done){
+    const queue=shuffle(items).map(i=>Object.assign({},i));
+    let idx=0, locked=false;
+    function render(){
+      if(idx>=queue.length){keyHandler=null;done();return}
+      const it=queue[idx];
+      const base=it.o||cfg.options;
+      let opts=base.map((t,k)=>({k:k,t:t}));
+      if(it.o&&cfg.shuffle!==false)opts=shuffle(opts);
+      locked=false;
+      box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div>'+
+        '<div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+        (it.ctx?'<blockquote class="ctx">'+it.ctx+'</blockquote>':'')+
+        '<div class="pcard"><p class="pq">'+it.q+'</p></div><div class="popts" id="po"></div><div id="pf"></div>';
+      const po=$('#po',box), btns=[];
+      opts.forEach((o,n)=>{
+        const b=document.createElement('button');b.type='button';b.className='opt';
+        b.textContent=(opts.length>2?(n+1)+'. ':'')+o.t;
+        b.addEventListener('click',()=>answer(o,b));
+        po.appendChild(b);btns.push(b);
+      });
+      keyHandler=function(e){
+        const t=e.target&&e.target.tagName;if(t==='INPUT')return;
+        if(!locked){
+          if(e.key==='ArrowLeft'&&opts.length===2){e.preventDefault();btns[0].click()}
+          else if(e.key==='ArrowRight'&&opts.length===2){e.preventDefault();btns[1].click()}
+          else if(/^[1-5]$/.test(e.key)&&opts.length>2&&btns[+e.key-1]){btns[+e.key-1].click()}
+        }else if(e.key==='Enter'){const nx=$('#pn',box);if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+      };
+      function answer(o,b){
+        if(locked)return;locked=true;
+        const ok=(o.k===it.a);
+        btns.forEach((x,n)=>{x.disabled=true;if(opts[n].k===it.a)x.classList.add('ok')});
+        let gain=0;
+        if(!it._r){G.total++;if(ok){G.ok++;gain=10}}else if(ok){gain=4}
+        G.xp+=gain;
+        if(!ok){b.classList.add('bad');$('.pcard',box).classList.add('shake');if(!it._r){const c=Object.assign({},it);c._r=true;queue.push(c)}}
+        const fb=$('#pf',box);
+        fb.className='pfb '+(ok?'ok':'bad');
+        fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A jó válasz: <b>'+base[it.a]+'</b>.')+'</div>'+(it.f?'<div>'+it.f+'</div>':'')+
+          '<div><button class="btn primary" type="button" id="pn">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
+        $('#pn',box).addEventListener('click',()=>{idx++;render()});
+        $('#pn',box).focus();
+      }
+    }
+    render();
+  }
+  function finish(L,fact){
+    keyHandler=null;
+    const acc=G.total?G.ok/G.total:1;
+    const stars=acc>=.85?3:(acc>=.6?2:1);
+    const rb=rankOf(totalXP())[1];
+    S.best[L.id]=Math.max(S.best[L.id]||0,G.xp);
+    S.stars[L.id]=Math.max(S.stars[L.id]||0,stars);
+    save();updateTop();
+    const ra=rankOf(totalXP())[1];
+    const nxt=LEVELS[LEVELS.indexOf(L)+1];
+    $('#game').innerHTML='<div class="result"><div class="stars">'+starsRow(stars)+'</div>'+
+      '<h2>'+(stars===3?'Kiváló!':stars===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2>'+
+      '<p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · Szerzett pont: <span class="big">'+G.xp+'</span>'+(S.best[L.id]>G.xp?' (a pálya legjobbja: '+S.best[L.id]+')':'')+'</p>'+
+      (ra!==rb?'<p class="pill xp">Új rang: '+ra+'</p>':'')+
+      '<div class="fact"><h3>Ezt érdemes megjegyezni</h3>'+fact+'</div>'+
+      '<div class="row" style="justify-content:center"><button class="btn" type="button" id="again">Újra</button>'+
+      (nxt?'<button class="btn primary" type="button" id="nextLv">Következő pálya →</button>':'')+
+      '<button class="btn" type="button" id="toMap">Kezdőlap</button></div></div>';
+    $('#again').addEventListener('click',()=>openLevel(L.id));
+    if(nxt)$('#nextLv').addEventListener('click',()=>openLevel(nxt.id));
+    $('#toMap').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- sorrend-rakó ---------- */
+  function runOrder(L,ITEMS,fact,after){
+    const game=$('#game'), N=ITEMS.length;
+    let pool=shuffle(ITEMS.map((x,i)=>i)), slots=new Array(N).fill(null), sel=null, locked=new Array(N).fill(false), attempts=0;
+    function draw(msg){
+      game.innerHTML='<p class="muted">Koppints egy kártyára, majd arra a helyre, ahová szerinted tartozik. Egy kitöltött helyre koppintva visszaveheted a kártyát.</p>'+
+        '<div class="pool" id="pool"></div><div class="slots" id="slots"></div><div class="row"><button class="btn primary" type="button" id="chk">Ellenőrzés</button></div><div id="msg">'+(msg||'')+'</div>';
+      const p=$('#pool');
+      pool.forEach(i=>{const b=document.createElement('button');b.type='button';b.className='ocard';b.textContent=ITEMS[i].t;b.setAttribute('aria-pressed',String(sel===i));
+        b.addEventListener('click',()=>{sel=(sel===i?null:i);draw()});p.appendChild(b)});
+      if(!pool.length)p.innerHTML='<span class="muted">Minden kártya a helyén van.</span>';
+      const s=$('#slots');
+      slots.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.className='slot'+(v!==null?' full':'')+(locked[k]?' ok':'');
+        b.innerHTML=v!==null?'<span>'+ITEMS[v].t+'</span>'+(locked[k]?'<span class="yr">'+ITEMS[v].y+'</span>':''):'';
+        b.addEventListener('click',()=>{
+          if(locked[k])return;
+          if(v!==null){pool.push(v);slots[k]=null;draw();return}
+          if(sel!==null){slots[k]=sel;pool=pool.filter(x=>x!==sel);sel=null;draw()}
+        });s.appendChild(b)});
+      $('#chk').disabled=slots.some(v=>v===null);
+      $('#chk').addEventListener('click',check);
+    }
+    function check(){
+      attempts++;let wrong=0;
+      slots.forEach((v,k)=>{if(v===k)locked[k]=true;else wrong++});
+      if(wrong===0){
+        G.total=N;G.ok=Math.max(0,N+1-attempts);G.xp=Math.max(20,60-(attempts-1)*10);
+        game.innerHTML='<div class="verdict ok">Helyes sorrend! '+(attempts===1?'Elsőre sikerült.':attempts+'. próbálkozásra sikerült.')+'</div>'+
+          '<div class="slots">'+ITEMS.map(x=>'<div class="slot full ok"><span>'+x.t+'</span><span class="yr">'+x.y+'</span></div>').join('')+'</div>'+
+          '<div class="row"><button class="btn primary" type="button" id="done">'+(after?'Jöhetnek a kérdések':'Tovább')+'</button></div>';
+        $('#done').addEventListener('click',()=>{if(after)after();else finish(L,fact)});
+      }else{
+        slots.forEach((v,k)=>{if(!locked[k]&&v!==null){pool.push(v);slots[k]=null}});
+        draw('<div class="verdict bad">'+(N-wrong)+' kártya a helyén van, '+wrong+' nem. A jó helyen lévők rögzültek, a többit rakd újra.</div>');
+      }
+    }
+    draw();
+  }
+
+  /* ---------- adatok: reformkor ---------- */
+  const IDO=[
+    {t:'Széchenyi felajánlja egyévi jövedelmét egy tudós társaság (a későbbi MTA) alapítására',y:'1825'},
+    {t:'Megjelenik Széchenyi Hitel című műve',y:'1830'},
+    {t:'Országgyűlés: az érdekegyesítés programja, Kossuth Országgyűlési Tudósításai',y:'1832–1836'},
+    {t:'Országgyűlés: amnesztia, az önkéntes örökváltság törvénybe iktatása',y:'1839–1840'},
+    {t:'Kossuth Lajos a Pesti Hírlap szerkesztője lesz',y:'1841'},
+    {t:'A magyar lesz az államnyelv',y:'1844'},
+    {t:'Elkészül az első vasútvonal Pest és Vác között',y:'1846'},
+    {t:'Megalakul az Ellenzéki Párt; Kossuthot Pest megye követévé választják',y:'1847'}
+  ];
+  const TABLA=[
+    {t:'A vármegyei közgyűlés megválasztja a követeket, és követutasítást ad nekik.',y:'vármegye'},
+    {t:'A nemesek a kerületi üléseken előzetesen, kötöttségek nélkül megvitatják az ügyeket.',y:'kerületi ülés'},
+    {t:'Az alsótábla, ahol minden vármegyének egy szavazata van, elfogadja a javaslatot.',y:'alsótábla'},
+    {t:'A felsőtábla megvitatja: elfogadja, vagy válaszüzenetben visszaküldi.',y:'felsőtábla'},
+    {t:'A mindkét tábla által elfogadott javaslat a király elé kerül.',y:'király'},
+    {t:'A király szentesíti a javaslatot: törvény lesz belőle.',y:'törvény'}
+  ];
+  const TABLAQ=[
+    {q:'Kik alkották a felsőtáblát?',o:['A főpapok és a főnemesek személyesen','A vármegyék követei','A szabad királyi városok követei','A jobbágyok küldöttei'],a:0,f:'Az alsótáblán a vármegyei nemesek és a szabad királyi városok követei ültek.'},
+    {q:'Mi volt a követutasítás?',o:['A vármegye utasítása, hogyan szavazzon a követ','A király parancsa a nádornak','A felsőtábla válaszüzenete','A cenzor engedélye'],a:0,f:'A vármegyei közgyűlés bármikor megváltoztathatta.'},
+    {q:'Mi volt az országgyűlés jelentős eszköze akár az uralkodóval szemben is?',o:['Az adó- és újoncmegajánlás joga','A király megválasztása','A cenzúra','A követek kinevezése'],a:0,f:'Adót és katonát csak az országgyűlés ajánlhatott meg.'},
+    {q:'Hogyan döntöttek a felsőtáblán 1840-ig?',o:['Közfelkiáltással','Titkos szavazással','Sorsolással','A király döntött helyettük'],a:0,f:'Csak 1840-től számolták a szavazatokat.'},
+    {q:'Kik voltak az adminisztrátorok?',o:['Az udvar által kinevezett főispáni helytartók','A vármegyék választott követei','A Pesti Hírlap tudósítói','A felsőtábla elnökei'],a:0,f:'Befolyásolták a birtoktalan nemeseket a követválasztáson.'}
+  ];
+  const KI=[
+    {q:'Bécsben született főnemes, aki a fejlődés mintájának Angliát tekintette.',a:0,f:'Széchenyi István (1791–1860).'},
+    {q:'1830-ban megírta a Hitel című programadó művet.',a:0,f:'A gazdaság oldaláról mutatta be a reformok szükségességét.'},
+    {q:'Angol mintára kaszinót alapított Pesten (1827), és meghonosította a lóversenyt.',a:0,f:'A Kaszinó a reformkérdések megvitatásának helye lett.'},
+    {q:'Szelíd, „convulsio [fölfordulás] nélküli” reformot kívánt, a bécsi udvarral együttműködve.',a:0,f:'Széchenyi: Stádium, 1833.'},
+    {q:'Királyi biztosként személyesen utazott el az al-dunai Vaskapuhoz.',a:0,f:'A Duna hajózhatóságáért.'},
+    {q:'A Kelet népe című könyvében bírálta vitapartnere érzelmekre ható politikáját.',a:0,f:'Széchenyi szerint ez forradalomhoz vezethet.'},
+    {q:'Erdélyi főnemes, aki a nyugati eszméhez, a liberalizmushoz húzott.',a:1,f:'Wesselényi Miklós (1796–1850).'},
+    {q:'1833-ban jelent meg Balítéletekről című munkája.',a:1,f:'Wesselényi vállalta a szembekerülést is a kormányzattal.'},
+    {q:'Felségsértésért és az erdélyi országgyűlés tárgyalásainak nyilvánosságra hozataláért ítélték el; a börtönben szinte teljesen megvakult.',a:1,f:'Wesselényi Miklós.'},
+    {q:'Szerkesztette az Országgyűlési Tudósításokat, amelyeket a joghallgatók kézzel másoltak.',a:2,f:'Kossuth Lajos az 1832–36-os országgyűlésen.'},
+    {q:'1837-ben négy év börtönre ítélték; a börtönéveket önképzésre használta.',a:2,f:'Kossuth Lajos.'},
+    {q:'1841 és 1844 között a Pesti Hírlap szerkesztője volt.',a:2,f:'Vezércikkeivel a reformgondolatokból reformprogramot alkotott.'},
+    {q:'Először társadalmi és politikai reformokat kívánt, akár az uralkodóval való konfliktust is vállalva.',a:2,f:'Kossuth radikálisabb volt Széchenyinél.'},
+    {q:'Vitapartnerét „a legnagyobb magyarnak” nevezte.',a:2,f:'Kossuth így nevezte Széchenyit, bár gondolatait bírálta.'}
+  ];
+  const KIC=['Széchenyi István','Wesselényi Miklós','Kossuth Lajos'];
+  const ALK=[
+    {q:'A Lánchíd (a Budapesti Hídegylet létrehozásával)',a:0,f:'Építése 1842-ben kezdődött; mindenkinek hídvámot kellett fizetnie.'},
+    {q:'A dunai gőzhajózás (Dunai Gőzhajózási Társaság)',a:0,f:'A kereskedelmi lehetőségeket bővítette.'},
+    {q:'A balatoni gőzhajózás megindítása',a:0,f:'Széchenyi sokat tett érte.'},
+    {q:'A Tisza szabályozása (Vásárhelyi Pál terveivel)',a:0,f:'A folyószabályozás az árvizek ellen és a hajózásért.'},
+    {q:'Az al-dunai Vaskapu hajózhatóvá tétele',a:0,f:'A szoros csak később vált hajózhatóvá.'},
+    {q:'Vasútépítés (Pest–Vác 1846, Pest–Szolnok 1847)',a:0,f:'Az első magyarországi vasútvonalak.'},
+    {q:'Az Első Magyar Hengermalom Társaság (József Hengermalom)',a:1,f:'A társaság első gőzmalma a József Hengermalom volt.'},
+    {q:'Az Óbudai Hajógyár',a:1,f:'A tanári jegyzet az iparfejlesztés példái közé sorolja.'},
+    {q:'Ganz Ábrahám megbízása (a későbbi gyáralapító vasöntöde)',a:1,f:'Ganz a Hengermalomnál kapott megbízást.'},
+    {q:'A pesti Kaszinó (1827)',a:2,f:'Az arisztokraták egyesülete a reformkérdések megvitatására.'},
+    {q:'A lóverseny meghonosítása',a:2,f:'Az arisztokrácia társasági életét élénkítette.'},
+    {q:'Egyévi jövedelmének felajánlása egy tudós társaságra (MTA)',a:2,f:'1825-ben, a magyar nyelv fejlesztésére.'}
+  ];
+  const ALKC=['Közlekedés','Ipar','Kultúra és közélet'];
+  const IRANY=[
+    {q:'Óvatos reformokat javasoltak, de a rendi jogokat meg akarták szilárdítani.',a:0,f:'Fontolva haladók, vagyis újkonzervatívok.'},
+    {q:'Támogatták az önkéntes örökváltságot és a magyar nyelv ügyét.',a:0,f:'A fontolva haladók programja.'},
+    {q:'1846-ban létrehozták a Konzervatív Pártot.',a:0,f:'Figyelmeztettek a gyors változások és az udvarral való szembekerülés veszélyeire.'},
+    {q:'Kötelező örökváltságot akartak: az állam fizesse meg a jobbágyok helyett a megváltást.',a:1,f:'A liberális nemesség programja.'},
+    {q:'Az érdekegyesítés hívei: a nemesség karolja fel a jobbágyok érdekeit is.',a:1,f:'A liberálisok alapgondolata.'},
+    {q:'Követelték az Ausztria és Magyarország közötti vámhatár megszüntetését.',a:1,f:'A gazdasági önrendelkezés érdekében.'},
+    {q:'1847-ben megalakították az Ellenzéki Pártot.',a:1,f:'Kossuth, Deák Ferenc és Teleki László vezetésével.'},
+    {q:'Erős, központosított, népképviseleten alapuló polgári államot akartak, francia mintára.',a:2,f:'A centralisták.'},
+    {q:'Elvetették a rendi jellegű vármegyei önkormányzatot.',a:2,f:'A centralisták fő képviselői: Eötvös József, Szalay László, Trefort Ágoston.'},
+    {q:'Tagjai birtoktalan nemesek és polgári értelmiségiek: Petőfi, Jókai, Vasvári, Degré.',a:3,f:'A radikális Fiatal Magyarország.'},
+    {q:'Lassú reformok helyett radikális változásokat, önkéntes helyett kötelező örökváltságot akartak.',a:3,f:'A Fiatal Magyarország.'}
+  ];
+  const IRC=['Fontolva haladók','Liberálisok','Centralisták','Fiatal Magyarország'];
+  const OGY=[
+    {q:'Széchenyi felajánlja egyévi jövedelmét egy tudós társaság alapítására.',a:0,f:'A Magyar Tudományos Akadémia kezdete.'},
+    {q:'Kimondják, hogy az országgyűlést háromévente össze kell hívni.',a:0,f:'A tanári jegyzet szerint az 1825–27-es országgyűlésen.'},
+    {q:'Előzménye a kolerajárvány és a felvidéki jobbágyfelkelés.',a:1,f:'A felkelés 1831-ben tört ki.'},
+    {q:'Megfogalmazzák az érdekegyesítés és az önkéntes örökváltság programját, de I. Ferenc elutasítja.',a:1,f:'1832–36.'},
+    {q:'Kossuth Országgyűlési Tudósításai tájékoztatják a közvéleményt.',a:1,f:'A cenzúra megkerülésével, kézzel másolt levelekben.'},
+    {q:'A Deák Ferenc vezette ellenzék eléri a politikai foglyok amnesztiáját.',a:2,f:'1839–40.'},
+    {q:'Törvénybe iktatják az önkéntes örökváltságot.',a:2,f:'1848-ig a jobbágyoknak csak mintegy 1%-a tudta megváltani magát (a jegyzet szerint).'},
+    {q:'A magyar lesz az államnyelv.',a:3,f:'1844-ben. A tiltakozó horvátoknak még 6 évig engedték a latin használatát.'},
+    {q:'A védvámok elutasítása után az ellenzék létrehozza a Védegyletet.',a:3,f:'Tagjai hat évig csak hazai terméket vásároltak, amiből magyar is volt.'},
+    {q:'A zsidók szabad betelepedést, gyáralapítást és iparűzést kapnak.',a:3,f:'1843–44.'},
+    {q:'Az utolsó rendi országgyűlés; Kossuth Pest megye követe.',a:4,f:'1847–48.'}
+  ];
+  const OGYC=['1825–27','1832–36','1839–40','1843–44','1847–48'];
+  const HIR=[
+    {q:'Hogyan terjedtek az Országgyűlési Tudósítások?',o:['A joghallgatók kézzel másolták, és magánlevélként küldték a megyékbe','Nyomtatott napilapként','A templomokban olvasták fel','A király rendeletben terjesztette'],a:0,f:'Néhány tucat példányban, a köznemességnek.'},
+    {q:'Miért nem érintette elvben a cenzúra az Országgyűlési Tudósításokat?',o:['Mert magánlevélként terjesztették','Mert latinul írták','Mert a nádor engedélyezte','Mert Bécsben nyomtatták'],a:0,f:'Kossuthot ennek ellenére 1837-ben elítélték.'},
+    {q:'Mi a vezércikk?',o:['Egy aktuális téma alapos kibontása a lap első oldalán','Egy rövid hír a lap végén','A cenzor jelentése','A hirdetési rovat'],a:0,f:'Meghatározta az egész lapszám tartalmát.'},
+    {q:'Hányan követték rendszeresen a politikai vitákat a reformkorban?',o:['Közel 100 ezren, a lakosság alig 1%-a','Mintegy 1 millióan','Csak néhány százan','A lakosság fele'],a:0,f:'Ez a szűk nyilvánosság mégis előkészítette 1848-at.'},
+    {q:'Mi történt Kossuth Kiábrándulás című vezércikkével (1843)?',o:['A cenzor részeket törölt belőle','Betiltották a lapot','A király dicsérte','Latinra fordították'],a:0,f:'Így működött a cenzúra.'},
+    {q:'Melyik mű hordozott politikai áthallást a reformkorban?',o:['Erkel Ferenc: Hunyadi László','Mozart: Varázsfuvola','Shakespeare: Hamlet','Goethe: Faust'],a:0,f:'A Himnusz és a Bánk bán mellett.'},
+    {q:'Miért távolították el Kossuthot a Pesti Hírlap éléről?',o:['A hatalom nyomására','Mert elköltözött Bécsbe','Mert csődbe ment a lap','Mert követté választották'],a:0,f:'Metternich a „kemény kéz” politikáját alkalmazta.'},
+    {q:'Mit vállaltak a Védegylet tagjai?',o:['Hat évig csak hazai terméket vesznek, amiből magyar is van','Nem fizetnek adót','Bojkottálják az országgyűlést','Csak angol árut vesznek'],a:0,f:'A magyar ipar védelmében.'}
+  ];
+  const PB=[
+    {q:'Milyen viszonyban volt Pest és Buda a reformkorban?',o:['Két külön szabad királyi város volt','Egy város volt','Buda Pest része volt','Mindkettő falu volt'],a:0,f:'Kapcsolatuk egyre szorosabb lett.'},
+    {q:'Kinek a támogatásával jött létre a Nemzeti Múzeum és a Nemzeti Könyvtár elődje?',o:['József nádor','Metternich','Kossuth Lajos','I. Ferenc'],a:0,f:'Széchényi Ferenc gyűjteményéből.'},
+    {q:'Ki tervezte a Nemzeti Múzeum épületét?',o:['Pollack Mihály','Ganz Ábrahám','Vásárhelyi Pál','Adam Clark'],a:0,f:'Az épület az ókori görög templomépítészet elemeit idézi.'},
+    {q:'Melyik NEM József nádor nevéhez fűződik?',o:['A Lánchíd','A Városliget rendezése','A Margit-sziget parkosítása','A Ludovika Akadémia'],a:0,f:'A Lánchíd Széchenyi Hídegylete nyomán épült.'},
+    {q:'Mi volt az omnibusz?',o:['Lóvontatású közforgalmú városi járat','Gőzhajó','Vasúti kocsi','Postakocsi'],a:0,f:'Vállalkozók üzemeltették.'},
+    {q:'Miért volt jelentős a Lánchíd hídvámja?',o:['Mert mindenkinek fizetnie kellett, a nemeseknek is','Mert ingyenes volt','Mert csak a jobbágyok fizettek','Mert a király kapta'],a:0,f:'Rést ütött a nemesi adómentességen: lépés a közteherviselés felé.'},
+    {q:'Mi volt elterjedt a budai oldalon?',o:['A szőlőművelés','A gyáripar','A hajógyártás','A bányászat'],a:0,f:'A gyáralapítások főként a pesti oldalra estek.'},
+    {q:'Miért vált Pest politikai központtá?',o:['Pest vármegye itteni közgyűlései miatt','Mert itt ülésezett a rendi országgyűlés','Mert itt lakott a király','Mert itt volt a határ'],a:0,f:'Az országgyűlés Pozsonyban ülésezett; Pestre sok vezető politikus költözött.'}
+  ];
+  const ELL=[
+    {q:'Kötelező örökváltság állami kártalanítással',a:0,f:'Az Ellenzéki Nyilatkozat egyik fő pontja.'},
+    {q:'Népképviseleti országgyűlés és annak felelős kormány',a:0,f:'Benne van.'},
+    {q:'Közteherviselés',a:0,f:'Benne van.'},
+    {q:'Törvény előtti egyenlőség',a:0,f:'Benne van.'},
+    {q:'Az adminisztrátori rendszer elvetése',a:0,f:'Az udvar által kinevezett adminisztrátorok ellen.'},
+    {q:'Alkotmány a birodalom ausztriai felének is',a:0,f:'Benne van.'},
+    {q:'Polgári szabadságjogok',a:0,f:'Benne van.'},
+    {q:'Önkéntes örökváltság',a:1,f:'Az ellenzék már a kötelező örökváltságot követelte; az önkéntest az 1839–40-es országgyűlés iktatta törvénybe.'},
+    {q:'Köztársaság kikiáltása',a:1,f:'Az ellenzék a birodalmon belüli reformokat akarta.'},
+    {q:'A vármegyék megszüntetése',a:1,f:'Ezt a centralisták akarták, a nyilatkozat nem tartalmazta.'},
+    {q:'A nemesi adómentesség megtartása',a:1,f:'Épp az ellenkezője: közteherviselés.'},
+    {q:'Elszakadás a Habsburg Birodalomtól',a:1,f:'Nem szerepelt benne.'}
+  ];
+  const SRC=[
+    {ctx:'„Sokan azt gondolják: Magyarország – volt; – én azt szeretem hinni: lesz!” <b>(Széchenyi István: Hitel, 1830)</b>',q:'Mit fejez ki az idézet?',o:['A jövőbe vetett hitet és a cselekvés szükségességét','A múlt dicsőítését','A reformok elutasítását','A forradalom szükségességét'],a:0,f:'Széchenyi a múlt helyett a jövő építésére buzdított.'},
+    {ctx:'„Én egy szelíd, convulsio [fölfordulás] nélküli reformatiót kívánok.” <b>(Széchenyi István: Stádium, 1833)</b>',q:'Milyen változást akart Széchenyi?',o:['Fokozatos, felfordulás nélküli reformot','Gyors forradalmat','Semmilyen változást','Az udvarral való szakítást'],a:0,f:'Lassú reformokkal akarta elkerülni a forradalmat.'},
+    {ctx:'„[…] nem oly módon, hogy: »Megsüllyedtünk, húzzatok ki« […] Hanem így: »Jertek emelni a kincset, melyet magunk nem bírunk.«” <b>(Széchenyi István: Selyemrűl, 1840)</b>',q:'Milyen érvvel keresett támogatókat Széchenyi?',o:['A közös haszon ígéretével','Könyörgéssel','Fenyegetéssel','Királyi paranccsal'],a:0,f:'A befektetők a közös nyereségben érdekeltek.'},
+    {ctx:'„Nyomorult semmirekellőnek vallanám magamat, ha örömömre válhaték port, szemetet szórni a megbotlott óriásra; […] mert jobb a közre, ha egymás mellett, mint egymás ellen.” <b>(Kossuth Lajos vezércikke, 1841)</b>',q:'Mit kér Kossuth a „megbotlott óriástól”, Széchenyitől?',o:['Hogy működjenek együtt','Hogy vonuljon vissza','Hogy vezesse a forradalmat','Hogy költözzön Bécsbe'],a:0,f:'A „megbotlott óriás” Széchenyi; Kossuth tisztelettel beszélt róla.'},
+    {ctx:'„[…] nem csak mi, hanem a nemes gróf sem képes a közügyekben mozdítást tenni, ha a közvélemény vele egyet nem ért.” <b>(Kossuth a Pesti Hírlapban, 1843–1846)</b>',q:'Mire épített Kossuth politikája?',o:['A közvéleményre','Az arisztokráciára','A bécsi udvarra','A hadseregre'],a:0,f:'Kossuth szerint a változásokhoz a közvélemény támogatása kell.'},
+    {ctx:'„Wesselényi Kossuthot a Kaszinóba hozta, stb. Ezzel a társaságot, az én munkámat, oly nehéz munkámat tette tönkre.” <b>(Széchenyi István Naplója, 1836)</b>',q:'Mitől tarthatott Széchenyi?',o:['Hogy a radikálisabb köznemesi politika elriasztja az arisztokratákat','Hogy a Kaszinó csődbe megy','Hogy Kossuth Bécsbe költözik','Hogy betiltják a lóversenyt'],a:0,f:'Széchenyi az arisztokráciával akarta megvalósítani a reformokat.'},
+    {ctx:'„[…] csak ugyanazon polgári alkotmány egyesít két nemzetet.” <b>(Wesselényi Miklós az Erdély visszacsatolásáról folyó vitában, 1833)</b>',q:'Miben látta Wesselényi a valódi egyesülést?',o:['A közös polgári alkotmányban','A közös uralkodóban','A közös kereskedelemben','A közös hadseregben'],a:0,f:'A püspök a közös fejedelmet és kereskedelmet elegendőnek tartotta.'},
+    {ctx:'„A szavazás este hétig tartott; Kossuth 2948, Balla 1314 szavazatot kapott.” <b>(Kossuth Pest megyei követté választásáról, 1847)</b>',q:'Mennyivel kapott több szavazatot Kossuth?',o:['1634-gyel','1314-gyel','2948-cal','634-gyel'],a:0,f:'2948 − 1314 = 1634. Balla vissza akart lépni, de az adminisztrátor elrendelte a választást.'}
+  ];
+  const TERMS=[
+    ['Reformkor','1830 (esetleg 1825) és 1848 között: kísérlet a rendi társadalom polgári átalakítására'],
+    ['Kettős vámhatár','vámhatár a birodalom és Magyarország között; hátráltatta a magyar ipart'],
+    ['Honoráciorok','nem nemes származású értelmiségiek'],
+    ['Nyelvújítás','a magyar nyelv megújítása (pl. Kazinczy Ferenc)'],
+    ['Rendeleti kormányzás','országgyűlés nélkül, királyi rendeletekkel kormányozni (I. Ferenc 1812-től)'],
+    ['Alsótábla','a vármegyék és a szabad királyi városok követei'],
+    ['Felsőtábla','a főpapok és főnemesek személyesen; élén a nádor'],
+    ['Követutasítás','a vármegye utasítása a követnek arról, hogyan szavazzon'],
+    ['Kerületi ülés','a nemesek előzetes, kötetlen tanácskozása az országgyűlés előtt'],
+    ['Szentesítés','a király jóváhagyása: ettől lesz a javaslatból törvény'],
+    ['Adminisztrátor','az udvar által kinevezett főispáni helytartó a vármegye élén'],
+    ['Ősiség','a nemesi birtok elidegeníthetetlen, ezért nem lehetett hitel fedezete'],
+    ['Háramlási jog','ha a nemesi család kihal, birtoka a királyra száll'],
+    ['Robot és kilenced','a jobbágy ingyenmunkája, illetve terményadója a földesúrnak'],
+    ['Önkéntes örökváltság','a jobbágy a földesúrral kötött megállapodással megválthatja terheit'],
+    ['Kötelező örökváltság','minden jobbágy egyszerre szabadul; az állam fizet a földesúrnak'],
+    ['Érdekegyesítés','a nemesség felkarolja a jobbágyság érdekeit is'],
+    ['Közteherviselés','mindenki, a nemes is, viseli a közterheket'],
+    ['Védegylet','a magyar áruk védelmére: hat évig csak hazai terméket vásároltak'],
+    ['Vezércikk','egy aktuális téma kibontása a lap első oldalán'],
+    ['Cenzúra','a nyomtatott írások előzetes ellenőrzése, tiltása'],
+    ['Fontolva haladók','újkonzervatívok: óvatos reformok a rendi jogok megtartásával'],
+    ['Centralisták','erős, központosított polgári állam hívei, francia mintára'],
+    ['Ellenzéki Nyilatkozat','az Ellenzéki Párt 1847-es programja']
+  ];
+  const POOL=[
+    {q:'Mely évek közötti időszakot nevezzük reformkornak?',o:['1830 (esetleg 1825) – 1848','1790–1825','1848–1867','1711–1790'],a:0,f:'A rendi rendszer polgári átalakításának kísérlete.'},
+    {q:'Ki írta a Hitel című művet?',o:['Széchenyi István','Kossuth Lajos','Wesselényi Miklós','Eötvös József'],a:0,f:'1830-ban.'},
+    {q:'Miért nem tudtak a nemesek hitelt felvenni Széchenyi szerint?',o:['Az ősiség miatt a birtok nem lehetett fedezet','Mert nem volt bank','Mert tilos volt a kölcsön','Mert a király megtiltotta'],a:0,f:'A birtok elidegeníthetetlen volt.'},
+    {q:'Hol ülésezett a rendi országgyűlés?',o:['Pozsonyban','Pesten','Bécsben','Budán'],a:0,f:'A tanári jegyzet szerint.'},
+    {q:'Ki szerkesztette az Országgyűlési Tudósításokat?',o:['Kossuth Lajos','Széchenyi István','Deák Ferenc','Petőfi Sándor'],a:0,f:'Az 1832–36-os országgyűlésen.'},
+    {q:'Mikor lett a magyar az államnyelv?',o:['1844','1825','1830','1848'],a:0,f:'Az 1843–44-es országgyűlésen.'},
+    {q:'Mi volt a Védegylet?',o:['A magyar áruk védelmére létrehozott egyesület','Katonai szövetség','Bank','Egyetem'],a:0,f:'Hat évig csak hazai terméket vásároltak.'},
+    {q:'Melyik volt az első magyarországi vasútvonal?',o:['Pest–Vác (1846)','Pest–Szolnok (1847)','Pest–Bécs','Buda–Pozsony'],a:0,f:'A következő évben átadták a Pest–Szolnok vonalat.'},
+    {q:'Ki tervezte a Tisza szabályozását?',o:['Vásárhelyi Pál','Pollack Mihály','Ganz Ábrahám','Adam Clark'],a:0,f:'A szabályozás az ő tervei alapján kezdődött.'},
+    {q:'Mit jelent az érdekegyesítés?',o:['A nemesség felkarolja a jobbágyok érdekeit','A nemesség és a király összefog','Az egyházak egyesülnek','A városok egyesülnek'],a:0,f:'A liberális reformellenzék alapgondolata.'},
+    {q:'Mi az önkéntes örökváltság?',o:['A jobbágy a földesúrral megállapodva megválthatja terheit','Az állam fizet a jobbágy helyett','A földesúr ingyen felszabadítja','A király dönt róla'],a:0,f:'1839–40-ben iktatták törvénybe.'},
+    {q:'Kik voltak a centralisták fő képviselői?',o:['Eötvös József, Szalay László, Trefort Ágoston','Petőfi, Jókai, Vasvári','Kossuth, Deák, Teleki','Széchenyi és Wesselényi'],a:0,f:'Francia mintájú központosított államot akartak.'},
+    {q:'Mi volt a fontolva haladók másik neve?',o:['Újkonzervatívok','Centralisták','Radikálisok','Liberálisok'],a:0,f:'1846-ban létrehozták a Konzervatív Pártot.'},
+    {q:'Mikor alakult meg az Ellenzéki Párt?',o:['1847','1846','1841','1830'],a:0,f:'Programja az Ellenzéki Nyilatkozat.'},
+    {q:'Kire akart támaszkodni Széchenyi a reformokban?',o:['Az arisztokráciára','A köznemességre','A jobbágyságra','A városi munkásokra'],a:0,f:'Kossuth inkább a köznemességre.'},
+    {q:'Hogyan viszonyult Széchenyi a bécsi udvarhoz?',o:['Együttműködve akarta végrehajtani a reformokat','Szakítani akart vele','Forradalmat akart ellene','Közömbös volt'],a:0,f:'Kossuth akár a konfliktust is vállalta.'},
+    {q:'Mivel vádolta Széchenyi többször Kossuthot?',o:['Forradalom szításával','Hazaárulással','Lustasággal','Az udvar kiszolgálásával'],a:0,f:'Szerinte Kossuth hízeleg a befolyásolható tömegnek.'},
+    {q:'Miben értett egyet Széchenyi és Kossuth?',o:['A jobbágyfelszabadításban és a jogegyenlőségben','A reformok ütemében','A Béccsel való viszonyban','A nemzetiségi kérdésben'],a:0,f:'Mindketten a polgári átalakulás hívei voltak.'},
+    {q:'Ki volt Metternich?',o:['A bécsi kormányzat kancellárja','Magyar nádor','Pesti nyomdász','Erdélyi főnemes'],a:0,f:'A reformerek ellen a „kemény kéz” politikáját alkalmazta.'},
+    {q:'Mit küldött Metternich a vármegyék élére?',o:['Kormánybiztosokat (adminisztrátorokat)','Katonákat','Cenzorokat','Követeket'],a:0,f:'Az Ellenzéki Nyilatkozat ezt a rendszert elvetette.'},
+    {q:'Mi volt a Pesti Kaszinó?',o:['Az arisztokraták egyesülete a reformkérdések megvitatására','Szerencsejáték-terem','Színház','Egyetem'],a:0,f:'Széchenyi alapította 1827-ben, angol mintára.'},
+    {q:'Mi rendelkezett az országgyűlés kezében jelentős eszközzel az uralkodóval szemben?',o:['Az adó- és újoncmegajánlás joga','A király választása','A hadüzenet','A cenzúra'],a:0,f:'Adót és katonát csak az országgyűlés ajánlhatott meg.'},
+    {q:'Mekkora volt a reformkori nyilvánosság?',o:['Közel 100 ezer fő, a lakosság alig 1%-a','A lakosság fele','10 ezer fő','1 millió fő'],a:0,f:'Ennyien követték rendszeresen a politikai vitákat.'},
+    {q:'Mikor kezdődött a Lánchíd építése?',o:['1842','1825','1848','1830'],a:0,f:'A skót Adam Clark mérnök irányításával.'},
+    {q:'Melyik lett 1844-ben a hivatalos közélet és az oktatás nyelve?',o:['A magyar','A latin','A német','A szlovák'],a:0,f:'A horvátoknak még 6 évig engedték a latint.'},
+    {q:'Ki volt Wesselényi Miklós?',o:['Erdélyi főnemes, a reformok híve','Pesti nyomdász','Bécsi kancellár','Horvát bán'],a:0,f:'Balítéletekről, 1833.'}
+  ];
+
+  /* ---------- ábrák ---------- */
+  function flow(items){return '<div class="flow">'+items.map((t,i)=>(i?'<span class="flow-ar" aria-hidden="true">→</span>':'')+'<div class="flow-b">'+t+'</div>').join('')+'</div>'}
+  function chips(arr,cls){return '<div class="groups">'+arr.map(x=>'<span class="grp'+(cls?' '+cls:'')+'">'+x+'</span>').join('')+'</div>'}
+  function stepsVis(list){return h=>{h.innerHTML='<div class="day">'+list.map((x,i)=>'<div class="ev'+(i%2?' red':'')+'"><span class="tm">'+x.y+'</span><div>'+x.t+'</div></div>').join('')+'</div>'}}
+  function houseVis(h){
+    h.innerHTML='<div class="state">'+
+      '<div class="sbox king"><b>Király</b><span>összehívja az országgyűlést; szentesít vagy elutasít</span></div>'+
+      '<div class="srow"><div class="sbox gov"><b>Felsőtábla</b><span>főpapok és főnemesek személyesen; élén a nádor; 1840-ig közfelkiáltással döntött</span></div>'+
+      '<div class="sbox"><b>Alsótábla</b><span>a vármegyék és a szabad királyi városok követei; vármegyénként egy szavazat</span></div></div>'+
+      '<div class="sarrow">↑ követeket választ, követutasítást ad</div>'+
+      '<div class="sbox"><b>Vármegyei közgyűlés</b><span>minden nemes szavazhatott; Széchenyi szerint „52 piciny királyság”</span></div>'+
+      '<div class="sbox dash"><b>Akinek nem volt képviselete</b><span>a jobbágyság, vagyis a lakosság nagy része</span></div></div>';
+  }
+  function voteVis(h){
+    const W=280,mx=3000,b=(v,y,c,l)=>'<rect x="80" y="'+y+'" width="'+(v/mx*W)+'" height="34" fill="'+c+'" rx="2"/><text class="lbl" x="'+(86+v/mx*W)+'" y="'+(y+23)+'">'+v.toLocaleString('hu-HU')+'</text><text class="axt" x="72" y="'+(y+22)+'" text-anchor="end">'+l+'</text>';
+    h.innerHTML='<div class="chart"><h4>Pest megye követválasztása, 1847 (szavazatok)</h4><svg viewBox="0 0 420 110" role="img" aria-label="Kossuth 2948, Balla 1314 szavazat">'+b(2948,14,'var(--c1)','Kossuth')+b(1314,62,'var(--c4)','Balla')+'</svg><p class="cap">Forrás: a tankönyv 1. forrása (112. o.).</p></div>';
+  }
+  function waffleVis(h){
+    let d='';for(let i=0;i<100;i++)d+='<i'+(i===99?' class="hl"':'')+'></i>';
+    h.innerHTML='<div class="waffle" role="img" aria-label="100 pontból 1 kiemelve: a lakosság alig 1 százaléka">'+d+'</div><p class="small muted" style="text-align:center">Minden pont a lakosság 1%-a. A kiemelt pont: a közel 100 ezer fő, aki rendszeresen követte a politikai vitákat.</p>';
+  }
+  const DIETS=[
+    ['1825–27','I. Ferenc','Az országgyűlést háromévente össze kell hívni. Széchenyi felajánlja egyévi jövedelmét egy tudós társaság (MTA) alapítására. Reformokat még nem fogadnak el.'],
+    ['1832–36','I. Ferenc, majd V. Ferdinánd','Előzmény: kolerajárvány, felvidéki jobbágyfelkelés (1831). Az érdekegyesítés és az önkéntes örökváltság programját a király elutasítja. Kossuth Országgyűlési Tudósításai. Utána letartóztatások (Lovassy László, Wesselényi, Kossuth).'],
+    ['1839–40','V. Ferdinánd','A Deák Ferenc vezette ellenzék meghátrálásra kényszeríti a kormányzatot: amnesztia a foglyoknak. Törvénybe iktatják az önkéntes örökváltságot.'],
+    ['1843–44','V. Ferdinánd','A magyar lesz az államnyelv (1844). A védvámok elutasítása után létrejön a Védegylet. A zsidók szabad betelepedést és iparűzést kapnak.'],
+    ['1847–48','V. Ferdinánd','Az utolsó rendi országgyűlés. Kossuth Lajos Pest megye követe.']
+  ];
+  function dietVis(h){
+    h.innerHTML='<div class="dietbar" role="group" aria-label="Országgyűlések">'+DIETS.map((d,i)=>'<button type="button" class="chipbtn" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+d[0]+'</button>').join('')+'</div><div class="infobox" aria-live="polite" style="margin-top:10px"></div>';
+    function show(i){$$('.chipbtn',h).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));const d=DIETS[i];
+      $('.infobox',h).innerHTML='<h3>Az '+d[0]+'-es országgyűlés</h3><p class="small muted">Uralkodó: '+d[1]+'</p><p>'+d[2]+'</p>'}
+    $$('.chipbtn',h).forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));show(0);
+  }
+  function tendVis(h){
+    const T=[['fh','Fontolva haladók','újkonzervatívok','óvatos reformok, a rendi jogok megszilárdítása; önkéntes örökváltság; magyar nyelv; Konzervatív Párt (1846)'],
+      ['lib','Liberálisok','Kossuth, Deák, Teleki','érdekegyesítés; kötelező örökváltság állami kártalanítással; közteherviselés; népképviselet; vámhatár megszüntetése; Ellenzéki Párt (1847)'],
+      ['cen','Centralisták','Eötvös, Szalay, Trefort','erős, központosított polgári állam francia mintára; a rendi vármegye elvetése'],
+      ['fm','Fiatal Magyarország','Petőfi, Jókai, Vasvári, Degré','radikális változások, kötelező örökváltság; birtoktalan nemesek és polgári értelmiségiek']];
+    h.innerHTML='<div class="tend">'+T.map(t=>'<div class="tcard t-'+t[0]+'"><h4>'+t[1]+'</h4><span class="small muted">'+t[2]+'</span><p>'+t[3]+'</p></div>').join('')+'</div><p class="small muted">A tanári jegyzet felosztása szerint.</p>';
+  }
+  const CMP=[
+    ['A program','a gazdaság modernizálása (hitel, közlekedés, ipar, szabad verseny), ebből következik a társadalmi és politikai átalakulás','társadalmi és politikai reformok (kötelező örökváltság, közteherviselés, érdekegyesítés, jogegyenlőség); ennek eszköze a gazdaságfejlesztés (Védegylet)'],
+    ['Viszony Béccsel','a függetlenség nem időszerű; a reformok az udvarral együttműködve sikerülhetnek','nagyfokú önállóság a birodalmon belül, felelős kormány; a reformokért konfliktust is vállalna'],
+    ['A reformok irányítói','az arisztokrácia','a köznemesség'],
+    ['A reformok üteme','lassú reformok: így elkerülhető a forradalom','gyors reformok: így elkerülhető a forradalom'],
+    ['Egymáshoz való viszonyuk','Kossuth modorát veszélyesnek tartotta; azzal vádolta, hogy hízeleg a tömegnek','tisztelettel, „a legnagyobb magyarnak” nevezte, de gondolatait bírálta'],
+    ['Nemzetiségi kérdés','türelemmel megnyerni a nemzetiségeket; elutasította az asszimilációt','a nemzetiségek azonos egyéni jogokat kapnak a magyar politikai nemzet részeként; bízott asszimilációjukban']
+  ];
+  function cmpVis(h){
+    h.innerHTML='<div class="chipbar" role="group" aria-label="Szempont">'+CMP.map((c,i)=>'<button type="button" class="chipbtn" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+c[0]+'</button>').join('')+'</div>'+
+      '<div class="cmp" aria-live="polite"><div class="cside sz"><h4>Széchenyi István</h4><p></p></div><div class="cmid"></div><div class="cside ko"><h4>Kossuth Lajos</h4><p></p></div></div>'+
+      '<div class="pc" style="margin-top:12px"><div class="pro"><h4>Egyezések</h4><ul><li>mindketten a polgári átalakulás hívei</li><li>jobbágyfelszabadítás, jogegyenlőség, polgári tulajdonviszonyok</li><li>felelős kormányzat, az ipart pártoló politika</li></ul></div></div><p class="small muted">A tankönyv táblázata alapján (115. o.).</p>';
+    function show(i){$$('.chipbtn',h).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+      $('.cmid',h).textContent=CMP[i][0];$('.sz p',h).textContent=CMP[i][1];$('.ko p',h).textContent=CMP[i][2]}
+    $$('.chipbtn',h).forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));show(0);
+  }
+  const WORKS=[['Lánchíd (építése 1842-től)',0],['Dunai gőzhajózás',0],['Balatoni gőzhajózás',0],['Tisza-szabályozás (Vásárhelyi Pál)',0],['Vaskapu (királyi biztosként)',0],['Vasút: Pest–Vác 1846, Pest–Szolnok 1847',0],['Hengermalom (József Hengermalom)',1],['Óbudai Hajógyár',1],['Ganz Ábrahám vasöntödéje',1],['Pesti Kaszinó (1827)',2],['Lóverseny',2],['Tudós társaság, MTA (1825)',2]];
+  function worksVis(h){
+    h.innerHTML='<div class="chipbar" role="group" aria-label="Terület"><button type="button" class="chipbtn" data-c="-1" aria-pressed="true">Mind</button>'+ALKC.map((c,i)=>'<button type="button" class="chipbtn" data-c="'+i+'" aria-pressed="false"><i style="background:var(--c'+(i+1)+')"></i>'+c+'</button>').join('')+'</div>'+
+      '<div class="works">'+WORKS.map(w=>'<div class="wk c'+w[1]+'" data-c="'+w[1]+'">'+w[0]+'</div>').join('')+'</div>';
+    $$('.chipbtn',h).forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c;$$('.chipbtn',h).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      $$('.wk',h).forEach(w=>w.classList.toggle('dimmed',c>-1&&+w.dataset.c!==c))}));
+  }
+  function timeVis(h){h.innerHTML='<div class="yl">'+IDO.map(e=>'<div class="y"><b>'+e.y+'</b><span>'+e.t+'</span></div>').join('')+'</div>'}
+
+  /* ---------- leckék ---------- */
+  const LESSONS=[
+    {id:'l1',t:'Mi a reformkor?',per:'1825/1830 – 1848',
+     goals:['mit nevezünk reformkornak','milyen volt a Habsburg-politika','hogyan erősödött meg a nemzeti eszme'],
+     steps:[
+      {h:'Egy korszak a polgári átalakulásért',html:'<p><b>Reformkornak</b> a magyar történelem 1830 (esetleg 1825) és 1848 közötti korszakát nevezzük, amikor a rendi társadalom- és államszervezet <b>polgári átalakítására</b> tettek kísérletet.</p><p>Fő képviselői kezdetben <b>Széchenyi István</b> (1791–1860) és <b>Wesselényi Miklós</b> (1796–1850) voltak; a reformok hívei a köznemesség és a <b>honoráciorok</b>, vagyis a nem nemes származású értelmiségiek lettek.</p>',
+       vis:timeVis,terms:[['Honoráciorok','nem nemes származású értelmiségiek']]},
+      {h:'A Habsburg-politika',html:'<p>A <b>kettős vámhatár</b> miatt gazdasági különbség alakult ki Magyarország és a birodalom többi része között, ahol az ipar gyorsabban fejlődött.</p><p><b>I. Ferenc</b> (1792–1835) <b>1812-től rendeleti kormányzásra</b> tért át: az országgyűlést csak <b>1825-ben</b> hívta össze, és elutasította a reformokat.</p>',
+       vis:h=>{h.innerHTML=flow(['Kettős vámhatár','Lemaradó magyar ipar','Elégedetlenség, reformigény'])},
+       terms:[['Kettős vámhatár','vámhatár a birodalom és Magyarország között'],['Rendeleti kormányzás','országgyűlés nélküli, királyi rendeletekkel történő kormányzás']]},
+      {h:'A nemzeti eszme megerősödése',html:'<p>II. József németesítő politikája ellenhatásként megerősítette a <b>nemzeti eszmét</b>. Megindult a <b>nyelvújítás</b> mozgalma; a nemzeti kultúra nagy alakjai közé tartozott Kazinczy Ferenc, Kisfaludy Károly és Katona József. Ekkor született Kölcsey Ferenc <b>Himnusza</b> is.</p><p>Az <b>1825–27-es országgyűlésen</b> Széchenyi István felajánlotta egyévi jövedelmét egy magyar nyelvet fejlesztő tudós társaság támogatására: így született meg a <b>Magyar Tudományos Akadémia</b>. Reformokat ekkor még nem fogadtak el, ezért a korszak kezdetét általában 1830-tól számoljuk.</p>',
+       vis:h=>{h.innerHTML=chips(['Kazinczy Ferenc','Kisfaludy Károly','Katona József','Kölcsey Ferenc: Himnusz'])}}
+     ],
+     check:[
+      {q:'Mit nevezünk reformkornak?',o:['A rendi rendszer polgári átalakításának kísérletét 1830 és 1848 között','Az 1848-as forradalmat','A török kiűzésének korát','A kiegyezés utáni időszakot'],a:0,f:'Esetleg 1825-től számítva.'},
+      {q:'Mi volt a kettős vámhatár következménye?',o:['A magyar ipar lemaradt a birodalom többi részétől','A magyar ipar gyorsabban fejlődött','Megszűnt a kereskedelem','Nőtt a magyar export'],a:0,f:'A birodalom többi részének ipara gyorsabban fejlődött.'},
+      {q:'Mit ajánlott fel Széchenyi 1825-ben?',o:['Egyévi jövedelmét egy tudós társaság alapítására','A birtokait a jobbágyoknak','Egy hidat Budának','A Kaszinó épületét'],a:0,f:'Ebből lett a Magyar Tudományos Akadémia.'}
+     ],
+     sum:['Reformkor: 1830 (esetleg 1825) – 1848, a polgári átalakulás kísérlete.','Akadályok: kettős vámhatár, I. Ferenc rendeleti kormányzása (1812–1825).','Nemzeti eszme, nyelvújítás; 1825: Széchenyi felajánlása, az MTA kezdete.'],
+     practice:['ido']},
+
+    {id:'l2',t:'A rendi országgyűlés és a vármegyék',per:'a politika színterei',
+     goals:['hogyan épült fel a rendi országgyűlés','hogyan lett egy javaslatból törvény','milyen szerepe volt a vármegyéknek'],
+     steps:[
+      {h:'A kétkamarás országgyűlés',html:'<p>Magyarországon a 17. század eleje óta az országgyűlés két házból állt: a <b>felsőtáblát</b> a főpapok és főnemesek személyesen alkották, az <b>alsótáblát</b> a vármegyei nemesek és a szabad királyi városok követei. Az országgyűlés <b>Pozsonyban</b> ülésezett, a király hívta össze.</p><p>Fontos eszköze volt, akár az uralkodóval szemben is, az <b>adó- és újoncmegajánlás joga</b>.</p>',vis:houseVis},
+      {h:'A törvényalkotás útja',html:'<p>Kövesd végig, hogyan lett egy javaslatból törvény!</p>',vis:stepsVis(TABLA),
+       terms:[['Követutasítás','a vármegye utasítása a követ szavazatáról'],['Szentesítés','a király jóváhagyása']]},
+      {h:'A vármegye és a követválasztás',html:'<p>Az alsótábla követeit a <b>vármegyei közgyűlések</b> választották, ahol minden nemes szavazhatott. Ez sok visszaélésre adott lehetőséget: az udvar által kinevezett főispánok vagy főispáni helytartók (<b>adminisztrátorok</b>) befolyásolták a birtoktalan nemeseket.</p><p>1847-ben Pest megyében Kossuth Lajos fölényesen győzött a követválasztáson. Ellenfele, Balla vissza akart lépni, de Földváry adminisztrátor mégis elrendelte a szavazást.</p>',vis:voteVis,
+       terms:[['Adminisztrátor','az udvar által kinevezett főispáni helytartó']]}
+     ],
+     check:[
+      {q:'Kik ültek az alsótáblán?',o:['A vármegyék és a szabad királyi városok követei','A főpapok és főnemesek','A király tanácsadói','A jobbágyok küldöttei'],a:0,f:'Vármegyénként egy szavazattal.'},
+      {q:'Mikor lett egy javaslatból törvény?',o:['Ha mindkét tábla elfogadta, és a király szentesítette','Ha az alsótábla elfogadta','Ha a vármegye megszavazta','Ha a nádor aláírta'],a:0,f:'A király el is utasíthatta.'},
+      {q:'Hol ülésezett a rendi országgyűlés?',o:['Pozsonyban','Pesten','Bécsben','Kolozsváron'],a:0,f:'Pest a vármegyei közgyűlések miatt vált politikai központtá.'}
+     ],
+     sum:['Kétkamarás országgyűlés Pozsonyban: felsőtábla (főrendek) és alsótábla (követek).','Törvény: mindkét tábla elfogadja, a király szentesíti.','A vármegyék választották a követeket, és követutasítással kötötték őket.'],
+     practice:['tabla']},
+
+    {id:'l3',t:'Széchenyi István',per:'1791–1860',
+     goals:['ki volt Széchenyi István','mit írt a Hitelben','milyen módszerrel akart reformokat'],
+     steps:[
+      {h:'Egy főnemes Angliát látja',html:'<p>Széchenyi István <b>Bécsben</b> született, <b>főnemesi</b> családban, idegen környezetben nevelkedett. Fiatalon részt vett a napóleoni háborúkban, de hamar megcsömörlött a katonai élettől. Wesselényi Miklóssal bejárták Nyugat-Európát; a fejlődés mintájának <b>Angliát</b> tekintette.</p><p>Családja is a nemzetet szolgálta: édesapja, <b>Széchényi Ferenc</b> gyűjteményéből lett a Nemzeti Múzeum elődje, a családhoz tartozó Festetics György pedig a Georgikont alapította.</p>'},
+      {h:'A Hitel (1830)',html:'<p>Programadó művében, a <b>Hitelben</b> gazdasági oldalról mutatta be a reformok szükségességét:</p><ul><li>az <b>ősiség</b> miatt a nemesi birtok elidegeníthetetlen volt, ezért nem lehetett a hitel fedezete;</li><li>a király <b>háramlási jogát</b> el kell törölni;</li><li>a <b>jobbágyság</b> és szolgáltatásai (robot, kilenced) nem eredményeznek termelékeny gazdálkodást.</li></ul><div class="quote">„Sokan azt gondolják: Magyarország – volt; – én azt szeretem hinni: lesz!”<small>Széchenyi István: Hitel, 1830</small></div>',
+       vis:h=>{h.innerHTML=flow(['Ősiség','Nincs hitelfedezet','Nincs tőke a fejlesztésre','Elmaradott gazdaság'])},
+       terms:[['Ősiség','a nemesi birtok elidegeníthetetlensége'],['Háramlási jog','kihalt család birtoka a királyra száll']]},
+      {h:'Széchenyi módszere',html:'<p>További műveiben, a <b>Világban</b> (1831) és a <b>Stádiumban</b> (1833) foglalta össze politikai programját: a kiváltságok felszámolásával egy polgári nemzetet képzelt el, törvény előtti egyenlőséggel, részleges közteherviseléssel és magyar államnyelvvel.</p><p>A <b>lassú fejlődés</b> híve volt: a reformokat az <b>arisztokráciával</b>, a <b>bécsi udvarral együttműködve</b> akarta megvalósítani. Angol mintára 1827-ben <b>kaszinót</b> alapított Pesten, és meghonosította a <b>lóversenyt</b>.</p><div class="quote">„Én egy szelíd, convulsio [fölfordulás] nélküli reformatiót kívánok.”<small>Széchenyi István: Stádium, 1833</small></div>'}
+     ],
+     check:[
+      {q:'Miért nem lehetett a nemesi birtok hitel fedezete?',o:['Az ősiség miatt elidegeníthetetlen volt','Mert túl kicsi volt','Mert a jobbágyoké volt','Mert a király megtiltotta a hitelt'],a:0,f:'Így nem lehetett eladni vagy jelzálogként felhasználni.'},
+      {q:'Melyik országot tekintette mintának Széchenyi?',o:['Angliát','Franciaországot','Oroszországot','Spanyolországot'],a:0,f:'Kaszinót is angol mintára alapított.'},
+      {q:'Kikkel akarta Széchenyi megvalósítani a reformokat?',o:['Az arisztokráciával, a bécsi udvarral együttműködve','A köznemességgel, az udvar ellenében','A jobbágyokkal','A városi munkásokkal'],a:0,f:'A lassú fejlődés híve volt.'}
+     ],
+     sum:['Széchenyi: bécsi születésű főnemes, mintája Anglia.','Hitel (1830): az ősiség akadályozza a hitelt; a jobbágyrendszer nem termelékeny.','Lassú reformok az arisztokráciával és Béccsel együttműködve; Kaszinó (1827), lóverseny.'],
+     practice:['ki']},
+
+    {id:'l4',t:'Széchenyi alkotásai és Pest-Buda',per:'1825–1848',
+     goals:['milyen gyakorlati alkotások fűződnek Széchenyihez','hogyan vált Pest-Buda központtá','mit tett József nádor'],
+     steps:[
+      {h:'Közlekedés, ipar, kultúra',html:'<p>Széchenyi a gyakorlatban is cselekedett: a fejlesztéseket részben maga finanszírozta, részben támogatókat keresett hozzájuk. Koppints a területekre!</p>',vis:worksVis},
+      {h:'A Lánchíd',html:'<p>A Dunán ekkor nem volt állandó híd. Széchenyi létrehozta a <b>Budapesti Hídegyletet</b>, ennek nyomán épült meg a <b>Lánchíd</b>; építése 1842-ben kezdődött, a skót Adam Clark mérnök irányításával.</p><p>A Lánchídon <b>mindenkinek hídvámot</b> kellett fizetnie, a nemeseknek is. Ez rést ütött a nemesi adómentességen: fontos lépés volt a <b>közteherviselés</b> felé.</p><div class="quote">„Jertek emelni a kincset, melyet magunk nem bírunk.”<small>Széchenyi István: Selyemrűl, 1840</small></div>',
+       vis:h=>{h.innerHTML=flow(['Hídegylet','Lánchíd','Mindenki fizet hídvámot','Rés a nemesi adómentességen'])}},
+      {h:'A reformkori Pest-Buda',html:'<p>Pest és Buda ekkor <b>két külön szabad királyi város</b> volt, de kapcsolatuk egyre szorosabb lett, népességük, főleg Pesté, gyorsan nőtt. Pest a vármegyei közgyűlések miatt politikai központtá vált; itt volt az ország egyetlen egyeteme és a Nemzeti Színház is. A városban omnibusz, vagyis lóvontatású közforgalmú járat közlekedett.</p><p><b>József nádor</b> támogatásával jött létre a Nemzeti Könyvtár és a Nemzeti Múzeum elődje; nevéhez fűződik a Városliget rendezése, a Margit-sziget parkosítása, a Ludovika Akadémia és a Műszaki Egyetem elődje. A Nemzeti Múzeum épületét <b>Pollack Mihály</b> tervezte.</p>',
+       vis:h=>{h.innerHTML=chips(['Nemzeti Múzeum','Városliget','Margit-sziget','Ludovika Akadémia','Nemzeti Színház','omnibusz'])}}
+     ],
+     check:[
+      {q:'Miért volt jelentős a Lánchíd hídvámja?',o:['Mindenkinek fizetnie kellett, a nemeseknek is','Mert ingyenes volt','Mert csak a jobbágyok fizettek','Mert a királyé lett'],a:0,f:'Lépés a közteherviselés felé.'},
+      {q:'Ki tervezte a Tisza szabályozását?',o:['Vásárhelyi Pál','Pollack Mihály','Ganz Ábrahám','Adam Clark'],a:0,f:'Az ő tervei alapján kezdték meg.'},
+      {q:'Kinek a nevéhez fűződik a Városliget rendezése és a Margit-sziget parkosítása?',o:['József nádor','Széchenyi István','Kossuth Lajos','Metternich'],a:0,f:'Habsburg József nádor.'}
+     ],
+     sum:['Közlekedés: Lánchíd, gőzhajózás, Tisza-szabályozás, Vaskapu, vasút (Pest–Vác 1846).','Ipar: Hengermalom, Óbudai Hajógyár, Ganz; kultúra: Kaszinó, lóverseny, MTA.','Pest-Buda: két külön város; József nádor és Széchenyi tette központtá.'],
+     practice:['alkotas','pestbuda']},
+
+    {id:'l5',t:'Wesselényi és a nyilvánosság',per:'1830-as és 1840-es évek',
+     goals:['ki volt Wesselényi Miklós','hogyan jött létre a reformkori nyilvánosság','milyen szerepe volt a cenzúrának'],
+     steps:[
+      {h:'Wesselényi Miklós',html:'<p>Az erdélyi főnemes <b>Wesselényi Miklós</b> Széchenyivel együtt járta be Nyugat-Európát. Míg Széchenyi a nemzeti hagyományokhoz, ő a <b>nyugati eszméhez, a liberalizmushoz</b> húzott. 1833-ban jelent meg <b>Balítéletekről</b> című munkája.</p><p>Programja: kötelező örökváltság, közteherviselés, szabadságjogok (törvény előtti egyenlőség, sajtószabadság, a hivatalviselés jogának kiterjesztése). A <b>köznemességre</b> támaszkodott, és vállalta a szembekerülést a kormányzattal is. Az 1830-as évektől a reformok hívei inkább mögé, majd programjának képviselői, Kölcsey, Deák és Kossuth mögé álltak.</p>',
+       vis:h=>{h.innerHTML='<div class="pc"><div class="neu"><h4>Széchenyi</h4><p>nemzeti hagyomány; arisztokrácia; együttműködés Béccsel</p></div><div class="neu"><h4>Wesselényi</h4><p>liberalizmus; köznemesség; vállalja a szembekerülést</p></div></div>'}},
+      {h:'Országgyűlési Tudósítások',html:'<p>A köznemesi származású <b>Kossuth Lajos</b> az 1832–36-os országgyűlésen egy távol lévő főúr megbízottjaként vett részt. Beszámolói <b>Országgyűlési Tudósítások</b> címmel jelentek meg: a joghallgató ifjak kézzel lemásolták, és <b>magánlevélként</b> küldték szét a megyékbe, ezért elvben a cenzúra nem érintette.</p><p>Ennek ellenére <b>1837-ben</b> Kossuthot négy év börtönre ítélték; a börtönéveket önképzésre használta. Wesselényit felségsértésért ítélték el; a rossz körülmények miatt szinte teljesen megvakult.</p>',
+       terms:[['Cenzúra','a nyomtatott írások előzetes ellenőrzése, tiltása']]},
+      {h:'A Pesti Hírlap',html:'<p>Metternich a <b>cenzúra</b> segítségével akarta kézben tartani a kiszabaduló Kossuthot, aki így a <b>Pesti Hírlap</b> szerkesztője lett (<b>1841–1844</b>). A napilap a modern politikai nyilvánosság előfutára volt, országos tudósítói hálózattal. Kossuth <b>vezércikkei</b> a reformgondolatokból reformprogramot alkottak. A hatalom nyomására végül eltávolították a lap éléről.</p><p>A politikai vitákat rendszeresen közel <b>100 ezren</b> követték: ez a lakosság alig <b>1 százaléka</b>. Az irodalom és a művészet is formálta a közvéleményt: a Himnusz, a Bánk bán és Erkel Ferenc Hunyadi László című operája politikai áthallást hordozott.</p>',
+       vis:waffleVis,terms:[['Vezércikk','aktuális téma kibontása a lap első oldalán']]}
+     ],
+     check:[
+      {q:'Hogyan kerülte meg a cenzúrát az Országgyűlési Tudósítások?',o:['Kézzel másolt magánlevélként terjedt','Külföldön nyomtatták','Latinul írták','A nádor engedélyezte'],a:0,f:'Kossuthot mégis elítélték 1837-ben.'},
+      {q:'Melyik napilapot szerkesztette Kossuth 1841 és 1844 között?',o:['A Pesti Hírlapot','A Világot','A Jelenkort','Az Országgyűlési Tudósításokat'],a:0,f:'Vezércikkeivel reformprogramot alkotott.'},
+      {q:'Mekkora volt a reformkori politikai nyilvánosság?',o:['Közel 100 ezer fő, a lakosság alig 1%-a','A lakosság fele','Néhány száz fő','Egymillió fő'],a:0,f:'Mégis előkészítette 1848-at.'}
+     ],
+     sum:['Wesselényi: erdélyi főnemes, liberális; Balítéletekről (1833); a köznemességre támaszkodott.','Kossuth: Országgyűlési Tudósítások (1832–36), 1837-ben börtön; Pesti Hírlap (1841–44).','A nyilvánosság szűk volt (kb. 1%), de előkészítette 1848-at.'],
+     practice:['hirlap','forras']},
+
+    {id:'l6',t:'A reformkori országgyűlések',per:'1825–1848',
+     goals:['mit hoztak az egyes országgyűlések','mi az érdekegyesítés és az örökváltság','hogyan reagált Bécs'],
+     steps:[
+      {h:'Öt országgyűlés',html:'<p>Kattints az országgyűlésekre, és nézd meg, mi történt!</p>',vis:dietVis},
+      {h:'Érdekegyesítés és örökváltság',html:'<p>Az 1832–36-os országgyűlés előzménye a kolerajárvány és a felvidéki jobbágyfelkelés (1831) volt. A reformerek az <b>érdekegyesítés</b> programját hirdették: a nemesség karolja fel a jobbágyság érdekeit.</p><p>Az <b>önkéntes örökváltság</b> szerint a jobbágyok a földesúrral kötött megállapodás alapján megválthatták volna úrbéri szolgáltatásaikat; földjeik polgári tulajdonukba kerültek volna, a nemesek pedig a megváltás összegéből bérmunkásokat fogadhattak volna. I. Ferenc elutasította. Az 1839–40-es országgyűlés törvénybe iktatta, de 1848-ig a jobbágyoknak csak mintegy 1%-a tudta megváltani magát.</p>',
+       vis:h=>{h.innerHTML=flow(['Önkéntes örökváltság','Csak kevesen tudják megfizetni','Kötelező örökváltság állami kártalanítással (a liberálisok célja)'])},
+       terms:[['Érdekegyesítés','a nemesség felkarolja a jobbágyok érdekeit'],['Önkéntes örökváltság','a jobbágy megállapodással megválthatja terheit']]},
+      {h:'Bécs válasza',html:'<p>Az 1832–36-os országgyűlés után a bécsi kormányzat, V. Ferdinánd (1835–1848) és Metternich kancellár, letartóztatta az országgyűlési ifjakat (Lovassy Lászlót), Wesselényit és Kossuthot. Ez a nemességet a reformerek mellé állította; 1839–40-ben a Deák Ferenc vezette ellenzék amnesztiát ért el.</p><p>Az 1843–44-es országgyűlés után Metternich a <b>kemény kéz</b> politikájához nyúlt: Kossuthot menesztette a Pesti Hírlaptól, együttműködött az újkonzervatívokkal, a vármegyék élére pedig kormánybiztosokat (<b>adminisztrátorokat</b>) küldött.</p>'}
+     ],
+     check:[
+      {q:'Melyik országgyűlés iktatta törvénybe az önkéntes örökváltságot?',o:['1839–40','1825–27','1843–44','1847–48'],a:0,f:'A Deák Ferenc vezette ellenzék idején.'},
+      {q:'Mikor lett a magyar az államnyelv?',o:['1844','1830','1836','1848'],a:0,f:'Az 1843–44-es országgyűlésen.'},
+      {q:'Mi volt Metternich „kemény kéz” politikájának része?',o:['Adminisztrátorokat küldött a vármegyék élére','Kossuthot miniszterré tette','Eltörölte a cenzúrát','Összehívta a népképviseleti országgyűlést'],a:0,f:'Kossuthot menesztette a Pesti Hírlaptól is.'}
+     ],
+     sum:['1832–36: érdekegyesítés, önkéntes örökváltság (elutasítva); utána letartóztatások.','1839–40: amnesztia, önkéntes örökváltság törvény; 1843–44: magyar államnyelv, Védegylet.','Metternich: kemény kéz, adminisztrátorok; 1847–48: az utolsó rendi országgyűlés.'],
+     practice:['ogy']},
+
+    {id:'l7',t:'Politikai irányzatok',per:'1840-es évek',
+     goals:['milyen politikai irányzatok alakultak ki','mit akartak a liberálisok','mit tartalmazott az Ellenzéki Nyilatkozat'],
+     steps:[
+      {h:'Négy irányzat',html:'<p>Az 1840-es évekre a magyar politikai élet irányzatokra tagolódott.</p>',vis:tendVis},
+      {h:'Pártok születnek',html:'<p>A politikai helyzetet tovább élezték az 1846-os galíciai nemesi felkelés hírei. Az <b>újkonzervatívok</b> a gyors változások és az udvarral való szembekerülés veszélyeire figyelmeztettek, és <b>1846-ban</b> létrehozták a <b>Konzervatív Pártot</b>.</p><p>A <b>liberálisok</b> Kossuth, Deák Ferenc és Teleki László vezetésével <b>1847-ben</b> megalakították az <b>Ellenzéki Pártot</b>. Programjuk az <b>Ellenzéki Nyilatkozat</b> volt.</p>',
+       vis:h=>{h.innerHTML='<div class="sheet"><h4>Ellenzéki Nyilatkozat (1847)</h4><ol><li>kötelező örökváltság állami kártalanítással</li><li>népképviseleti országgyűlés és annak felelős kormány</li><li>polgári szabadságjogok</li><li>törvény előtti egyenlőség</li><li>közteherviselés</li><li>a kiváltságok felszámolása</li><li>az adminisztrátori rendszer elvetése</li><li>alkotmány a birodalom ausztriai felének is</li></ol></div><p class="small muted" style="text-align:center;margin-top:6px">A pontok a tanári jegyzet szerint.</p>'}}
+     ],
+     check:[
+      {q:'Kik voltak a centralisták?',o:['Az erős, központosított polgári állam hívei, francia mintára','A rendi jogok védelmezői','A radikális fiatalok','A Konzervatív Párt tagjai'],a:0,f:'Eötvös József, Szalay László, Trefort Ágoston.'},
+      {q:'Mit követeltek a liberálisok a jobbágykérdésben?',o:['Kötelező örökváltságot állami kártalanítással','Önkéntes örökváltságot','A jobbágyság megtartását','Földosztást kártalanítás nélkül'],a:0,f:'Az állam fizette volna a földesúrnak a megváltást.'},
+      {q:'Mikor jött létre az Ellenzéki Párt?',o:['1847','1846','1844','1830'],a:0,f:'A Konzervatív Párt egy évvel korábban, 1846-ban.'}
+     ],
+     sum:['Fontolva haladók (újkonzervatívok): óvatos reformok; Konzervatív Párt (1846).','Liberálisok: érdekegyesítés, kötelező örökváltság; Ellenzéki Párt (1847).','Centralisták: központosított állam; Fiatal Magyarország: radikális változás.'],
+     practice:['irany','ellenzeki']},
+
+    {id:'l8',t:'Széchenyi és Kossuth vitája',per:'1840-es évek',
+     goals:['miben értett egyet Széchenyi és Kossuth','miben különböztek','hogyan alakult a vitájuk'],
+     steps:[
+      {h:'Közös cél, eltérő út',html:'<p>Széchenyi István és Kossuth Lajos a reformkor két legnagyobb hatású egyénisége volt. Mindketten a <b>polgári átalakulás</b> hívei voltak, de a reformok sorrendjéről, üteméről és módszereiről másképp gondolkodtak. Válassz szempontot!</p>',vis:cmpVis},
+      {h:'Egy éles vita',html:'<p>Széchenyi a <b>Kelet népe</b> című könyvében bírálta Kossuth lapját: egyetértett elveivel, de elutasította az érzelmekre ható politikáját, amely szerinte <b>forradalomhoz</b> vezethet. Kossuth tisztelettel válaszolt, és együttműködésre hívta.</p><div class="quote">„[…] jobb a közre, ha egymás mellett, mint egymás ellen.”<small>Kossuth Lajos vezércikke, 1841</small></div><p>A közvélemény Kossuth mellé állt, Széchenyi elszigetelődött a reformellenzéktől. A nyilvánosság előtt zajló vita mégis elősegítette az ország politikai fejlődését.</p>'}
+     ],
+     check:[
+      {q:'Miben értett egyet Széchenyi és Kossuth?',o:['A polgári átalakulás szükségességében','A reformok ütemében','A Béccsel való viszonyban','A reformok irányítóiban'],a:0,f:'Jobbágyfelszabadítás, jogegyenlőség, felelős kormányzat.'},
+      {q:'Kikre támaszkodott volna Kossuth?',o:['A köznemességre','Az arisztokráciára','A bécsi udvarra','A papságra'],a:0,f:'Széchenyi az arisztokráciára.'},
+      {q:'Mit kifogásolt Széchenyi Kossuth politikájában?',o:['Az érzelmekre ható, szerinte forradalomhoz vezető stílust','A reformok elutasítását','A Béccsel való együttműködést','Az arisztokrácia támogatását'],a:0,f:'Kelet népe, 1841.'}
+     ],
+     sum:['Közös cél: polgári átalakulás, jobbágyfelszabadítás, jogegyenlőség.','Széchenyi: lassú, gazdasági reformok, arisztokrácia, Béccsel együtt; Kossuth: gyors társadalmi-politikai reformok, köznemesség.','A közvélemény Kossuth mellé állt; Széchenyi elszigetelődött.'],
+     practice:['ki','forras','terms','boss']}
+  ];
+
+  /* ---------- pályák ---------- */
+  function runCards(L){
+    const game=$('#game');
+    let queue=shuffle(TERMS.map((t,i)=>i)), flipped=false, seen={}, done=0;
+    function draw(){
+      if(!queue.length){finish(L,'A '+TERMS.length+' kulcsfogalom: '+TERMS.map(t=>t[0].toLowerCase()).join(', ')+'.');return}
+      const t=TERMS[queue[0]];
+      game.innerHTML='<div class="pbar"><span style="width:'+Math.round(done/TERMS.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő kártya: '+queue.length+'</span><span>Elsőre tudtam: '+G.ok+'</span></div>'+
+        '<button class="fc" type="button" id="fc"><span class="t">'+t[0]+'</span>'+(flipped?'<span class="d">'+t[1]+'</span>':'<span class="hint">Gondold végig a magyarázatot, majd koppints a kártyára.</span>')+'</button>'+
+        (flipped?'<div class="row" style="justify-content:center"><button class="btn primary" type="button" id="know">Tudtam</button><button class="btn" type="button" id="no">Még nem</button></div>':'');
+      $('#fc').addEventListener('click',()=>{flipped=!flipped;draw()});
+      if(flipped){
+        $('#know').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;G.ok++;G.xp+=3}seen[i]=true;done++;flipped=false;draw()});
+        $('#no').addEventListener('click',()=>{const i=queue.shift();if(!seen[i]){G.total++;seen[i]=true}queue.push(i);flipped=false;draw()});
+      }
+    }
+    draw();
+  }
+  const LEVELS=[
+    {id:'ido',t:'Idősor-rakó',g:'1825 – 1847',i:'line',intro:'Rakd időrendbe a reformkor fordulópontjait. Megoldás után előkerülnek az évszámok.',
+     run:L=>runOrder(L,IDO,'1825 MTA-felajánlás → 1830 Hitel → 1832–36 Országgyűlési Tudósítások → 1839–40 önkéntes örökváltság → 1841 Pesti Hírlap → 1844 magyar államnyelv → 1846 Pest–Vác vasút → 1847 Ellenzéki Párt.')},
+    {id:'tabla',t:'A törvényalkotás útja',g:'Vármegyétől a szentesítésig',i:'columns',intro:'Rakd sorba, hogyan lett a javaslatból törvény, aztán válaszolj néhány kérdésre.',
+     run:L=>runOrder(L,TABLA,'',()=>play($('#game'),TABLAQ,{},()=>finish(L,'Vármegyei közgyűlés (követválasztás, követutasítás) → kerületi ülés → alsótábla → felsőtábla → király → szentesítés: törvény. Az országgyűlés fő eszköze az adó- és újoncmegajánlás joga volt.')))},
+    {id:'ki',t:'Ki volt az?',g:'Széchenyi, Wesselényi vagy Kossuth',i:'people',intro:'Kiről szól a leírás? A billentyűzeten az 1–3 számok is működnek.',
+     run:L=>play($('#game'),KI,{options:KIC},()=>finish(L,'Széchenyi: Hitel, Kaszinó, lassú reformok Béccsel. Wesselényi: erdélyi liberális főnemes, Balítéletekről. Kossuth: Országgyűlési Tudósítások, Pesti Hírlap, köznemesség, gyors reformok.'))},
+    {id:'alkotas',t:'Széchenyi alkotásai',g:'Közlekedés, ipar vagy kultúra',i:'bridge',intro:'Sorold be Széchenyi alkotásait és kezdeményezéseit!',
+     run:L=>play($('#game'),ALK,{options:ALKC},()=>finish(L,'Közlekedés: Lánchíd, gőzhajózás, Tisza, Vaskapu, vasút. Ipar: Hengermalom, Óbudai Hajógyár, Ganz. Kultúra és közélet: Kaszinó, lóverseny, MTA.'))},
+    {id:'pestbuda',t:'Reformkori Pest-Buda',g:'Két város, egy központ',i:'city',intro:'Mennyire ismered a reformkori Pest-Budát?',
+     run:L=>play($('#game'),PB,{},()=>finish(L,'Pest és Buda két külön szabad királyi város volt. József nádor és Széchenyi tette kulturális és gazdasági központtá: Nemzeti Múzeum, Városliget, Lánchíd, gyárak a pesti oldalon.'))},
+    {id:'hirlap',t:'Hírlap és cenzúra',g:'A reformkori nyilvánosság',i:'news',intro:'Hogyan jutottak el a reformgondolatok az emberekhez?',
+     run:L=>play($('#game'),HIR,{},()=>finish(L,'Országgyűlési Tudósítások (kézzel másolt magánlevél), Pesti Hírlap (1841–44, vezércikkek), cenzúra. A nyilvánosság a lakosság alig 1%-a, mégis előkészítette 1848-at.'))},
+    {id:'ogy',t:'Melyik országgyűlés?',g:'1825-től 1848-ig',i:'scroll',intro:'Melyik országgyűléshez tartozik az esemény? A billentyűzeten az 1–5 számok is működnek.',
+     run:L=>play($('#game'),OGY,{options:OGYC},()=>finish(L,'1825–27: MTA; 1832–36: érdekegyesítés, Tudósítások; 1839–40: amnesztia, önkéntes örökváltság; 1843–44: magyar államnyelv, Védegylet; 1847–48: az utolsó rendi országgyűlés.'))},
+    {id:'irany',t:'Ki melyik irányzat?',g:'Négy politikai irányzat',i:'split',intro:'Melyik irányzathoz tartozik az állítás?',
+     run:L=>play($('#game'),IRANY,{options:IRC},()=>finish(L,'Fontolva haladók: óvatos reformok, Konzervatív Párt. Liberálisok: kötelező örökváltság, Ellenzéki Párt. Centralisták: központosított állam. Fiatal Magyarország: radikális változás.'))},
+    {id:'ellenzeki',t:'Ellenzéki Nyilatkozat',g:'Benne van vagy nincs?',i:'flag',intro:'Szerepelt-e a követelés az 1847-es Ellenzéki Nyilatkozatban? A ← és → billentyűk is működnek.',
+     run:L=>play($('#game'),ELL,{options:['Benne van','Nincs benne']},()=>finish(L,'Az Ellenzéki Nyilatkozat: kötelező örökváltság állami kártalanítással, népképviselet és felelős kormány, szabadságjogok, jogegyenlőség, közteherviselés, a kiváltságok és az adminisztrátori rendszer felszámolása, alkotmány Ausztriának is.'))},
+    {id:'forras',t:'Forrásnyomozó',g:'Mit mond a forrás?',i:'lens',intro:'Korabeli források rövid részletei. Olvasd el figyelmesen, mielőtt válaszolsz.',
+     run:L=>play($('#game'),SRC,{},()=>finish(L,'Széchenyi írásai (Hitel, Stádium, Selyemrűl) a fokozatos, gazdasági reformot; Kossuth vezércikkei a közvéleményre épülő politikát mutatják.'))},
+    {id:'terms',t:'Fogalomkártyák',g:TERMS.length+' kulcsfogalom',i:'cards',intro:'Olvasd el a fogalmat, mondd el magadban a magyarázatot, majd fordítsd meg a kártyát, és jelöld, tudtad-e.',run:runCards},
+    {id:'boss',t:'Záró kvíz',g:'12 véletlen kérdés',i:'trophy',intro:'12 véletlenszerűen kiválasztott kérdés a teljes reformkorból.',
+     run:L=>play($('#game'),shuffle(POOL).slice(0,12),{},()=>finish(L,'Ha még bizonytalan vagy, ismételd át a gyengébb leckéket: a csillagokból látszik, hol van még mit gyakorolni.'))}
+  ];
+
+  /* ---------- leckenézet ---------- */
+  let LS=null;
+  function openLesson(id){
+    const L=LESSONS.filter(l=>l.id===id)[0];
+    LS={L:L,step:0,quiz:false};
+    $('#vHome').hidden=true;$('#vLevel').hidden=true;$('#vLesson').hidden=false;
+    keyHandler=function(e){if(!LS||LS.quiz)return;if(e.key==='ArrowRight'){e.preventDefault();lsGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lsGo(-1)}};
+    renderLesson();
+  }
+  function renderLesson(){
+    const L=LS.L, n=L.steps.length, st=L.steps[LS.step], i=LESSONS.indexOf(L);
+    $('#lsNo').textContent=String(i+1);$('#lsTitle').textContent=L.t;$('#lsPer').textContent=L.per;
+    $('#lesson').innerHTML='<div class="ls-dots" aria-hidden="true">'+L.steps.map((s,k)=>'<i class="'+(k<LS.step?'done':k===LS.step?'now':'')+'"></i>').join('')+'<i class="q"></i></div>'+
+      '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>A végén: gyors ellenőrzés</span></div>'+
+      (LS.step===0?'<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>':'')+
+      '<article class="ls-card"><h3 class="ls-h">'+st.h+'</h3><div class="ls-body">'+st.html+'</div>'+(st.vis?'<div class="ls-vis" id="lsVis"></div>':'')+
+      (st.terms?'<div class="ls-terms"><span class="small muted">Fogalmak:</span>'+st.terms.map(t=>'<span class="term"><b>'+t[0]+':</b> '+t[1]+'</span>').join('')+'</div>':'')+'</article>'+
+      '<div class="row ls-nav"><button class="btn" type="button" id="lsPrev"'+(LS.step===0?' disabled':'')+'>← Vissza</button><button class="btn primary" type="button" id="lsNext">'+(LS.step===n-1?'Gyors ellenőrzés →':'Tovább →')+'</button></div>';
+    if(st.vis)st.vis($('#lsVis'));
+    $('#lsPrev').addEventListener('click',()=>lsGo(-1));
+    $('#lsNext').addEventListener('click',()=>lsGo(1));
+    window.scrollTo(0,0);
+  }
+  function lsGo(d){const n=LS.L.steps.length,s=LS.step+d;if(s<0)return;if(s>=n){lsCheck();return}LS.step=s;renderLesson()}
+  function lsCheck(){
+    const L=LS.L;LS.quiz=true;G={ok:0,total:0,xp:0};
+    $('#lesson').innerHTML='<div class="goals"><h3>Gyors ellenőrzés</h3><p>'+L.check.length+' kérdés a leckéből. Ha hibázol, a kérdés a végén újra előkerül.</p></div><div class="game" id="lsQ"></div>';
+    play($('#lsQ'),L.check,{},()=>lsFinish(L));window.scrollTo(0,0);
+  }
+  function lsFinish(L){
+    keyHandler=null;LS.quiz=false;S.learn[L.id]=true;
+    const xp=10+G.xp,key='lecke-'+L.id;S.best[key]=Math.max(S.best[key]||0,xp);save();updateTop();
+    const nx=LESSONS[LESSONS.indexOf(L)+1];
+    const pr=L.practice.map(id=>{const lv=LEVELS.filter(x=>x.id===id)[0];return '<button class="btn" type="button" data-lv="'+id+'">'+icon(lv.i)+lv.t+'</button>'}).join('');
+    $('#lesson').innerHTML='<div class="result"><div class="done-badge" aria-hidden="true">✓</div><h2>Lecke kész!</h2>'+
+      '<p>Elsőre helyes: <span class="big">'+G.ok+' / '+G.total+'</span> · Pont: <span class="big">'+xp+'</span></p>'+
+      '<div class="fact"><h3>Összefoglalás: ezt jegyezd meg</h3><ul>'+L.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+      '<p class="muted">Gyakorold most a hozzá tartozó pályán:</p><div class="row" style="justify-content:center">'+pr+'</div>'+
+      '<div class="row" style="justify-content:center">'+(nx?'<button class="btn primary" type="button" id="lsNextL">Következő lecke: '+nx.t+' →</button>':'')+'<button class="btn" type="button" id="lsAgain">Lecke újra</button><button class="btn" type="button" id="lsHome">Vissza a kezdőlapra</button></div></div>';
+    $$('[data-lv]',$('#lesson')).forEach(b=>b.addEventListener('click',()=>openLevel(b.dataset.lv)));
+    if(nx)$('#lsNextL').addEventListener('click',()=>openLesson(nx.id));
+    $('#lsAgain').addEventListener('click',()=>openLesson(L.id));
+    $('#lsHome').addEventListener('click',showHome);
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- nézetek ---------- */
+  function updateTop(){
+    const x=totalXP(), r=rankOf(x), n=nextRank(x);
+    $('#rankPill').textContent=r[1];$('#xpPill').textContent=x+' pont';
+    let c=0;LEVELS.forEach(l=>{if(S.stars[l.id])c++});
+    let lc=0;LESSONS.forEach(l=>{if(S.learn[l.id])lc++});
+    $('#meterBar').style.width=((c+lc)/(LEVELS.length+LESSONS.length)*100)+'%';
+    $('#meterTxt').textContent='Leckék: '+lc+' / '+LESSONS.length+' · Pályák: '+c+' / '+LEVELS.length+(n?' · következő rang: '+n[1]+' ('+n[0]+' pontnál)':' · elérted a legmagasabb rangot');
+  }
+  function buildHome(){
+    const m=$('#lessons');m.innerHTML='';
+    LESSONS.forEach((l,i)=>{const done=!!S.learn[l.id];
+      const b=document.createElement('button');b.type='button';b.className='tile ltile'+(done?' done':'');
+      b.innerHTML='<span class="no">'+(done?'✓':(i+1))+'</span><span><span class="tt">'+l.t+'</span><br><span class="tg">'+l.per+' · '+l.steps.length+' rész + ellenőrzés</span><br><span class="tg lstate">'+(done?'Kész':'Még nem tanultad')+'</span></span>';
+      b.setAttribute('aria-label',(i+1)+'. lecke: '+l.t+(done?', kész':''));
+      b.addEventListener('click',()=>openLesson(l.id));m.appendChild(b)});
+    const v=$('#levels');v.innerHTML='';
+    LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='tile'+(S.stars[l.id]?' done':'');
+      b.innerHTML='<span class="no">'+(i+1)+'</span><span><span class="tt">'+icon(l.i)+l.t+'</span><br><span class="tg">'+l.g+'</span><span class="st">'+starsRow(S.stars[l.id]||0)+'</span></span>';
+      b.addEventListener('click',()=>openLevel(l.id));v.appendChild(b)});
+  }
+  function showHome(){
+    keyHandler=null;
+    $('#vLevel').hidden=true;$('#vLesson').hidden=true;$('#vHome').hidden=false;
+    buildHome();updateTop();window.scrollTo(0,0);
+  }
+  function openLevel(id){
+    const L=LEVELS.filter(l=>l.id===id)[0], i=LEVELS.indexOf(L);
+    G={ok:0,total:0,xp:0};keyHandler=null;
+    $('#vHome').hidden=true;$('#vLesson').hidden=true;$('#vLevel').hidden=false;
+    $('#lvNo').textContent=String(i+1);$('#lvTitle').textContent=L.t;$('#lvIntro').textContent=L.intro;
+    $('#game').innerHTML='';L.run(L);window.scrollTo(0,0);
+  }
+  $('#homeBtn').addEventListener('click',showHome);
+  $('#backBtn').addEventListener('click',showHome);
+  $('#lsBack').addEventListener('click',showHome);
+  let confirmReset=false;
+  $('#resetBtn').addEventListener('click',function(){
+    const b=this;
+    if(!confirmReset){confirmReset=true;b.textContent='Biztosan törlöd? Kattints még egyszer';setTimeout(()=>{confirmReset=false;b.textContent='Haladás törlése'},4000);return}
+    S={best:{},stars:{},learn:{}};save();confirmReset=false;b.textContent='Haladás törlése';showHome();
+  });
+  document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
+  showHome();
+})();
+</script>
+
+</body></html>

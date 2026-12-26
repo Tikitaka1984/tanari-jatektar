@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventi falu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meleg, meseszerű, de pontos – karácsonyi ismeretterjesztés
+   IDEA: hó borította falu éjjel; minden ház egy adventi ablak, benne pergamentekercs
+   PICTURE: teljes képernyős 3D falu, középen nagy karácsonyfa, 24 házikó két körben
+   COLOUR and TYPE: éjkék mező, meleg ablakfény-arany, ajtópiros; Cormorant Garamond + Source Sans 3
+   LAYOUT: vászon teljes kijelzőn, bal felül fejléc, alul napválasztó sáv, középen ház-kártya */
+:root{color-scheme:dark;--night:#0b1530;--night2:#132247;--gold:#e8b85c;--gold2:#f6d68a;--red:#9e2b22;--cream:#f4ead6;--ink:#3b2614;--parch:#f1e2bf}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--cream);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.card{background:rgba(11,21,48,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,184,92,.35);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#hud{position:fixed;top:14px;left:14px;padding:14px 18px;max-width:min(360px,calc(100vw - 28px));z-index:5}
+#hud h1{font:700 34px/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:var(--gold2)}
+#hud .sub{margin:2px 0 10px;font-size:15px;opacity:.85}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
+#prog{font-size:14px;margin:0 0 6px}
+#status{font-size:14px;margin:10px 0 0;opacity:.9}
+#tools{position:fixed;top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:5;max-width:calc(100vw - 28px)}
+button{font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(232,184,92,.5);background:rgba(11,21,48,.8);color:var(--cream);cursor:pointer}
+button:hover{background:rgba(40,56,100,.9)}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button.primary{background:var(--red);border-color:var(--gold);color:#fff}
+button.primary:hover{background:#b7342a}
+button[aria-pressed=true]{background:#2e5a40;border-color:var(--gold2)}
+#strip{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-left)) 14px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;z-index:5;background:linear-gradient(transparent,rgba(5,10,25,.75))}
+#strip button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;scroll-snap-align:start;font:700 19px "Cormorant Garamond",Georgia,serif}
+#strip button.locked{opacity:.55}
+#strip button.open{background:var(--red);border-color:var(--gold)}
+#strip button.read{background:#2e5a40;border-color:var(--gold2)}
+#strip button.today{box-shadow:0 0 0 3px var(--gold2),0 0 16px var(--gold)}
+#panel,#inside{position:fixed;left:50%;bottom:84px;}#inside{bottom:18px}#panel,#inside{transform:translateX(-50%);padding:16px 20px;width:min(440px,calc(100vw - 28px));z-index:6;text-align:center}
+#panel h2,#inside h2{font:700 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 4px;color:var(--gold2)}
+#panel p,#inside p{margin:0 0 12px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#help{position:fixed;left:14px;bottom:76px;font-size:13px;opacity:.75;max-width:340px;z-index:4;pointer-events:none}
+#tip{position:fixed;pointer-events:none;padding:6px 10px;font-size:14px;z-index:7;transform:translate(12px,12px);white-space:nowrap}
+[hidden]{display:none!important}
+/* Pergamen */
+#scrollWrap{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(4,8,20,.6);padding:16px}
+.scroll{width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.rod{height:30px;border-radius:15px;background:linear-gradient(#e7cf9a,#b9935a 45%,#8a6436 55%,#d8bb82);position:relative;flex:none;margin:0 -10px;z-index:2}
+.rod::before,.rod::after{content:"";position:absolute;top:3px;width:26px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9b5a2a,#4a2a12)}
+.rod::before{left:-14px}.rod::after{right:-14px}
+.sheet{background:radial-gradient(ellipse at 50% 40%,#f8edd2,#ecd7a6 70%,#d9bb7f);color:var(--ink);padding:22px clamp(18px,5vw,44px) 20px;overflow-y:auto;margin:-8px 0;transform-origin:top;animation:unroll .9s cubic-bezier(.2,.8,.2,1) both;box-shadow:inset 0 0 40px rgba(120,80,30,.35)}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.kick{font:italic 600 18px "Cormorant Garamond",Georgia,serif;color:#7a2a1a;text-align:center;margin:0}
+.sheet h2{font:700 clamp(28px,5vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;text-align:center;margin:4px 0 10px;text-wrap:balance}
+.orn{text-align:center;color:#8a5a2a;letter-spacing:.3em;margin:0 0 10px}
+.sheet p.t{font:500 19px/1.55 "Cormorant Garamond",Georgia,serif;margin:0 0 12px;text-align:justify;hyphens:auto}
+.sheet p.t:first-of-type::first-letter{float:left;font:700 54px/0.85 "Cormorant Garamond",Georgia,serif;color:#8e2a22;margin:6px 8px 0 0}
+.fact{border:1.5px dashed rgba(122,74,30,.55);border-radius:10px;padding:10px 14px;margin:6px 0 14px;font:500 18px/1.45 "Cormorant Garamond",Georgia,serif;background:rgba(255,248,230,.45)}
+.fact b{color:#8e2a22}
+.chal{position:relative;margin:4px 0 16px;padding:14px 16px 12px 60px;border-radius:12px;background:linear-gradient(135deg,rgba(46,90,64,.14),rgba(46,90,64,.06));border:1.5px solid rgba(46,90,64,.45)}
+.chal::before{content:"\2605";position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#8e2a22;color:#f6d68a;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 0 #5a1a12}
+.chal h3{margin:0 0 4px;font:700 21px/1.2 "Cormorant Garamond",Georgia,serif;color:#2e5a40}
+.chal p{margin:0;font:500 18px/1.45 "Cormorant Garamond",Georgia,serif}
+.chal a{display:inline-block;margin-top:6px;font:600 17px "Cormorant Garamond",Georgia,serif;color:#8e2a22}
+.sig{font:italic 600 18px "Cormorant Garamond",Georgia,serif;text-align:right;margin:0 0 12px;color:#6b4220}
+.sheet button{display:block;margin:0 auto;background:#8e2a22;color:#fff;border-color:#5a1a12}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--night);z-index:20;font:600 26px "Cormorant Garamond",Georgia,serif;color:var(--gold2);text-align:center;padding:20px}
+@media(max-width:600px){#hud{padding:10px 14px}#hud h1{font-size:26px}#hud .sub,#status{font-size:13px}#help{display:none}#tools{top:auto;bottom:76px;right:10px}#tools button{min-height:40px;font-size:13px;padding:0 10px}#panel{bottom:130px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Bejárható 3D karácsonyi falu 24 adventi házikóval"></canvas>
+<div id="load">A karácsonyi falu épül…<br>hópelyhek számolása</div>
+
+<header id="hud" class="card">
+  <h1>Adventi falu</h1>
+  <p class="sub">24 házikó, 24 tekercs a karácsony történetéről, szokásairól és érdekességeiről</p>
+  <p id="prog">Elolvasott tekercsek: 0 / 24</p>
+  <div class="bar"><i id="progBar"></i></div>
+  <p id="status"></p>
+</header>
+
+<div id="tools">
+  <button id="sndBtn" aria-pressed="false">Zene és hangok: ki</button>
+  <button id="prevBtn" aria-pressed="false" hidden>Előnézet: minden ház nyitva</button>
+  <button id="homeBtn">Falu áttekintése</button>
+</div>
+
+<p id="help">Húzás: körbenézés · Görgő vagy csippentés: nagyítás · Jobb gomb vagy két ujj: mozgatás · W A S D / nyilak: séta · Kattints egy házikóra! A zenét a jobb felső gombbal kapcsolhatod be.</p>
+
+<section id="panel" class="card" hidden aria-live="polite">
+  <h2 id="pTitle"></h2>
+  <p id="pText"></p>
+  <div class="row"><button id="enterBtn" class="primary">Belépés a házikóba</button><button id="closeBtn">Bezárás</button></div>
+</section>
+
+<section id="inside" class="card" hidden>
+  <h2 id="iTitle"></h2>
+  <p>Az asztalon pergamentekercs vár. Kattints rá, vagy nyisd ki a gombbal!</p>
+  <div class="row"><button id="readBtn" class="primary">Tekercs kibontása</button><button id="exitBtn">Kilépés a faluba</button></div>
+</section>
+
+<nav id="strip" aria-label="Adventi napok"></nav>
+<div id="tip" class="card" hidden></div>
+
+<div id="scrollWrap" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="scroll">
+    <div class="rod"></div>
+    <article class="sheet" id="sheet">
+      <p class="kick" id="sKick"></p>
+      <h2 id="sTitle"></h2>
+      <p class="orn">❦ ✦ ❦</p>
+      <div id="sBody"></div>
+      <p class="sig">– a Karácsonyi falu krónikása</p>
+      <button id="sClose">Tekercs összetekerése</button>
+    </article>
+    <div class="rod"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const DATA=[
+{k:"Történelem",t:"Az advent: a várakozás ideje",p:["Az advent szó a latin adventus, azaz „eljövetel” kifejezésből származik. A keresztény hagyományban a karácsonyt megelőző négy hét a Megváltó születésére való felkészülés időszaka, és egyben az egyházi év kezdete is.","A négyhetes rendet a hagyomány Nagy Szent Gergely pápa (6. század) idejéhez köti. Régen az advent csendes, böjtös időszak volt: lakodalmat, zajos mulatságot nem tartottak, a hajnali szentmiséket – a roratékat – pedig sötétben, gyertyafénynél ünnepelték."],f:"Advent első vasárnapja mindig november 27. és december 3. közé esik.",c:["Ünnepi self-care", "Tarts egy ünnepi self-care (öngondoskodás) estét! Tegyél fel egy arcmaszkot, vegyél egy kellemes fürdőt, vagy csak tölts egy kicsivel több időt a bőröd, tested, lelked ápolásával. Emelheted a hangulatot a kedvenc zenéiddel, gyertyával vagy egy bekuckózós filmmel."]},
+{k:"Történelem",t:"Az adventi koszorú születése",p:["Az adventi koszorút Johann Hinrich Wichern evangélikus lelkész találta ki 1839-ben Hamburgban. Az általa vezetett gyermekotthon lakói folyton azt kérdezték, mennyi van még karácsonyig, ezért egy szekérkerékre gyertyákat helyezett: hétköznapokra kicsiket, vasárnapokra nagyokat, és minden nap eggyel többet gyújtott meg.","A ma ismert négygyertyás, örökzöld koszorú ebből egyszerűsödött. A katolikus hagyományban három lila és egy rózsaszín gyertya ég rajta; a rózsaszínt advent harmadik vasárnapján, az örömvasárnapon (Gaudete) gyújtják meg."],f:"Magyarországon az adventi koszorú a 20. században terjedt el széles körben. A gyertyákhoz gyakran kapcsolt jelentés: hit, remény, öröm, szeretet.",c:["Küldj egy képeslapot!", "Készíts vagy vegyél ma egy karácsonyi képeslapot, és küldd el valakinek! Lehet kézzel rajzolt, fotóval díszített vagy boltban vásárolt – a lényeg a figyelmesség. Írj rá pár kedves gondolatot, egy jókívánságot vagy egy közös emléket."]},
+{k:"Érdekesség",t:"Ki találta fel az adventi naptárt?",p:["A 19. századi német családokban krétavonalakat húztak az ajtóra, és minden nap letöröltek egyet, máshol naponta egy szalmaszálat tettek a jászolba. Így vált láthatóvá a gyerekek számára a várakozás.","Az első nyomtatott adventi naptárakat a 20. század elején Gerhard Lang müncheni nyomdász adta ki; gyermekkorában édesanyja 24 apró süteményt rögzített számára egy kartonlapra. Lang későbbi naptáraira kis ablakok kerültek, amelyek mögött képek rejtőztek – éppen úgy, mint ebben a faluban."],f:"A csokoládéval töltött adventi naptárak csak a 20. század közepén váltak általánossá.",c:["Süss valami finomat!", "Válassz egy kedvenc karácsonyi süti receptet és süss! Szeretettel ajánlom a Street Kitchen megúszós és karácsonyi süti receptjeit. Az én kedvencem: Fűszeres almás galette."]},
+{k:"Szokás",t:"A Borbála-ág",p:["December 4-én, Szent Borbála napján sok helyen ma is cseresznye- vagy más gyümölcsfaágat vágnak, és vízbe állítják a meleg szobában. Ha karácsonyra kivirágzik, a hiedelem szerint szerencsés esztendő következik.","A népi hagyományban az eladósorban lévő lányok különösen figyelték az ágat: ha kihajtott, úgy tartották, a következő évben férjhez mennek. Szent Borbála a bányászok, a tüzérek és a tűzoltók védőszentje is."],f:"Az ág kivirágzásához nagyjából három hét kell – éppen ennyi idő van Borbála napjától karácsonyig.",c:["Lepj meg valakit!", "Lepj meg ma valakit egy apró figyelmességgel! Lehet ez egy szem csoki, egy pozitív üzenet egy cetlin vagy egy karácsonyi matrica – bármilyen apróság, ami mosolyt csal valaki arcára."]},
+{k:"Történelem",t:"Miért éppen december 25.?",p:["Az evangéliumok nem említik Jézus születésének napját. A december 25-i ünneplés legkorábbi biztos nyoma Rómából származik: egy 354-ben összeállított naptárgyűjtemény már a 336. évre vonatkozóan rögzíti.","A dátum eredetéről a kutatók ma is vitatkoznak. Az egyik magyarázat szerint az ünnep a téli napfordulóhoz és a Legyőzhetetlen Nap (Sol Invictus) római ünnepéhez kapcsolódott; egy másik elmélet szerint a korai keresztények a fogantatás feltételezett napjából, március 25-ből számolták ki."],f:"Több ortodox egyház a Julián-naptár szerint ünnepel, ezért náluk karácsony napja a mi naptárunk szerint január 7-re esik.",c:["Szóljon a karácsonyi zene!", "Állíts össze egy legalább ötszámos karácsonyi lejátszási listát! Lehet benne klasszikus karácsonyi dal, modern pop, vagy akár olyan szám is, aminek semmi köze a karácsonyhoz, csak neked ünnepi hangulatot teremt. Oszd meg valakivel!"]},
+{k:"Szokás",t:"Szent Miklós, a jóságos püspök",p:["A Mikulás alakja Szent Miklós myrai püspökre vezethető vissza, aki a 4. században élt Kis-Ázsiában, a mai Törökország területén. A legenda szerint titokban aranyat juttatott egy szegény ember három leányának, hogy legyen hozományuk.","Ebből a történetből ered a titkos ajándékozás szokása. December 6-án reggel a kitisztított csizmában a jó gyerekek édességet, a rosszak virgácsot találnak. A „Mikulás” név a Miklós becézett alakjából származik."],f:"Szent Miklós a gyermekek, a hajósok és a kereskedők védőszentje is.",c:["Mikulás", "Mára íme, egy üzenet a Mikulástól: „Jó gyerek vagy. Pont.”"]},
+{k:"Érdekesség",t:"Ki öltöztette pirosba a Mikulást?",p:["Sokan úgy tudják, hogy a piros ruhás, fehér szakállú Mikulást egy üdítőital-reklám találta ki. Valójában a vidám, kerek arcú, piros bundás alak már a 19. századi amerikai illusztrációkon – például Thomas Nast rajzain – megjelent.","Haddon Sundblom 1931-től festett reklámképei azonban világszerte elterjesztették és egységessé tették ezt a képet. Az európai hagyományban Szent Miklós püspöki ruhában, süveggel és pásztorbottal jelenik meg – sok helyen ma is így ábrázolják."],f:"A rénszarvasos szán képét nagyrészt az 1823-ban megjelent, Clement Clarke Moore-nak tulajdonított „A Visit from St. Nicholas” című vers tette népszerűvé.",c:["Keresd a szépet!", "Fotózz le ma három dolgot, amit szépnek látsz! Lehet fény, árnyék, egy vicces felirat vagy bármi, ami megfog. Ne a tökéletes képet keresd, hanem azt, ami neked jelent valamit."]},
+{k:"Érdekesség",t:"Honnan ered a karácsony szó?",p:["A karácsony szó eredete nem teljesen tisztázott. A legelfogadottabb magyarázat szerint szláv eredetű: a kračun szóra vezethető vissza, amely a téli napfordulóhoz kötődő időszakot jelölte, és amelyet a „lépés, átlépés” jelentésű szótővel kapcsolnak össze.","Eszerint a karácsony eredetileg a fordulópontot jelentette: az év legsötétebb napjairól a fény felé fordulást. A magyar nyelvben a nagykarácsony december 25-öt, a kiskarácsony pedig újév napját, január 1-jét jelöli."],f:"Az angol Christmas a Christ's Mass, azaz „Krisztus miséje”, a német Weihnachten pedig a „szent éjszakák” jelentésű kifejezésből alakult ki.",c:["Rajzolj, firkálj, színezz!", "Nem kell művésznek lenned! Vegyél elő egy papírt és néhány színes ceruzát, és engedd szabadjára a fantáziádat! Rajzolj valamit, firkálj, vagy színezz ki egy mintát. A lényeg, hogy élvezd!"]},
+{k:"Történelem",t:"A betlehemi csillag és a napkeleti bölcsek",p:["Máté evangéliuma szerint napkeleti bölcsek egy csillagot követve érkeztek Betlehembe, és aranyat, tömjént, mirhát hoztak az újszülött Jézusnak. A népi hagyomány később királyokká tette őket, és nevet is adott nekik: Gáspár, Menyhért és Boldizsár.","Johannes Kepler csillagász a 17. század elején felvetette, hogy a csillag a Jupiter és a Szaturnusz i. e. 7-ben többször is bekövetkezett együttállása lehetett. Ez ma is az egyik legismertebb csillagászati magyarázat – bizonyítani azonban nem lehet."],f:"Jézus valószínűleg i. e. 7 és 4 között született: időszámításunk kezdőpontját Dionysius Exiguus szerzetes a 6. században kissé tévesen számította ki.",c:["Jöhet a karácsonyi film!", "Kuckózz be, készítsd elő a kedvenc nasidat, és nézz meg egy jó karácsonyi filmet! Húzd magadra a legpuhább takaródat, készíts egy finom italt, és élvezd a pihenést!"]},
+{k:"Történelem",t:"Az első élő jászol",p:["1223 karácsonyán Assisi Szent Ferenc az itáliai Greccióban egy barlangban jászolt állíttatott fel, mellé ökröt és szamarat vezettek, és ott tartották meg az éjféli misét. Ferenc azt akarta, hogy az emberek a saját szemükkel lássák, milyen szegénységben született a kis Jézus.","Ebből az eseményből terjedt el a betlehemállítás szokása. Később templomokban, majd otthonokban is megjelentek a fából, agyagból, papírból készült betlehemek; Nápolyban és Provence-ban egész kis városokat építettek belőlük."],f:"A provence-i betlehemek apró agyagfiguráit santonnak, azaz „kis szentnek” nevezik.",c:["Három kedves szó", "Mondj ma három embernek valami kedveset! Ne csak a külsejét dicsérd: figyelj meg benne valamit, amit igazán értékelsz – a humorát, a segítőkészségét, a kitartását vagy azt, hogy mindig lehet rá számítani. Egy őszinte bók többet jelenthet, mint gondolnád!"]},
+{k:"Szokás",t:"Betlehemezés",p:["A betlehemezés a magyar karácsonyi népszokások egyik legismertebbje. Fiatalok – többnyire legények vagy gyerekek – templom formájú betlehemmel járták házról házra a falut; a betlehemben a Szent Család figurái álltak.","A szereplők – angyal, pásztorok, Mária és József – rövid jelenetekben adták elő Jézus születésének történetét. A pásztorok tréfás, nyakatekert párbeszédei mindig derültséget keltettek. Köszönetül a háziak étellel, itallal vagy aprópénzzel ajándékozták meg őket."],f:"A betlehemes játékok egy része a középkori templomi misztériumjátékokból alakult ki, és nemzedékről nemzedékre szájhagyomány útján öröklődött.",c:["Miért vagy hálás?", "Mi az a tíz dolog, amiért hálás vagy? Állj meg egy pillanatra, és gondolj azokra a dolgokra, amelyek jó érzéssel töltenek el! Lehetnek egészen apróságok is: a kedvenc reggelid, egy vicces beszélgetés, a meleg takaród vagy a kedvenc zenéd. Írj össze tízet!"]},
+{k:"Szokás",t:"Kántálás és regölés",p:["A karácsonyi ünnepkörben a falvakban sokféle köszöntő szokás élt. A kántálók énekelve kívántak áldott ünnepet, a diákok pedig mendikálással – köszöntő versekkel, énekekkel – gyűjtöttek adományt maguknak és tanítójuknak.","A regölés főként a Dunántúlon, István és János napján (december 26–27.) volt szokásban. A legények láncos bottal zajt csapva járták a házakat, bőséget és szerencsét kívántak a gazdának, az eladó lányt és a legényt pedig tréfásan „összeregölték”."],f:"A regösénekek visszatérő sora a „Haj, regö rejtem!”. A kutatók egy része a szokásban kereszténység előtti elemeket is feltételez.",c:["Csempéssz karácsonyt a környezetedbe!", "Tedd ünnepibbé a környezetedet! Készíts vagy szerezz be valamilyen karácsonyi díszt – akár csak egy apróságot –, amellyel emelheted a hangulatot a szobádban, az íróasztalodon vagy ott, ahol sok időt töltesz."]},
+{k:"Szokás",t:"Luca napja",p:["December 13. Szent Luca ünnepe. A Gergely-naptár 1582-es bevezetése előtt ez a nap az év leghosszabb éjszakájának közelébe esett, ezért a népi hiedelemvilágban különösen fontos, varázslatos nappá vált.","Luca napján tilos volt a fonás, a varrás és a mosás. A gyerekek, legények házról házra jártak kotyolni: szalmán térdepelve bőséges termést, sok tojást kívántak a háziaknak. Ezen a napon kezdték el faragni a lucaszéket is."],f:"Svédországban Luca napja a fény ünnepe: fehér ruhás lányok gyertyakoszorúval a fejükön énekelnek a sötét decemberi reggelen.",c:["Karácsonyi bakancslista", "Írj össze öt dolgot, amit mindenképpen szeretnél megtenni karácsony előtt! Nem kell nagy dolgokra gondolni: forró csokit inni, megnézni egy filmet, sétálni a fények között vagy sokáig aludni. Vajon hányat sikerül kipipálnod?"]},
+{k:"Szokás",t:"Lucaszék és lucabúza",p:["A lucaszéket a hagyomány szerint december 13-tól karácsonyig minden nap egy kicsit faragták, és többféle fából, szög nélkül kellett elkészülnie. Az éjféli misén aki ráállt, a hiedelem szerint felismerhette a falu boszorkányait – utána azonban mákot szórva gyorsan haza kellett futnia, hogy a boszorkányok ne érjék utol.","Luca napján búzát is ültettek egy tányérba. Ha karácsonyra szépen kizöldült, gazdag termést jósoltak a következő évre. A zöld búzát gyertyával, piros szalaggal díszítve a karácsonyi asztalra tették."],f:"A „lassan készül, mint a Luca széke” szólás ebből a szokásból ered.",c:["Legyen karácsonyi az outfited!", "Csempéssz ma valami ünnepit az öltözékedbe! Egy piros pulcsi, vicces zokni, karácsonyi fülbevaló, hajpánt vagy akár egy rénszarvasos pulcsi is tökéletes. Merj egy kicsit ünnepi hangulatba öltözni!"]},
+{k:"Történelem",t:"A karácsonyfa története",p:["A feldíszített örökzöld fa szokása a mai Németország és Elzász területén alakult ki. Az egyik legkorábbi biztos leírás 1605-ből, Strassburgból származik: a polgárok szobáikban fenyőfákat állítottak, és papírrózsákkal, almával, ostyával, cukorral díszítették őket.","A gyertyák később kerültek a fára; az első elektromos égősort 1882-ben Edward H. Johnson, Thomas Edison munkatársa készítette New Yorkban. Az örökzöld a tél közepén az élet folytonosságát és a reményt jelképezte."],f:"A középkori paradicsomjátékokban almával díszített „paradicsomfát” állítottak, amely Ádám és Éva történetét idézte – sokan ebben látják a karácsonyfa egyik előzményét.",c:["Készíts egy karácsonyi fotót!", "Sétálj egyet a városban, vagy nézd meg az otthoni karácsonyi díszeket, és addig keresgélj, amíg el nem készül egy igazán szép karácsonyi kép! Oszd meg valakivel!"]},
+{k:"Történelem",t:"Az első magyar karácsonyfa",p:["A hagyomány szerint Magyarországon Brunszvik Teréz állított elsőként karácsonyfát, 1824-ben. Az ő nevéhez fűződik az első magyarországi óvoda megalapítása is: 1828-ban Budán nyitotta meg az „Angyalkertet”.","A szokás először a nemesi és polgári családokban terjedt el, a falvakba csak a 19. század végén, a 20. század elején jutott el. Korábban a parasztházakban sok helyen egy feldíszített zöld ágat akasztottak a mennyezetgerendára."],f:"Brunszvik Teréz Ludwig van Beethoven barátja volt; a zeneszerző egyik zongoraszonátáját (op. 78) neki ajánlotta.",c:["Légy újra gyerek!", "Ma légy egy kicsit újra gyerek! Mivel töltötted szívesen az idődet kiskorodban? Rajzoltál, festettél, gyurmáztál, mesét néztél vagy önfeledten táncoltál? Tedd újra!"]},
+{k:"Érdekesség",t:"A szaloncukor, a magyar különlegesség",p:["A szaloncukor jellegzetesen magyar karácsonyi édesség, külföldön alig ismerik. A 19. században terjedt el: színes, rojtos papírba csomagolt cukorkák voltak, amelyeket a polgári szalonokban felállított karácsonyfára akasztottak – innen kapta a nevét.","Eleinte házilag készítették, később cukrászok és édességgyárak kezdték nagy tételben gyártani. Ma a zselés, marcipános, kókuszos és sokféle más ízű szaloncukor szinte minden magyar karácsonyfán ott lóg."],f:"Sok családban tréfás hagyomány, hogy a fáról titokban elcsent szaloncukrok helyén ott marad az üres papír.",c:["Mondd el, milyen fontos neked!", "Gondolj valakire a környezetedben, akit nagyon értékes embernek tartasz! Írj neki egy rövid üzenetet arról, miért jó, hogy az életed része. Lehet barát, osztálytárs, családtag vagy akár egy tanár is. Lehet, hogy éppen erre a pár sorra van szüksége!"]},
+{k:"Szokás",t:"A mézeskalács",p:["A mézes sütemények már az ókorban ismertek voltak; Európában a középkorban kolostorokban és céhes műhelyekben sütötték őket. Magyarországon a mézeskalácsos mesterség céhekbe szerveződött, a mesterek fából faragott ütőfákba nyomták a tésztát, így készültek a díszes figurák.","A mézeskalács a vásárok és búcsúk kedvelt ajándéka volt. A leghíresebb a tükrös szív: a legény ezzel kedveskedett választottjának, a lány pedig a közepébe illesztett kis tükörben önmagát láthatta."],f:"A méz természetes tartósító, ezért a jól elkészített mézeskalács hetekig eláll – a díszítésre szánt darabok akár hónapokig is.",c:["Egy kis karácsonyi mese", "Helyezkedj el kényelmesen, készíts egy finom teát, és olvasd el ezt a karácsonyi mesét! Merülj el egy kicsit a karácsony varázslatos világában!"],l:["A fenyőfa – mese a Varázsbetű Mesetárában","https://varazsbetu.hu/mesetar/a_fenyofa"]},
+{k:"Szokás",t:"Mákos és diós bejgli",p:["A bejgli a 19. század második felében vált a magyar karácsonyi asztal elmaradhatatlan süteményévé. Neve a német Beugel szóból ered, amely hajlított, kifli alakú tésztát jelent; közeli rokona a pozsonyi kifli.","A népi hiedelem szerint a töltelékeknek jelentésük van: a mák a bőséget, gazdagságot hozza, a dió pedig megvéd a bajtól, a rontástól. Ezért kerül sok családban mindkettő az ünnepi asztalra."],f:"A szép bejgli ismertetőjele a márványos, repedezett felület, amelyet a tojássárgájás és tojásfehérjés kenés, valamint a hideg pihentetés ad.",c:["Légy titkos angyal!", "Tégy ma valami apró jót valakivel úgy, hogy ne tudja, tőled származik! Segíts neki, hagyj neki egy kedves üzenetet, vagy lepd meg valamivel! Nem kell nagy dolognak lennie: a titkos kedvességnek különleges varázsa van."]},
+{k:"Érdekesség",t:"Az első karácsonyi képeslap",p:["1843-ban Londonban Sir Henry Cole, akinek nem volt ideje sok-sok levelet írni barátainak, megbízta John Callcott Horsley festőt egy karácsonyi üdvözlőlap megtervezésével.","A lapon ünneplő család látható, felirata: „A Merry Christmas and a Happy New Year to You”. Körülbelül ezer példányban nyomtatták ki. A nyomdatechnika fejlődésével a képeslapküldés néhány évtized alatt világszerte elterjedt."],f:"Az 1840-ben Nagy-Britanniában bevezetett egypennys postadíj (Penny Post) tette megfizethetővé a levelezést – enélkül a képeslapdivat sem terjedhetett volna el.",c:["Kapcsolj ki egy kicsit!", "Tarts digitális pihenőt! Próbálj meg ma legalább egy órát telefon, közösségi média és görgetés nélkül tölteni. Olvass, sétálj, beszélgess, rajzolj, vagy csak élvezd, hogy nem kell folyamatosan online lenned."]},
+{k:"Történelem",t:"Csendes éj",p:["A világ talán legismertebb karácsonyi dala 1818. december 24-én hangzott el először az ausztriai Oberndorf Szent Miklós-templomában. Szövegét Joseph Mohr segédlelkész írta, dallamát Franz Xaver Gruber tanító és kántor szerezte.","A hagyomány szerint a templom orgonája elromlott, ezért a dalt gitárkísérettel adták elő. Vándorénekesek révén terjedt el, ma több száz nyelven éneklik; magyarul „Csendes éj” címmel ismerjük."],f:"A dal szövegét Mohr már 1816-ban megírta Mariapfarrban – Gruber két évvel később zenésítette meg.",c:["Kóstolj valami karácsonyit!", "Válassz egy olyan karácsonyi finomságot, amit idén még nem ettél! Lehet mézeskalács, bejgli, zserbó, mandarin, fahéjas csiga vagy bármi más. Kényeztesd egy kicsit az ízlelőbimbóidat!"]},
+{k:"Történelem",t:"A karácsonyi fegyverszünet, 1914",p:["Az első világháború első telén, 1914 karácsonyán a nyugati front több szakaszán különös dolog történt. A német és brit lövészárkokban gyertyák gyúltak, a katonák karácsonyi dalokat énekeltek, majd átkiabálva köszöntötték egymást.","Sok helyen kiléptek az árkokból, és a senki földjén ajándékot – cigarettát, csokoládét, gombot – cseréltek, eltemették halottaikat, egyes beszámolók szerint futballoztak is. A nem hivatalos fegyverszünet néhány nap múlva véget ért, a parancsnokságok a következő években megakadályozták megismétlődését."],f:"A „senki földje” a két szemben álló lövészárokvonal közötti, egyik fél által sem birtokolt sáv neve volt.",c:["A három legnagyobb sikered", "Rajzolj egy dobogót, és írd fel rá a három legnagyobb sikeredet! Nem kell olyan „nagy” dolgokra gondolnod, amelyeket mások tartanak igazi sikernek. Olyanokat válassz, amelyeknél te érezted, hogy büszke lehetsz magadra – és engedd meg magadnak, hogy büszke legyél!"]},
+{k:"Szokás",t:"A szenteste asztala",p:["A népi hagyományban a szentesti vacsora nem csupán étkezés volt, hanem a következő év sorsát befolyásoló szertartás. Az asztal alá szalmát, gabonát, gazdasági eszközöket tettek a jó termésért; az asztalon fokhagyma, méz, alma és dió állt.","A gazdasszony vacsora közben nem állhatott fel, hogy a tyúkok jól üljenek a tojáson. Az almát kettévágták: ha a magház ép csillagot mutatott, egészséget jósoltak. A diót feltörték: ha a belseje ép volt, egészséges év várt a családra."],f:"December 24. a naptárban Ádám és Éva napja. A néprajzi magyarázat szerint ezért kapcsolódik a karácsonyfa almadísze a paradicsomi fához. A szentesti asztalon az alma azonban mágikus szerepet is kapott: egészséget, szépséget és a család összetartását remélték tőle.",c:["Készíts egy mini öröm-listát!", "Írj össze öt olyan dolgot, amitől jobb kedved lesz – lehet zene, hely, étel vagy egy barát. Ha szükséged lesz rá, tudni fogod, mihez nyúlj. És ne feledd: a legkisebb dolgok is okozhatják a legnagyobb örömöt!"]},
+{k:"Szokás",t:"Szenteste: a szeretet ünnepe",p:["Magyarországon az ajándékot hagyományosan a Jézuska hozza szenteste, angyalok segítségével – sok családban csengőszó jelzi, hogy a fa alatt megérkeztek az ajándékok. A fát régen gyakran csak december 24-én díszítették fel, titokban a gyerekek elől.","A szenteste csúcspontja az éjféli mise. A karácsony ma is a család, a béke és az egymásra figyelés ünnepe: alkalom arra, hogy lelassuljunk, és megajándékozzuk egymást a legértékesebbel – az időnkkel. Áldott, békés karácsonyt kíván a falu minden lakója!"],f:"A karácsonyi ünnepkör hagyományosan vízkeresztig, január 6-ig tart; sok családban ekkor bontják le a karácsonyfát.",c:["Boldog karácsonyt!", "Elérkezett a karácsony! Szeretetteljes, békés, örömteli ünnepeket kívánunk! Köszönjük, hogy velünk tartottál az adventi készülődésben."]}
+];
+
+const $=s=>document.querySelector(s);
+let preview=false,read=new Set();
+try{preview=localStorage.getItem('af-prev')==='1';read=new Set(JSON.parse(localStorage.getItem('af-read')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('af-read',JSON.stringify([...read]));localStorage.setItem('af-prev',preview?'1':'0')}catch(e){}};
+let offset=0,timeOk=false,DT,todayN=0;
+const bud=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Budapest',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(Date.now()+offset));const g=t=>+p.find(x=>x.type===t).value;return {y:g('year'),m:g('month')-1,d:g('day')}};
+const setToday=()=>{DT=bud();todayN=DT.m===11&&DT.d<=24?DT.d:0};setToday();
+const TESZT=true; // tesztidőszak: az előnézet gomb mindenkinek látszik; élesítéskor false
+const teacher=()=>TESZT||location.hash.replace('#','')==='tanar';
+const prev=()=>preview&&teacher();
+const isOpen=n=>prev()||(DT.m===11&&DT.d>=n)||(DT.m===0&&DT.d<=6);
+const daysLeft=n=>Math.max(0,Math.round((Date.UTC(DT.y,11,n)-Date.UTC(DT.y,DT.m,DT.d))/864e5));
+async function syncTime(){const u=location.href.split('#')[0];for(const method of ['HEAD','GET']){try{const r=await fetch(u,{method,cache:'no-store'});const d=r.headers.get('date');if(d&&!isNaN(Date.parse(d))){offset=Date.parse(d)-Date.now();timeOk=true;break}}catch(e){}}refresh()}
+const stateOf=n=>read.has(n)?'read':isOpen(n)?'open':'locked';
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true})}catch(e){$('#load').textContent='A böngésző nem támogatja a WebGL-t, ezért a 3D falu nem jeleníthető meg.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1530);scene.fog=new THREE.FogExp2(0x0b1530,.0085);
+const camera=new THREE.PerspectiveCamera(55,1,.05,900);camera.position.set(0,46,76);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.target.set(0,3,0);controls.enableDamping=true;controls.dampingFactor=.08;
+const OUT={min:5,max:150,polar:1.45};
+const setLimits=o=>{controls.minDistance=o.min;controls.maxDistance=o.max;controls.maxPolarAngle=o.polar;controls.enablePan=!o.inside};
+setLimits(OUT);
+const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()};
+addEventListener('resize',resize);resize();
+
+// fények
+const hemi=new THREE.HemisphereLight(0x8fa8ff,0x1a2238,.6);scene.add(hemi);
+const moon=new THREE.DirectionalLight(0xbfcfff,.75);moon.position.set(-60,90,40);moon.castShadow=true;
+moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:10,far:260});moon.shadow.bias=-.0008;scene.add(moon);
+const treeLight=new THREE.PointLight(0xffc070,2.4,70,2);treeLight.position.set(0,9,0);scene.add(treeLight);
+const inLight=new THREE.PointLight(0xffa860,0,11,2);scene.add(inLight);
+const fireLight=new THREE.PointLight(0xff7a30,0,6,2),lampLight=new THREE.PointLight(0xffd6a0,0,7,2);scene.add(fireLight,lampLight);
+
+// anyagok
+const mc={};
+const mat=(c,o={})=>{const k=c+JSON.stringify(o);return mc[k]||(mc[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o)))};
+const glow=(c,i=1.2)=>mat(c,{emissive:c,emissiveIntensity:i,roughness:.4});
+const snowM=mat(0xf4f8ff,{roughness:.95}),stoneM=mat(0x7d7f88),woodM=mat(0x6b4429),darkWood=mat(0x3d2616),floorM=mat(0x8a5a34),barM=mat(0x2a1c12),goldM=mat(0xd9a640,{metalness:.7,roughness:.3});
+const winM={locked:mat(0x5a3a1a,{emissive:0xff9a40,emissiveIntensity:.6}),open:mat(0xffc56b,{emissive:0xffb24a,emissiveIntensity:1.3}),read:mat(0xffe3a8,{emissive:0xffd27a,emissiveIntensity:1.9})};
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const put=(geo,m,x,y,z,par,shadow=true)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=shadow;par.add(o);return o};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+// talaj, ösvény
+const gGeo=new THREE.PlaneGeometry(520,520,130,130);gGeo.rotateX(-Math.PI/2);
+{const p=gGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);let h=Math.sin(x*.08)*Math.cos(z*.07)*.6+Math.sin(x*.21+z*.13)*.25;h*=r<52?.04:Math.min(1,(r-52)/30)*1.6+.04;p.setY(i,h)}gGeo.computeVertexNormals()}
+const ground=new THREE.Mesh(gGeo,snowM);ground.receiveShadow=true;scene.add(ground);
+for(const [a,b] of [[27.5,30.5],[7,9]]){const r=new THREE.Mesh(new THREE.RingGeometry(a,b,96).rotateX(-Math.PI/2),mat(0xc3cfe3,{roughness:1}));r.position.y=.03;r.receiveShadow=true;scene.add(r)}
+
+// nagy karácsonyfa
+{const g=new THREE.Group();put(new THREE.CylinderGeometry(.6,.8,2.6,12),darkWood,0,1.3,0,g);
+const cols=[0xd23a2e,0xf2c14e,0x3d7bd9,0xe8e8f0];
+for(let k=0;k<5;k++){const R=5-k*.9,y=4.5+k*2.2;put(new THREE.ConeGeometry(R,4,24),mat(0x1f5a3a),0,y,0,g);
+ for(let j=0;j<12;j++){const a=rnd()*6.28,t=rnd()*.7,rr=R*(1-t)*.95+.15;put(new THREE.SphereGeometry(.24,12,10),glow(cols[(j+k)%4],1.4),Math.sin(a)*rr,y-2+t*4,Math.cos(a)*rr,g,false)}}
+const sh=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?0.55:1.3,a=i/10*6.283+Math.PI/2;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+const star=put(new THREE.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:true,bevelSize:.06,bevelThickness:.06}),glow(0xffd36b,3.2),0,16.6,-.15,g,false);
+g.userData.star=star;scene.add(g);var bigTree=g}
+
+// hóember
+{const g=new THREE.Group();put(new THREE.SphereGeometry(1.1,20,16),snowM,0,1,0,g);put(new THREE.SphereGeometry(.8,20,16),snowM,0,2.5,0,g);put(new THREE.SphereGeometry(.55,20,16),snowM,0,3.6,0,g);
+put(new THREE.ConeGeometry(.1,.6,10).rotateX(Math.PI/2),mat(0xe8742a),0,3.6,.75,g);
+for(const x of [-.18,.18])put(new THREE.SphereGeometry(.07,8,8),barM,x,3.75,.48,g);
+put(new THREE.CylinderGeometry(.4,.45,.5,16),barM,0,4.25,0,g);put(new THREE.TorusGeometry(.6,.12,8,20).rotateX(Math.PI/2),mat(0xb3261e),0,3.1,0,g);
+g.position.set(9,0,12);g.rotation.y=-.6;scene.add(g)}
+
+const texCache={};
+const canvasTex=(key,w,h,draw,rep)=>{if(texCache[key])return texCache[key];const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return texCache[key]=t};
+const nightTex=canvasTex('night',128,128,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#08112a');g.addColorStop(1,'#25407a');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff';for(let q=0;q<40;q++)x.fillRect(rnd()*w,rnd()*h*.7,1.5,1.5);x.fillStyle='#dfe8f6';x.fillRect(0,h*.8,w,h*.2);x.fillStyle='#0f2a20';for(let q=0;q<5;q++){const px=10+q*27+rnd()*8,ph=26+rnd()*18;x.beginPath();x.moveTo(px,h*.82-ph);x.lineTo(px+10,h*.82);x.lineTo(px-10,h*.82);x.fill()}x.fillStyle='#ffd27a';x.fillRect(96,h*.72,6,5)});
+const nightM=new THREE.MeshBasicMaterial({map:nightTex,toneMapped:false,color:0x9aa8c8});
+// házikók
+const W=6,D=6,H=3.6,T=.3;
+const walls=[0xa8352a,0xe6d6b5,0x3f6f62,0xc78a3a,0x5f82a8,0x8a4a3a],roofs=[0x5a2e22,0x343944,0x6b3a2a,0x2f4a3a],doors=[0x2e5e3e,0x7a2a22,0x30476a];
+const houses=[],proxies=[];
+function signCanvas(){const c=document.createElement('canvas');c.width=256;c.height=128;return c}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function drawSign(h){const n=h.i+1,st=stateOf(n),x=h.cv.getContext('2d');x.clearRect(0,0,256,128);
+ rr(x,6,6,244,116,22);x.fillStyle={locked:'#2b3242',open:'#8e2a22',read:'#2e5a40'}[st];x.fill();x.lineWidth=6;x.strokeStyle=st==='locked'?'#6b7488':'#e8b85c';x.stroke();
+ x.fillStyle=st==='locked'?'#aab3c5':'#f6d68a';x.textAlign='center';x.textBaseline='middle';
+ x.font='700 76px "Cormorant Garamond",Georgia,serif';x.fillText(n,128,56);
+ x.font='italic 600 24px "Cormorant Garamond",Georgia,serif';x.fillText(st==='locked'?'zárva':'december',128,104);h.tex.needsUpdate=true}
+function build(i){
+ const g=new THREE.Group(),wallM=mat(walls[i%6]),roofM=mat(roofs[(i*3)%4]),win=[];
+ put(B(W,.12,D),floorM,0,.06,0,g);
+ put(B(2.3,H,T),wallM,-1.85,H/2,D/2-T/2,g);put(B(2.3,H,T),wallM,1.85,H/2,D/2-T/2,g);put(B(1.4,H-2.3,T),wallM,0,2.3+(H-2.3)/2,D/2-T/2,g);
+ put(B(W,H,T),wallM,0,H/2,-D/2+T/2,g);put(B(T,H,D-2*T),wallM,-W/2+T/2,H/2,0,g);put(B(T,H,D-2*T),wallM,W/2-T/2,H/2,0,g);
+ const addWin=(x,z,nx,nz)=>{const ry=Math.atan2(nx,nz),o=T/2;
+  const w=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),winM.locked);w.position.set(x+nx*(o+.01),1.9,z+nz*(o+.01));w.rotation.y=ry;g.add(w);win.push(w);
+  const ni=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),nightM);ni.position.set(x-nx*(o+.02),1.9,z-nz*(o+.02));ni.rotation.y=ry+Math.PI;g.add(ni);
+  for(const [a,b] of [[.08,1.1],[1.1,.08]]){const q=put(B(a,b,T+.1),barM,x,1.9,z,g,false);q.rotation.y=ry}
+  for(const [a,b,dy] of [[1.24,.08,.59],[1.24,.08,-.59],[.08,1.26,0]])for(const dx of (a<1?[-.6,.6]:[0])){const q=put(B(a,b,T+.1),barM,x+dx*Math.cos(ry),1.9+dy,z-dx*Math.sin(ry),g,false);q.rotation.y=ry}
+  const sn=put(B(1.3,.12,.3),snowM,x+nx*(o+.12),1.3,z+nz*(o+.12),g,false);sn.rotation.y=ry};
+ addWin(-1.85,D/2-T/2,0,1);addWin(1.85,D/2-T/2,0,1);addWin(-W/2+T/2,0,-1,0);addWin(W/2-T/2,0,1,0);
+ const sh=new THREE.Shape();sh.moveTo(-W/2,0);sh.lineTo(W/2,0);sh.lineTo(0,2);sh.closePath();
+ const gg=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false});put(gg,wallM,0,H,D/2-T,g);put(gg,wallM,0,H,-D/2,g);
+ const L=4.2,ang=Math.atan2(2.25,3.5);
+ for(const s of [-1,1]){const p=new THREE.Group();p.position.set(s*1.72,H+1.12,0);p.rotation.z=-s*ang;g.add(p);put(B(L,.25,D+.9),roofM,0,0,0,p);put(B(L+.05,.2,D+1),snowM,0,.2,0,p)}
+ put(B(.6,1.8,.6),stoneM,1.7,H+1.7,-1.4,g);put(B(.78,.16,.78),snowM,1.7,H+2.66,-1.4,g);
+ const pivot=new THREE.Group();pivot.position.set(-.7,.12,D/2-T/2);g.add(pivot);
+ put(B(1.4,2.18,.12),mat(doors[i%3]),.7,1.09,0,pivot);put(new THREE.SphereGeometry(.07,10,8),goldM,1.2,1.1,.1,pivot);
+ put(new THREE.TorusGeometry(.28,.08,8,20),mat(0x1f5a3a),.7,1.62,.1,pivot);put(B(.18,.14,.06),mat(0xb3261e),.7,1.36,.14,pivot);
+ const cv=signCanvas(),tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.7),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));sign.position.set(0,H+.72,D/2+.02);g.add(sign);
+ put(new THREE.SphereGeometry(.13,12,10),glow(0xffd28a,1.6),1.05,2.5,D/2+.25,g,false);put(B(.05,.05,.3),barM,1.05,2.62,D/2+.12,g,false);
+ // belső tér (alap; a részletes berendezés belépéskor épül fel)
+ put(B(1.5,.08,.9),woodM,0,.82,-.5,g);for(const a of [-.65,.65])for(const b of [-.37,.37])put(B(.08,.78,.08),woodM,a,.41,-.5+b,g);
+ const scroll=new THREE.Group();scroll.position.set(0,.93,-.5);g.add(scroll);
+ const sm=new THREE.MeshStandardMaterial({color:0xefdcae,emissive:0x8a6424,emissiveIntensity:.3,roughness:.8});
+ put(new THREE.CylinderGeometry(.075,.075,.85,18).rotateZ(Math.PI/2),sm,0,0,0,scroll,false);
+ for(const x of [-.48,.48])put(new THREE.CylinderGeometry(.045,.045,.12,10).rotateZ(Math.PI/2),darkWood,x,0,0,scroll,false);
+ put(new THREE.TorusGeometry(.08,.018,6,16).rotateY(Math.PI/2),mat(0xb3261e),0,0,0,scroll,false);
+ scroll.traverse(o=>o.userData.scroll=true);
+ const proxy=new THREE.Mesh(B(6.8,6,6.8),new THREE.MeshBasicMaterial({visible:false}));proxy.position.y=3;proxy.userData.h=i;g.add(proxy);proxies.push(proxy);
+ let r,a;if(i<8){r=19;a=i/8*Math.PI*2}else{r=40;a=(i-8)/16*Math.PI*2+Math.PI/16}
+ g.position.set(Math.sin(a)*r,0,Math.cos(a)*r);g.rotation.y=a+Math.PI;scene.add(g);
+ const h={i,g,pivot,win,cv,tex,scroll,sm,door:0,doorT:0,rich:null,flames:null};houses.push(h);return h}
+for(let i=0;i<24;i++)build(i);
+
+// lámpák, fenyők
+for(let k=0;k<16;k++){const a=k/16*Math.PI*2+Math.PI/16,x=Math.sin(a)*31,z=Math.cos(a)*31;
+ const g=new THREE.Group();put(new THREE.CylinderGeometry(.08,.12,3.2,8),mat(0x22262e),0,1.6,0,g);put(new THREE.SphereGeometry(.28,12,10),glow(0xffd28a,1.8),0,3.35,0,g,false);put(new THREE.ConeGeometry(.32,.3,8),mat(0x22262e),0,3.7,0,g);g.position.set(x,0,z);scene.add(g)}
+{const cg=[new THREE.ConeGeometry(2.4,3.6,10),new THREE.ConeGeometry(1.8,3,10),new THREE.ConeGeometry(1.2,2.6,10)],tip=new THREE.ConeGeometry(.6,1,10),pm=mat(0x1b4a34),tg=new THREE.CylinderGeometry(.3,.4,1.6,8);
+ for(let k=0;k<90;k++){const a=rnd()*6.283,r=k<20?24+rnd()*2:50+rnd()*70,s=.7+rnd()*.9;if(k<20&&Math.abs(((a*8/6.283)%1)-.5)<.3)continue;
+  const g=new THREE.Group();put(tg,darkWood,0,.8,0,g,false);cg.forEach((c,j)=>put(c,pm,0,2.6+j*1.7,0,g,r<60));put(tip,snowM,0,6.7,0,g,false);
+  g.scale.setScalar(s);g.position.set(Math.sin(a)*r,0,Math.cos(a)*r);scene.add(g)}}
+
+// díszkivilágítás
+scene.updateMatrixWorld(true);
+const bulbs=[];const addBulb=(v,c,tw=1)=>bulbs.push({v,c:new THREE.Color(c),p:rnd()*6.28,s:(1.5+rnd()*2.5)*tw});
+const softTex=st=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);st.forEach(([o,cl])=>g.addColorStop(o,cl));x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)};
+const haloTex=softTex([[0,'rgba(255,255,255,1)'],[.18,'rgba(255,255,255,.75)'],[.45,'rgba(255,255,255,.18)'],[1,'rgba(255,255,255,0)']]);
+const poolTex=softTex([[0,'rgba(255,190,110,.75)'],[.5,'rgba(255,160,80,.25)'],[1,'rgba(255,140,60,0)']]);
+const addMat=(o)=>Object.assign({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false},o);
+const pool=(x,z,r,op=.6,par=scene)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(addMat({map:poolTex,opacity:op})));m.position.set(x,.06,z);par.add(m);return m};
+const schemes=[[0xff3b30,0xffc83d,0x34c759,0x3d8bff],[0xffe2a8],[0xff4a3d,0xffd36b],[0xffe2a8,0x7fd3ff]];
+const greenM=mat(0x1e5a36),bowM=mat(0xc0281e);
+function decorate(h){const g=h.g,sc=schemes[h.i%4],col=k=>sc[k%sc.length];let n=0;const L=(x,y,z,c)=>addBulb(g.localToWorld(V(x,y,z)),c??col(n++));
+ for(const z of [D/2+.5,-D/2-.5])for(let j=0;j<=16;j++){const f=j/16;L(-3.45+6.9*f,H-.17+2.25*(1-Math.abs(2*f-1)),z)}
+ for(const x of [-3.5,3.5])for(let j=0;j<=10;j++)L(x,H-.2-.12*Math.abs(Math.sin(j*Math.PI/2)),-3.3+6.6*j/10);
+ const curve=new THREE.CatmullRomCurve3([V(-.85,.15,D/2+.08),V(-.88,1.4,D/2+.1),V(-.75,2.45,D/2+.12),V(0,2.62,D/2+.14),V(.75,2.45,D/2+.12),V(.88,1.4,D/2+.1),V(.85,.15,D/2+.08)]);
+ g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,.09,6,false),greenM));
+ for(let j=1;j<14;j++){const p=curve.getPoint(j/14);L(p.x,p.y,p.z+.06,0xffe2a8)}
+ put(B(.3,.2,.08),bowM,0,2.62,D/2+.2,g,false);
+ for(const x of [-1.85,1.85]){put(new THREE.CylinderGeometry(.05,.05,.28,8),mat(0xf6efe0),x,1.5,D/2+.12,g,false);put(new THREE.SphereGeometry(.04,8,6),glow(0xffb84a,2.4),x,1.68,D/2+.12,g,false);addBulb(g.localToWorld(V(x,1.7,D/2+.16)),0xffb060,.3);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(x-.7,2.55,D/2+.06),V(x,2.35,D/2+.12),V(x+.7,2.55,D/2+.06)]),16,.06,6,false),greenM));
+  put(B(.18,.14,.06),bowM,x,2.4,D/2+.16,g,false)}
+ const t=new THREE.Group();t.position.set(3.9,0,3.9);g.add(t);t.updateMatrixWorld(true);put(new THREE.CylinderGeometry(.12,.15,.5,8),darkWood,0,.25,0,t,false);
+ [[.9,1.4,1.1],[.7,1.2,1.9],[.45,1,2.6]].forEach(([r,hh,y])=>put(new THREE.ConeGeometry(r,hh,10),mat(0x1b4a34),0,y,0,t,false));
+ put(new THREE.ConeGeometry(.25,.3,8),snowM,0,3.15,0,t,false);
+ for(let j=0;j<16;j++){const f=j/16,y=.7+f*2.4,r=(1-f)*.85+.12,a=f*6.28*3;addBulb(t.localToWorld(V(Math.sin(a)*r,y,Math.cos(a)*r)),col(j))}
+ addBulb(t.localToWorld(V(0,3.35,0)),0xffd36b,.4);
+ pool(0,4.6,3.4,.55,g)}
+houses.forEach(decorate);
+{const N=360,sp=[];for(let k=0;k<=N;k++){const f=k/N,y=2.9+f*12.2,r=4.8*(1-(y-2.5)/13.3)+.2,a=f*Math.PI*2*8;sp.push(V(Math.sin(a+.4)*(r+.1),y-.3,Math.cos(a+.4)*(r+.1)));addBulb(V(Math.sin(a)*(r+.15),y,Math.cos(a)*(r+.15)),[0xffe2a8,0xffc83d,0xff4a3d,0xffe2a8][k%4])}
+ scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp),900,.07,5,false),mat(0xe8b85c,{emissive:0xb07a20,emissiveIntensity:.6,metalness:.6,roughness:.35})));
+ const hs=new THREE.Sprite(new THREE.SpriteMaterial(addMat({map:haloTex,color:0xffd36b})));hs.scale.set(8,8,1);hs.position.set(0,16.7,0);scene.add(hs);bigTree.userData.halo=hs;
+ pool(0,0,12,.7);
+ [[2.6,1.2,0xb3261e,0xf2c14e],[-2.2,2,0x2e5e8e,0xe8e8f0],[1.4,-2.6,0x2e6e3e,0xb3261e],[-2.8,-1.2,0xf2c14e,0xb3261e],[3,-.8,0x7a3aa0,0xf2c14e],[-.6,3,0xe8e8f0,0xb3261e]].forEach(([x,z,c,r],j)=>{const s=.7+(j%3)*.2,gr=new THREE.Group();gr.position.set(x,s/2,z);gr.rotation.y=j;put(B(s,s,s),mat(c),0,0,0,gr);const rm=mat(r,{emissive:r,emissiveIntensity:.25});put(B(s+.02,s+.02,.12),rm,0,0,0,gr,false);put(B(.12,s+.02,s+.02),rm,0,0,0,gr,false);scene.add(gr)})}
+{const l2=new THREE.PointLight(0xff9a50,1.2,30,2);l2.position.set(0,3,0);scene.add(l2)}
+for(let k=0;k<16;k++){const a=k/16*Math.PI*2+Math.PI/16,a2=(k+1)/16*Math.PI*2+Math.PI/16;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial(addMat({map:haloTex,color:0xffcf80,opacity:.8})));s.scale.set(2.6,2.6,1);s.position.set(Math.sin(a)*31,3.35,Math.cos(a)*31);scene.add(s);pool(Math.sin(a)*31,Math.cos(a)*31,3,.45);
+ for(let j=1;j<12;j++){const f=j/12,b=a+(a2-a)*f;addBulb(V(Math.sin(b)*31,3.1-1.1*Math.sin(Math.PI*f),Math.cos(b)*31),[0xff3b30,0xffc83d,0x34c759,0x3d8bff,0xffe2a8][j%5])}}
+const NB=bulbs.length,bp=new Float32Array(NB*3),bc=new Float32Array(NB*3);
+bulbs.forEach((b,i)=>{bp.set([b.v.x,b.v.y,b.v.z],i*3);bc.set([b.c.r,b.c.g,b.c.b],i*3)});
+const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));bg.setAttribute('color',new THREE.BufferAttribute(bc,3));
+scene.add(new THREE.Points(bg,new THREE.PointsMaterial(addMat({size:1.1,map:haloTex,vertexColors:true}))));
+{const cores=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({toneMapped:false}),NB),mm=new THREE.Matrix4(),cc=new THREE.Color(),wh=new THREE.Color(0xffffff);
+ bulbs.forEach((b,i)=>{mm.makeTranslation(b.v.x,b.v.y,b.v.z);cores.setMatrixAt(i,mm);cc.copy(b.c).lerp(wh,.45);cores.setColorAt(i,cc)});scene.add(cores)}
+
+// égbolt, hold, hóesés
+{const n=1600,p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=rnd()*6.283,v=rnd()*1.3+.12,r=420;p.set([Math.cos(u)*Math.cos(v)*r,Math.sin(v)*r,Math.sin(u)*Math.cos(v)*r],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,sizeAttenuation:false,fog:false,transparent:true,opacity:.85})));
+ const m=new THREE.Mesh(new THREE.SphereGeometry(14,32,24),new THREE.MeshBasicMaterial({color:0xfff6dc,fog:false}));m.position.set(-170,170,-260);scene.add(m)}
+const flakeTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const SN=3000,snowPos=new Float32Array(SN*3),snowSp=new Float32Array(SN);
+for(let i=0;i<SN;i++){snowPos.set([(rnd()-.5)*170,rnd()*60,(rnd()-.5)*170],i*3);snowSp[i]=1.5+rnd()*2}
+const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({size:.45,map:flakeTex,transparent:true,depthWrite:false,opacity:.9}));scene.add(snow);
+
+// mai csillag
+const starSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,220,130,.9)');gr.addColorStop(1,'rgba(255,200,90,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);x.fillStyle='#ffe08a';x.beginPath();for(let i=0;i<10;i++){const r=i%2?14:36,a=i/10*6.283-Math.PI/2;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r)}x.fill();const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})(),transparent:true,depthWrite:false,toneMapped:false}));
+starSprite.scale.set(2.4,2.4,1);starSprite.visible=false;scene.add(starSprite);
+function placeStar(){let n=todayN;if(prev()||!n){n=0;for(let k=1;k<=24;k++)if(isOpen(k)&&!read.has(k)){n=k;break}}
+ if(!n){starSprite.visible=false;return}const h=houses[n-1];starSprite.visible=true;starSprite.userData.base=h.g.localToWorld(new THREE.Vector3(0,H+3.6,0))}
+
+// felület állapota
+const strip=$('#strip');
+strip.innerHTML=DATA.map((d,i)=>`<button data-i="${i}" aria-label="December ${i+1}.">${i+1}</button>`).join('');
+function refresh(){setToday();houses.forEach(h=>{const st=stateOf(h.i+1);h.win.forEach(w=>w.material=winM[st]);drawSign(h)});
+ strip.querySelectorAll('button').forEach(b=>{const n=+b.dataset.i+1;b.className=stateOf(n)+(n===todayN?' today':'')});
+ $('#prog').textContent=`Elolvasott tekercsek: ${read.size} / 24`;$('#progBar').style.width=read.size/24*100+'%';
+ const openCount=DATA.filter((d,i)=>isOpen(i+1)).length;
+ $('#status').textContent=prev()?'Előnézet bekapcsolva: minden házikó ajtaja nyitva áll.':openCount===0?`Az első házikó december 1-jén nyílik – még ${daysLeft(1)} nap. Addig is sétálj a faluban!`:`Ma ${openCount} házikó ajtaja áll nyitva. Kattints egy kivilágított házra!`;
+ const pb=$('#prevBtn');pb.hidden=!teacher();pb.setAttribute('aria-pressed',prev());pb.textContent=prev()?'Tanári előnézet: bekapcsolva':'Tanári előnézet: minden ház nyitva';placeStar()}
+document.fonts&&document.fonts.load('700 76px "Cormorant Garamond"').then(()=>houses.forEach(drawSign)).catch(()=>{});
+
+// részletes belső tér (csak a meglátogatott házban épül fel)
+const PAL=[['#7e2420','#933029','#e0b45a'],['#24503a','#2c5e44','#e0c070'],['#24406a','#2c4d7e','#e6c87e'],['#6e4e24','#7e5a2a','#f0d9a0'],['#e6d8bc','#d6c39e','#a8352a'],['#4e2a48','#5e3456','#e8c27a'],['#1f5a5e','#286a6e','#f2d48a'],['#c9d6e6','#b4c4da','#3a5a8a']];
+const star5=(x,cx,cy,R,r)=>{x.beginPath();for(let k=0;k<10;k++){const q=k%2?r:R,a=k/10*6.283-Math.PI/2;x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.fill()};
+const wallTex=(k,p)=>canvasTex('w'+k+'-'+p,128,128,(x,w,h)=>{const [a,b,g]=PAL[p];x.fillStyle=a;x.fillRect(0,0,w,h);x.fillStyle=b;
+ if(k===0){for(let q=0;q<w;q+=32)x.fillRect(q,0,12,h);x.fillStyle=g;x.globalAlpha=.6;for(let yy=16;yy<h;yy+=32)for(let xx=22;xx<w;xx+=32){x.beginPath();x.moveTo(xx,yy-7);x.lineTo(xx+5,yy);x.lineTo(xx,yy+7);x.lineTo(xx-5,yy);x.fill()}}
+ if(k===1){x.fillStyle=g;x.globalAlpha=.55;for(let yy=0;yy<h;yy+=21)for(let xx=(yy/21%2)*16;xx<w;xx+=32){x.beginPath();x.arc(xx,yy,4,0,7);x.fill()}}
+ if(k===2){x.globalAlpha=.5;for(let q=0;q<w;q+=42){x.fillRect(q,0,18,h);x.fillRect(0,q,w,18)}x.fillStyle=g;x.globalAlpha=.4;for(let q=8;q<w;q+=42){x.fillRect(q,0,2,h);x.fillRect(0,q,w,2)}}
+ if(k===3){x.fillStyle=g;x.globalAlpha=.6;for(let yy=12;yy<h;yy+=32)for(let xx=12+(yy%64?16:0);xx<w+16;xx+=32)star5(x,xx%w,yy,6,2.5)}
+ if(k===4){for(let q=0;q<w;q+=16)x.fillRect(q,0,5,h);x.fillStyle=g;x.globalAlpha=.5;for(let q=8;q<w;q+=32)x.fillRect(q,0,2,h)}
+ if(k===5){x.fillStyle=g;x.globalAlpha=.55;for(let yy=16;yy<h;yy+=32)for(let xx=16;xx<w;xx+=32)for(let a=0;a<5;a++){x.beginPath();x.arc(xx+Math.cos(a*1.257)*5,yy+Math.sin(a*1.257)*5,3.2,0,7);x.fill()}}
+ x.globalAlpha=1},[5,3]);
+const FLOORS=[[30,45,40],[22,40,24],[32,12,58]];
+const plankTex=f=>canvasTex('plank'+f,256,256,(x,w,h)=>{const [hu,sa,li]=FLOORS[f];x.fillStyle=`hsl(${hu},${sa}%,${li}%)`;x.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let s=-1;s<3;s++){x.fillStyle=`hsl(${hu-3+rnd()*6},${sa-5+rnd()*10}%,${li-6+rnd()*12}%)`;x.fillRect(s*100+(r%2)*50,r*32+1,99,30)}x.strokeStyle='rgba(25,12,4,.5)';x.lineWidth=2;for(let r=0;r<=8;r++){x.beginPath();x.moveTo(0,r*32);x.lineTo(w,r*32);x.stroke()}},[2.5,2.5]);
+const RUGS=[['#7a1c18','#d9a640','#9e2b22','#f1e2bf'],['#1f4a36','#e8d6a8','#2e6e4e','#b3261e'],['#20365e','#f1e8d6','#3a5a8a','#d9a640']];
+const rugTex=v=>canvasTex('rug'+v,256,256,(x)=>{const c=RUGS[v];if(v===1){x.fillStyle=c[0];x.fillRect(0,0,256,256);x.fillStyle=c[1];x.fillRect(14,14,228,228);x.fillStyle=c[2];x.fillRect(26,26,204,204);x.fillStyle=c[3];for(let k=0;k<6;k++)for(let j=0;j<6;j++)if((k+j)%2===0){x.beginPath();x.moveTo(48+k*32,40+j*32);x.lineTo(60+k*32,52+j*32);x.lineTo(48+k*32,64+j*32);x.lineTo(36+k*32,52+j*32);x.fill()}return}
+ [[c[0],128],[c[1],118],[c[2],110],[c[3],70],[c[2],62],[c[1],30]].forEach(([cl,r])=>{x.fillStyle=cl;x.beginPath();x.arc(128,128,r,0,7);x.fill()});x.fillStyle=c[3];for(let k=0;k<16;k++){const a=k/16*6.283;x.beginPath();x.arc(128+Math.cos(a)*90,128+Math.sin(a)*90,6,0,7);x.fill()}});
+const paintTex=k=>canvasTex('p'+k,160,120,(x,w,h)=>{const sk=[['#1d3466','#5b7bb0'],['#f2a65a','#f6d6a8'],['#7fb2e0','#dcecf8'],['#3a2a5a','#c07aa0']][k];const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,sk[0]);g.addColorStop(1,sk[1]);x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#e8eef8';x.beginPath();x.moveTo(0,90);x.lineTo(50,40);x.lineTo(90,80);x.lineTo(125,35);x.lineTo(w,85);x.lineTo(w,h);x.lineTo(0,h);x.fill();x.fillStyle='#1b4a34';for(let q=0;q<6;q++){const px=12+q*26,py=112;x.beginPath();x.moveTo(px,py-30);x.lineTo(px+9,py);x.lineTo(px-9,py);x.fill()}if(k===0){x.fillStyle='#fff6dc';x.beginPath();x.arc(128,22,9,0,7);x.fill()}});
+const brickTex=()=>canvasTex('brick',128,128,(x,w,h)=>{x.fillStyle='#d8cfc4';x.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let s=-1;s<4;s++){x.fillStyle=`hsl(${8+rnd()*10},${45+rnd()*15}%,${32+rnd()*10}%)`;x.fillRect(s*32+(r%2)*16+1,r*16+1,30,14)}},[2,2]);
+const tileTex=()=>canvasTex('tile',128,128,(x,w,h)=>{for(let r=0;r<4;r++)for(let s=0;s<4;s++){const l=28+rnd()*8;x.fillStyle=`hsl(150,45%,${l}%)`;x.fillRect(s*32,r*32,32,32);x.fillStyle=`hsl(150,40%,${l+14}%)`;x.fillRect(s*32+5,r*32+5,22,22);x.fillStyle=`hsl(150,45%,${l+4}%)`;x.fillRect(s*32+9,r*32+9,14,14);x.strokeStyle='rgba(10,30,20,.6)';x.strokeRect(s*32+.5,r*32+.5,31,31)}},[2,3]);
+const calTex=()=>canvasTex('cal',256,200,(x,w,h)=>{x.fillStyle='#8e2a22';x.fillRect(0,0,w,h);x.strokeStyle='#e8b85c';x.lineWidth=6;x.strokeRect(5,5,w-10,h-10);const nums=[...Array(24)].map((_,i)=>i+1).sort(()=>rnd()-.5);x.textAlign='center';x.textBaseline='middle';
+ nums.forEach((n,i)=>{const cx=24+(i%6)*41.5,cy=26+Math.floor(i/6)*42;x.fillStyle=n<4?'#f6d68a':'#f1e2bf';x.fillRect(cx-16,cy-16,32,32);x.fillStyle='#5a1a12';x.font='700 18px Georgia,serif';x.fillText(n,cx,cy+1)})});
+const dayTex=()=>canvasTex('day25',120,160,(x,w,h)=>{x.fillStyle='#fbf6ea';x.fillRect(0,0,w,h);x.fillStyle='#b3261e';x.fillRect(0,0,w,40);x.fillStyle='#fff';x.textAlign='center';x.font='700 17px Georgia,serif';x.fillText('DECEMBER',w/2,27);x.fillStyle='#b3261e';x.font='700 76px Georgia,serif';x.fillText('25',w/2,118);x.fillStyle='#555';x.font='italic 15px Georgia,serif';x.fillText('karácsony',w/2,148)});
+const cardTex=k=>canvasTex('card'+k,64,84,(x,w,h)=>{const c=[['#b3261e','#f6d68a'],['#1f5a3a','#ffffff'],['#24406a','#f6d68a'],['#f1e2bf','#b3261e']][k%4];x.fillStyle=c[0];x.fillRect(0,0,w,h);x.fillStyle=c[1];if(k%2){star5(x,32,38,20,8)}else{x.beginPath();x.moveTo(32,14);x.lineTo(50,62);x.lineTo(14,62);x.fill();x.fillRect(29,62,6,8)}x.strokeStyle=c[1];x.lineWidth=3;x.strokeRect(4,4,w-8,h-8)});
+const sheetTex=()=>canvasTex('sheet',128,96,(x,w,h)=>{x.fillStyle='#f6efdc';x.fillRect(0,0,w,h);x.strokeStyle='#333';x.lineWidth=1;for(let s=0;s<3;s++)for(let l=0;l<5;l++){x.beginPath();x.moveTo(8,14+s*28+l*4);x.lineTo(w-8,14+s*28+l*4);x.stroke()}x.fillStyle='#222';for(let k=0;k<18;k++){x.beginPath();x.ellipse(14+k*6.2,16+((k*7)%5)*3+Math.floor(k/6)*28,2.4,1.8,-.4,0,7);x.fill()}});
+const ballTex=()=>canvasTex('ball',128,64,(x,w,h)=>{x.fillStyle='#f4efe4';x.fillRect(0,0,w,h);x.fillStyle='#2a1c12';for(let k=0;k<8;k++)for(let j=0;j<3;j++){x.beginPath();x.arc(8+k*16+(j%2)*8,10+j*22,5,0,7);x.fill()}});
+const TREES=[{c:0x2a6a44,o:[0xd23a2e,0xf2c14e,0x3d7bd9,0xe8e8f0,0xb04ad0],b:[0xffe2a8,0xffc83d,0x7fd3ff]},{c:0x2f6f4a,o:[0xd23a2e,0xe8e8f0],b:[0xffe2a8],snow:1},{c:0x1e5236,o:[0xb3261e,0xd9a640],b:[0xffc83d,0xff4a3d]},{c:0x2a6448,o:[0x3d7bd9,0xdfe6ee,0x9ab8e8],b:[0xffffff,0xbfe6ff]}];
+const CHAIRS=[0x4f8f86,0xa8352a,0xc9962e,0x2e4a7a,0x6e7a3a,0xc07a86];
+function buildRich(h){const r=new THREE.Group(),lb=[],i=h.i,n=i+1;h.g.add(r);
+ const v={pat:i%6,pal:(i*3)%8,floor:i%3,heat:Math.floor(i/3)%3,tree:(i+Math.floor(i/4))%4,chair:(i*5)%6,rug:(i+1)%3,mir:Math.floor(i/2)%2,ex:(i*7)%3,paint:(i*3)%4};
+ const mx=v.mir?-1:1;r.scale.x=mx;
+ const LB=(x,y,z,c)=>lb.push(x,y,z,c);
+ const wm=new THREE.MeshStandardMaterial({map:wallTex(v.pat,v.pal),roughness:.9});
+ const P=(w,hh,m,x,y,z,ry,txt)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),m);o.position.set(x,y,z);o.rotation.y=ry;if(txt)o.scale.x=mx;r.add(o);return o};
+ const T2=(m,o)=>new THREE.MeshStandardMaterial(Object.assign({map:m,roughness:.8},o||{}));
+ const iw=W/2-T-.005,id=D/2-T-.005,fz=-D/2+T,RW=W/2-T;
+ P(W-2*T,H,wm,0,H/2,-id,0);P(D-2*T,H,wm,-iw,H/2,0,Math.PI/2);P(D-2*T,H,wm,iw,H/2,0,-Math.PI/2);
+ P(2,H,wm,-1.7,H/2,id,Math.PI);P(2,H,wm,1.7,H/2,id,Math.PI);P(1.4,H-2.3,wm,0,2.3+(H-2.3)/2,id,Math.PI);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(W-2*T,D-2*T).rotateX(-Math.PI/2),T2(plankTex(v.floor),{roughness:.65}));fl.position.y=.125;r.add(fl);
+ const pm=mat([0x4e3019,0x6b4a2a,0xe8e0d0][v.floor]),rail=mat([0x7a5232,0x8a6a42,0xd8cfc0][v.floor]);
+ for(const [y,hh,th,m] of [[.57,.9,.04,pm],[1.04,.07,.08,rail],[.18,.12,.06,rail]]){put(B(W-2*T,hh,th),m,0,y,fz+th/2,r,false);for(const s of [-1,1]){put(B(th,hh,D-2*T),m,s*(RW-th/2),y,0,r,false);put(B(2,hh,th),m,s*1.7,y,D/2-T-th/2,r,false)}}
+ for(const z of [-1.8,0,1.8])put(B(W-2*T,.2,.22),darkWood,0,H-.1,z,r,false);put(B(.22,.22,D-2*T),darkWood,0,H+1.82,0,r,false);
+ if(v.rug===1)put(new THREE.PlaneGeometry(2.6,1.9).rotateX(-Math.PI/2),T2(rugTex(1),{roughness:1}),0,.13,-.3,r,false);
+ else put(new THREE.CircleGeometry(1.35,48).rotateX(-Math.PI/2),T2(rugTex(v.rug),{roughness:1}),0,.13,-.3,r,false);
+ const lit=(x,y,z)=>{put(new THREE.SphereGeometry(.03,8,6),glow(0xffb84a,2.4),x,y,z,r,false);LB(x,y+.01,z,0xffb060)};
+ const candle=(x,y,z,col=0xf6efe0,hh=.22,on=true)=>{put(new THREE.CylinderGeometry(.035,.035,hh,10),mat(col),x,y+hh/2,z,r,false);if(on)lit(x,y+hh+.04,z)};
+ // fűtés: fehér kandalló / téglakandalló / cserépkályha
+ let wreathY=2.55;
+ if(v.heat<2){const st=v.heat?T2(brickTex()):mat(0xeee6da);put(B(2.1,1.6,.55),st,0,.8,fz+.275,r);put(B(1.15,.95,.1),mat(0x15100c),0,.6,fz+.52,r,false);
+  put(B(2.5,.12,.72),v.heat?mat(0x4a3020):woodM,0,1.66,fz+.33,r);put(B(2.3,.1,.8),v.heat?mat(0x6a6a70):mat(0xeee6da),0,.17,fz+.4,r,false);
+  for(const [x,rz] of [[-.12,.25],[.12,-.25]]){const lg=put(new THREE.CylinderGeometry(.07,.07,.7,8).rotateZ(Math.PI/2),darkWood,x,.3,fz+.62,r,false);lg.rotation.y=rz}
+  h.flames=[[0,.26,.5,0xff5a14],[-.2,.16,.35,0xff7a1e],[.2,.16,.38,0xff7a1e],[0,.11,.3,0xffb030]].map(([x,rad,hh,c])=>put(new THREE.ConeGeometry(rad,hh,10),mat(c,{emissive:c,emissiveIntensity:1.1,roughness:.4,transparent:true,opacity:.92}),x,.36+hh/2,fz+.6,r,false));
+  const gc=new THREE.CatmullRomCurve3([[-1.2,1.62],[-.6,1.44],[0,1.6],[.6,1.44],[1.2,1.62]].map(([x,y])=>V(x,y,fz+.72)));
+  r.add(new THREE.Mesh(new THREE.TubeGeometry(gc,40,.06,6,false),greenM));
+  for(let j=0;j<=16;j++){const p=gc.getPoint(j/16);LB(p.x,p.y-.02,p.z+.05,[0xffe2a8,0xff4a3d,0xffc83d][j%3])}
+  [[-.7,0xb3261e],[0,0x2e6e3e],[.7,0xb3261e]].forEach(([x,c])=>{const m=mat(c);put(B(.22,.42,.07),m,x,1.3,fz+.73,r,false);put(B(.22,.13,.07),m,x+.08,1.11,fz+.73,r,false);put(B(.26,.1,.09),mat(0xf6f1e8),x,1.55,fz+.74,r,false)});
+  if(n!==20)for(const x of [-1.05,1.05])candle(x,1.72,fz+.4)}
+ else{const tm=T2(tileTex(),{roughness:.35});put(B(1.25,.95,.9),tm,0,.6,fz+.45,r);put(B(1.05,1.35,.75),tm,0,1.75,fz+.38,r);put(B(1.2,.12,.88),mat(0x2e5a40),0,2.48,fz+.44,r,false);put(B(.9,.14,.6),mat(0x2e5a40),0,2.61,fz+.32,r,false);
+  put(B(.42,.34,.04),mat(0x1a1a1e,{metalness:.7}),0,.6,fz+.91,r,false);const gl=put(new THREE.PlaneGeometry(.3,.2),mat(0xff6a1a,{emissive:0xff6a1a,emissiveIntensity:1.3}),0,.6,fz+.935,r,false);h.flames=[gl];
+  put(B(1.6,.08,.4),woodM,0,.5,fz+1.1,r);for(const s of [-1,1])put(B(.08,.38,.4),woodM,s*.75,.31,fz+1.1,r,false);
+  const gc=new THREE.CatmullRomCurve3([[-.62,2.5],[-.3,2.36],[0,2.48],[.3,2.36],[.62,2.5]].map(([x,y])=>V(x,y,fz+.9)));r.add(new THREE.Mesh(new THREE.TubeGeometry(gc,30,.05,6,false),greenM));
+  for(let j=0;j<=10;j++){const p=gc.getPoint(j/10);LB(p.x,p.y-.02,p.z+.04,[0xffe2a8,0xff4a3d][j%2])}
+  candle(-.45,2.68,fz+.32);candle(.45,2.68,fz+.32);wreathY=3.05}
+ {const p=pool(0,0,1.3,.5,r);p.position.set(0,.135,fz+1)}
+ if(wreathY<3){put(new THREE.TorusGeometry(.36,.09,10,28),greenM,0,wreathY,fz+.06,r,false);put(B(.24,.16,.06),bowM,0,wreathY-.33,fz+.12,r,false);for(let j=0;j<12;j++){const a=j/12*6.283;LB(Math.cos(a)*.36,wreathY+Math.sin(a)*.36,fz+.16,j%2?0xffc83d:0xff4a3d)}}
+ for(let j=0;j<=20;j++){const f=j/20;LB(-2.5+5*f,H-.32-.18*Math.abs(Math.sin(f*Math.PI*3)),fz+.08,[0xffe2a8,TREES[v.tree].b[0]][j%2])}
+ // karácsonyfa (4 stílus)
+ const TS=TREES[v.tree],LV=[[.95,1.1,1.05],[.75,.95,1.65],[.5,.8,2.2]],tr=new THREE.Group();tr.position.set(1.85,0,-1.75);r.add(tr);
+ const TX=1.85,TZ=-1.75,onTree=(rad,hh,y,t2,a,pad=.04)=>{const rr=rad*(1-t2)+pad;return [Math.sin(a)*rr,y-hh/2+t2*hh,Math.cos(a)*rr]};
+ put(new THREE.CylinderGeometry(.28,.22,.35,14),mat([0xa8352a,0xd9a640,0x2e4a7a,0xe8e0d0][v.tree]),0,.3,0,tr);put(new THREE.CylinderGeometry(.06,.07,.3,8),darkWood,0,.55,0,tr,false);
+ LV.forEach(([rad,hh,y])=>{put(new THREE.ConeGeometry(rad,hh,16),mat(TS.c),0,y,0,tr);if(TS.snow)put(new THREE.ConeGeometry(rad*.55,hh*.45,16),snowM,0,y+hh*.28,0,tr,false)});
+ if(n===24){put(new THREE.ConeGeometry(.1,.22,10),mat(0xfaf6ee),0,2.72,0,tr,false);put(new THREE.SphereGeometry(.05,10,8),mat(0xf2d6b8),0,2.88,0,tr,false);for(const s of [-1,1]){const wg=put(new THREE.PlaneGeometry(.16,.12),mat(0xf2d27a,{emissive:0xd9a640,emissiveIntensity:.6,side:THREE.DoubleSide}),s*.09,2.78,-.02,tr,false);wg.rotation.z=s*.5}LB(TX,2.88,TZ,0xfff0c0)}
+ else{put(new THREE.OctahedronGeometry(.13),glow(0xffd36b,3),0,2.7,0,tr,false);LB(TX,2.7,TZ,0xffd36b)}
+ for(let j=0;j<24;j++){const lv=j%3,[rad,hh,y]=LV[lv],p=onTree(rad,hh,y,.15+rnd()*.7,rnd()*6.283);put(new THREE.SphereGeometry(.065,10,8),glow(TS.o[j%TS.o.length],.5),p[0],p[1],p[2],tr,false)}
+ for(let j=0;j<44;j++){const f=j/44,y=.6+f*2,rad=.98*(1-f)+.1,a=f*6.283*5;LB(TX+Math.sin(a)*rad,y,TZ+Math.cos(a)*rad,TS.b[j%TS.b.length])}
+ const gift=(x,z,s,c,rc,par,rot=0)=>{const g2=new THREE.Group();g2.position.set(x,.125+s/2,z);g2.rotation.y=rot;par.add(g2);put(B(s,s,s),mat(c),0,0,0,g2);const rm=mat(rc);put(B(s+.01,s+.01,.06),rm,0,0,0,g2,false);put(B(.06,s+.01,s+.01),rm,0,0,0,g2,false);return g2};
+ [[.75,.3,.45,0xb3261e,0xf2c14e],[-.7,.45,.35,0x2e5e8e,0xe8e8f0],[.2,-.8,.4,0xf2c14e,0xb3261e],[-.4,.85,.3,0x2e6e3e,0xf2c14e]].forEach(([x,z,s,c,rc],j)=>gift(x,z,s,c,rc,tr,j*.7));
+ // fotel
+ const ch=new THREE.Group();ch.position.set(-1.85,.125,-1.35);ch.rotation.y=.7;r.add(ch);const cm=mat(CHAIRS[v.chair]);
+ put(B(.95,.4,.85),cm,0,.3,0,ch);put(B(.95,.95,.2),cm,0,.75,-.35,ch);for(const s of [-1,1])put(B(.18,.62,.85),cm,s*.47,.42,0,ch);
+ put(B(.42,.36,.12),mat([0xb3261e,0xf1e2bf,0x2e6e3e][i%3]),0,.68,-.2,ch,false);put(B(.55,.03,.7),mat([0xd9a640,0x8e2a22,0x2e4a7a][(i+1)%3]),.1,.51,.05,ch,false);
+ // bal oldali bútor: könyvespolc / komód / állóóra
+ const bs=new THREE.Group();bs.position.set(-RW+.175,.125,1.35);bs.rotation.y=Math.PI/2;r.add(bs);
+ if(v.ex===0){for(const s of [-1,1])put(B(.05,1.9,.35),woodM,s*.6,.95,0,bs);for(const y of [.03,.65,1.27,1.9])put(B(1.25,.05,.35),woodM,0,y,0,bs);put(B(1.25,1.9,.03),darkWood,0,.95,-.16,bs,false);
+  const bc=[0x8e2a22,0x2e5e8e,0x2e6e3e,0xd9a640,0x5a3a6a,0xe8dcc0];for(const y0 of [.06,.68,1.3]){let x=-.55;while(x<.5){const bw=.06+rnd()*.07,bh=.32+rnd()*.18;put(B(bw,bh,.24),mat(bc[Math.floor(rnd()*6)]),x+bw/2,y0+bh/2,.02,bs,false);x+=bw+.01}}}
+ else if(v.ex===1){const dm=mat([0x6b4429,0xe8dcc8,0x2e4a3a][i%3]);put(B(1.2,.9,.45),dm,0,.45,0,bs);for(const y of [.2,.45,.7]){put(B(1.1,.02,.02),darkWood,0,y+.12,.23,bs,false);put(new THREE.SphereGeometry(.025,8,6),goldM,0,y,.24,bs,false)}
+  put(B(.3,.38,.03),goldM,-.3,1.12,-.1,bs,false);put(new THREE.PlaneGeometry(.24,.3),T2(paintTex((v.paint+1)%4)),-.3,1.12,-.08,bs,false);candle(-RW+.175,1.025,1.1,0xb3261e,.22);candle(-RW+.175,1.025,.95,0xf6efe0,.3);}
+ else{put(B(.5,2,.35),mat(0x5a3820),0,1,0,bs);put(new THREE.CircleGeometry(.17,24),mat(0xf6efdc),0,1.6,.18,bs,false);for(let k=0;k<12;k++){const a=k/12*6.283;put(B(.012,.035,.01),barM,Math.sin(a)*.14,1.6+Math.cos(a)*.14,.185,bs,false)}
+  const hd=put(B(.012,.1,.01),barM,0,1.64,.19,bs,false);const md=put(B(.01,.13,.01),barM,.04,1.62,.19,bs,false);md.rotation.z=-.6;put(new THREE.CylinderGeometry(.07,.07,.01,16).rotateX(Math.PI/2),goldM,0,.95,.18,bs,false);
+  put(new THREE.CylinderGeometry(.14,.11,.22,12),mat(0xa8352a),.0,.11,.55,bs,false);for(let k=0;k<7;k++){const lf=put(new THREE.ConeGeometry(.06,.22,4),mat(0xc0281e),Math.cos(k*.9)*.08,.3,.55+Math.sin(k*.9)*.08,bs,false);lf.rotation.x=Math.cos(k*.9)*.9;lf.rotation.z=-Math.sin(k*.9)*.9}}
+ // fal jobb oldalán: festmény (ha nincs napi tárgy)
+ const wallR=[3,5,18,20].includes(n);
+ if(!wallR){put(B(.05,.72,.92),goldM,RW-.03,2.2,1.5,r,false);P(.8,.6,T2(paintTex(v.paint)),RW-.06,2.2,1.5,-Math.PI/2)}
+ put(B(.05,.6,.8),goldM,-RW+.03,2.2,-1.6,r,false);P(.68,.5,T2(paintTex((v.paint+2)%4)),-RW+.06,2.2,-1.6,Math.PI/2);
+ const cu=mat([0x9e2b22,0x2e5a40,0x24406a,0xd9c49a][(i*3+1)%4]);
+ for(const s of [-1,1]){const x=s*(RW-.06);for(const z of [-.75,.75])put(B(.06,1.6,.34),cu,x,1.85,z,r,false);put(B(.08,.2,1.75),cu,x,2.62,0,r,false)}
+ for(const x of [-1.85,1.85]){for(const d of [-.75,.75])put(B(.34,1.6,.06),cu,x+d,1.85,D/2-T-.06,r,false);put(B(1.75,.2,.08),cu,x,2.62,D/2-T-.06,r,false);put(B(1.2,.05,.16),woodM,x,1.33,D/2-T-.08,r,false)}
+ put(new THREE.TorusGeometry(.3,.08,10,24),greenM,0,2.95,D/2-T-.08,r,false);for(let j=0;j<10;j++){const a=j/10*6.283;LB(Math.cos(a)*.3,2.95+Math.sin(a)*.3,D/2-T-.18,0xffc83d)}
+ if(n!==2){put(new THREE.CylinderGeometry(.012,.012,1.4,6),barM,-1.2,4,1.6,r,false);put(B(.26,.34,.26),mat(0x2a2a2e,{metalness:.6}),-1.2,3.18,1.6,r,false);put(new THREE.SphereGeometry(.12,12,10),glow(0xffd6a0,2.4),-1.2,3.18,1.6,r,false);LB(-1.2,3.18,1.6,0xffd6a0)}
+ // asztal: gyertya + (napi tárgy vagy sütemény)
+ candle(.55,.86,-.25,0xf5f0e6,.25);
+ const TL=[-.4,.86,-.28],FR=[1.9,.125,1.5];
+ const tableProp=[1,4,8,9,11,14,15,17,18,19,21,23,24].includes(n);
+ if(!tableProp){put(new THREE.CylinderGeometry(.2,.17,.03,20),mat(0xf6f1e8),-.38,.875,-.35,r,false);for(let j=0;j<4;j++)put(new THREE.CylinderGeometry(.05,.05,.02,12),mat(0xa86a30),-.38+Math.cos(j*1.6)*.09,.9+j*.006,-.35+Math.sin(j*1.6)*.09,r,false);put(new THREE.CylinderGeometry(.06,.05,.13,14),mat(0xb3261e),.38,.93,-.7,r,false)}
+ const S=(rad,c,x,y,z,o)=>put(new THREE.SphereGeometry(rad,12,10),o||mat(c),x,y,z,r,false);
+ const [tx,ty,tz]=TL,[fx,fy,fz2]=FR;
+ const plate=(x,z,rad=.18)=>put(new THREE.CylinderGeometry(rad,rad*.85,.03,20),mat(0xf6f1e8),x,ty+.015,z,r,false);
+ switch(n){
+ case 1:{put(new THREE.TorusGeometry(.2,.06,8,20).rotateX(Math.PI/2),greenM,tx,ty+.05,tz,r,false);[0x6a3a8a,0x6a3a8a,0xe08ab0,0x6a3a8a].forEach((c,k)=>{const a=k/4*6.283+.4;candle(tx+Math.cos(a)*.2,ty+.06,tz+Math.sin(a)*.2,c,.18,k<1)});break}
+ case 2:{const cx=0,cy=3.05,cz=-1.15;put(new THREE.TorusGeometry(.55,.04,8,40).rotateX(Math.PI/2),mat(0x6b4429),cx,cy,cz,r,false);for(let k=0;k<4;k++){const sp=put(B(1.1,.03,.03),mat(0x6b4429),cx,cy,cz,r,false);sp.rotation.y=k*Math.PI/4}
+  put(new THREE.CylinderGeometry(.01,.01,1.3,6),mat(0x8a6a42),cx,cy+.65,cz,r,false);put(new THREE.TorusGeometry(.45,.06,8,30).rotateX(Math.PI/2),greenM,cx,cy+.02,cz,r,false);
+  for(let k=0;k<24;k++){const a=k/24*6.283,big=k%6===0;candle(cx+Math.cos(a)*.55,cy+.03,cz+Math.sin(a)*.55,big?0xf6efe0:0xb3261e,big?.2:.1)}break}
+ case 3:{put(B(.05,.78,1),goldM,RW-.03,2.2,1.5,r,false);P(.92,.72,new THREE.MeshStandardMaterial({map:calTex(),roughness:.8}),RW-.06,2.2,1.5,-Math.PI/2,true);break}
+ case 4:{put(new THREE.CylinderGeometry(.06,.08,.28,14),mat(0x3d6fa8,{roughness:.3}),tx,ty+.14,tz,r,false);for(let k=0;k<3;k++){const br=put(new THREE.CylinderGeometry(.008,.012,.55,5),mat(0x5a3a2a),tx+(k-1)*.05,ty+.5,tz,r,false);br.rotation.z=(k-1)*.35;for(let j=0;j<5;j++){const q=.1+j*.09;S(.025,0,tx+(k-1)*.05-Math.sin((k-1)*.35)*q*1.4+((j%2)-.5)*.04,ty+.28+q*1.3,tz+((j%3)-1)*.03,mat(0xf6c8d8,{emissive:0xf6a8c0,emissiveIntensity:.3}))}}break}
+ case 5:{put(B(.04,.68,.5),mat(0x6b4429),RW-.02,2.25,1.5,r,false);P(.42,.58,new THREE.MeshStandardMaterial({map:dayTex(),roughness:.9}),RW-.05,2.25,1.5,-Math.PI/2,true);break}
+ case 6:{for(const dz of [-.12,.12]){put(new THREE.CylinderGeometry(.08,.08,.34,14),mat(0x8e2a22),fx,fy+.2,fz2+dz,r,false);put(B(.24,.1,.15),mat(0x8e2a22),fx-.07,fy+.05,fz2+dz,r,false);put(new THREE.TorusGeometry(.085,.025,8,16).rotateX(Math.PI/2),mat(0xf6f1e8),fx,fy+.37,fz2+dz,r,false);[0xd23a2e,0xf2c14e,0x3d7bd9].forEach((c,k)=>S(.035,c,fx+(k-1)*.03,fy+.4,fz2+dz))}
+  const vg=new THREE.Group();vg.position.set(fx+.25,fy+.3,fz2);vg.rotation.z=-.25;r.add(vg);for(let k=0;k<7;k++)put(new THREE.CylinderGeometry(.006,.006,.6,4),mat(0xd9a640,{metalness:.6,roughness:.3}),(k-3)*.012,0,((k*5)%3-1)*.012,vg,false);put(B(.06,.05,.05),bowM,0,.08,0,vg,false);break}
+ case 7:{const sk=put(new THREE.SphereGeometry(.32,16,12),mat(0x8e2a22),fx,fy+.3,fz2,r,false);sk.scale.y=.95;put(new THREE.CylinderGeometry(.06,.1,.12,10),mat(0x8e2a22),fx,fy+.62,fz2,r,false);put(new THREE.TorusGeometry(.06,.015,6,14).rotateX(Math.PI/2),mat(0xd9a640),fx,fy+.6,fz2,r,false);
+  gift(fx-.38,fz2+.05,.22,0x2e6e3e,0xf2c14e,r,.4);put(new THREE.ConeGeometry(.13,.3,14),mat(0xb3261e),fx-.38,fy+.36+.15,fz2+.05,r,false);put(new THREE.TorusGeometry(.12,.035,8,16).rotateX(Math.PI/2),mat(0xf6f1e8),fx-.38,fy+.36,fz2+.05,r,false);S(.04,0xf6f1e8,fx-.38,fy+.67,fz2+.05);break}
+ case 8:{for(const s of [-1,1]){const pg=put(B(.2,.02,.28),mat(0xf3e8cc),tx+s*.1,ty+.03,tz,r,false);pg.rotation.z=-s*.12}put(B(.44,.015,.3),mat(0x5a2a1a),tx,ty+.01,tz,r,false);put(new THREE.CylinderGeometry(.03,.03,.05,12),mat(0x111111),tx+.28,ty+.025,tz-.05,r,false);const q=put(new THREE.ConeGeometry(.02,.28,6),mat(0xf6f1e8),tx+.28,ty+.15,tz-.05,r,false);q.rotation.z=-.4;break}
+ case 9:{const sh=new THREE.Shape();for(let k=0;k<10;k++){const q=k%2?.1:.24,a=k/10*6.283+Math.PI/2;k?sh.lineTo(Math.cos(a)*q,Math.sin(a)*q):sh.moveTo(Math.cos(a)*q,Math.sin(a)*q)}
+  put(new THREE.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false}),glow(0xffd36b,2.2),-1.85,2.05,D/2-T-.2,r,false);put(new THREE.CylinderGeometry(.005,.005,.4,4),barM,-1.85,2.45,D/2-T-.18,r,false);LB(-1.85,2.05,D/2-T-.25,0xffe08a);
+  put(B(.14,.1,.1),goldM,tx-.1,ty+.05,tz,r,false);put(new THREE.CylinderGeometry(.04,.05,.13,12),mat(0x8a5a2a),tx+.08,ty+.065,tz+.04,r,false);put(new THREE.CylinderGeometry(.035,.04,.11,12),mat(0x3a5a3a),tx+.17,ty+.055,tz-.06,r,false);break}
+ case 10:{put(B(.7,.22,.4),mat(0x7a5232),fx-.1,fy+.38,fz2,r);for(const s of [-1,1]){const lg=put(B(.04,.45,.04),darkWood,fx-.1+s*.3,fy+.2,fz2,r,false);lg.rotation.z=s*.3}put(B(.64,.06,.34),mat(0xe0c060),fx-.1,fy+.5,fz2,r,false);
+  const bb=put(new THREE.SphereGeometry(.12,12,10),mat(0xf6f1e8),fx-.12,fy+.57,fz2,r,false);bb.scale.set(1.5,.6,.8);S(.06,0xf2d6b8,fx+.08,fy+.6,fz2);candle(fx-.1,fy,fz2+.4);candle(fx+.25,fy,fz2+.4,0xf6efe0,.3);break}
+ case 11:{put(B(.34,.24,.22),mat(0xf1e2bf),tx,ty+.12,tz,r,false);const rf=put(new THREE.ConeGeometry(.27,.16,4),mat(0xa8352a),tx,ty+.32,tz,r,false);rf.rotation.y=Math.PI/4;rf.scale.z=.8;put(B(.08,.22,.08),mat(0xf1e2bf),tx+.12,ty+.35,tz,r,false);put(new THREE.ConeGeometry(.07,.14,4),mat(0xa8352a),tx+.12,ty+.53,tz,r,false);
+  put(new THREE.PlaneGeometry(.12,.1),mat(0xffd27a,{emissive:0xffb84a,emissiveIntensity:1.4}),tx,ty+.12,tz+.111,r,false);LB(tx,ty+.12,tz+.13,0xffd27a);break}
+ case 12:{const st=new THREE.Group();st.position.set(fx,fy+.75,fz2);st.rotation.z=.2;r.add(st);put(new THREE.CylinderGeometry(.025,.03,1.5,8),mat(0x7a5232),0,0,0,st,false);for(let k=0;k<6;k++)put(new THREE.TorusGeometry(.045,.012,6,14),mat(0x9aa0a8,{metalness:.8,roughness:.3}),0,.45+k*.06,0,st,false);put(B(.08,.06,.08),bowM,0,.75,0,st,false);put(new THREE.SphereGeometry(.08,12,10,0,6.283,0,1.9),goldM,fx-.3,fy+.08,fz2+.1,r,false);break}
+ case 13:{put(new THREE.CylinderGeometry(.22,.17,.18,16,1,true),mat(0xb08848,{side:THREE.DoubleSide}),fx,fy+.09,fz2,r,false);put(new THREE.CircleGeometry(.17,16).rotateX(-Math.PI/2),mat(0xb08848),fx,fy+.01,fz2,r,false);for(let k=0;k<6;k++){const e=S(.05,0,fx+Math.cos(k)*.09,fy+.16,fz2+Math.sin(k)*.09,mat(0xf3ead6));e.scale.y=1.3}
+  const sb=put(new THREE.CylinderGeometry(.09,.09,.6,10).rotateZ(Math.PI/2),mat(0xe0c060),fx-.15,fy+.09,fz2+.38,r,false);put(new THREE.TorusGeometry(.092,.012,6,14).rotateY(Math.PI/2),bowM,fx-.15,fy+.09,fz2+.38,r,false);break}
+ case 14:{put(new THREE.CylinderGeometry(.24,.24,.05,16),mat(0x9a7a52),fx,fy+.5,fz2,r);for(let k=0;k<3;k++){const a=k/3*6.283,lg=put(new THREE.CylinderGeometry(.025,.025,.52,6),mat(0x7a5a3a),fx+Math.cos(a)*.13,fy+.24,fz2+Math.sin(a)*.13,r,false);lg.rotation.x=Math.sin(a)*.25;lg.rotation.z=-Math.cos(a)*.25}
+  plate(tx,tz,.17);for(let k=0;k<26;k++){const a=rnd()*6.283,q=rnd()*.13,bl=put(new THREE.CylinderGeometry(.004,.006,.14,3),mat(0x5aa83a),tx+Math.cos(a)*q,ty+.1,tz+Math.sin(a)*q,r,false);bl.rotation.x=(rnd()-.5)*.4;bl.rotation.z=(rnd()-.5)*.4}candle(tx,ty+.03,tz,0xb3261e,.2);break}
+ case 15:{for(let k=0;k<9;k++){const lv=k%3,[rad,hh,y]=LV[lv],p=onTree(rad,hh,y,.2+(k%4)*.15,k*2.1+.5,.06);put(new THREE.SphereGeometry(.075,12,10),mat(0xc0281e,{roughness:.4}),p[0],p[1],p[2],tr,false)}
+  const bw=put(new THREE.SphereGeometry(.15,16,8,0,6.283,Math.PI/2,Math.PI/2),mat(0xd9c49a,{side:THREE.DoubleSide}),tx,ty+.15,tz,r,false);for(let k=0;k<4;k++)S(.06,0,tx+Math.cos(k*1.6)*.06,ty+.1,tz+Math.sin(k*1.6)*.06,mat([0xc0281e,0x9ab83a][k%2]));break}
+ case 16:{put(B(1.3,1.05,.5),mat(0x2a1a12,{roughness:.4}),1.55,.65,D/2-T-.25,r);put(B(1.3,.07,.26),mat(0x2a1a12),1.55,.82,D/2-T-.6,r,false);put(B(1.2,.02,.2),mat(0xf6f1e8),1.55,.86,D/2-T-.6,r,false);for(let k=0;k<14;k++)if(k%7!==2&&k%7!==6)put(B(.03,.02,.11),mat(0x111111),1.0+k*.085,.875,D/2-T-.55,r,false);
+  P(.36,.26,new THREE.MeshStandardMaterial({map:sheetTex(),roughness:.9}),1.55,1.0,D/2-T-.49,Math.PI);candle(1.0,1.175,D/2-T-.3);candle(2.05,1.175,D/2-T-.3);break}
+ case 17:{for(let k=0;k<14;k++){const lv=k%3,[rad,hh,y]=LV[lv],p=onTree(rad,hh,y,.2+(k%5)*.13,k*1.7,.06),cl=[0xd23a2e,0xf2c14e,0x3d7bd9,0xe8e8f0,0x2e8a4e][k%5];put(B(.05,.1,.05),mat(cl,{metalness:.5,roughness:.3}),p[0],p[1],p[2],tr,false)}
+  put(new THREE.SphereGeometry(.15,16,8,0,6.283,Math.PI/2,Math.PI/2),mat(0xe8eef4,{side:THREE.DoubleSide,metalness:.3,roughness:.2}),tx,ty+.15,tz,r,false);for(let k=0;k<7;k++){const c=put(B(.05,.03,.1),mat([0xd23a2e,0xf2c14e,0x3d7bd9,0xe8e8f0][k%4],{metalness:.5,roughness:.3}),tx+Math.cos(k*.9)*.07,ty+.08+k*.008,tz+Math.sin(k*.9)*.07,r,false);c.rotation.y=k}break}
+ case 18:{const hs=new THREE.Shape();hs.moveTo(0,-.13);hs.bezierCurveTo(.03,-.08,.15,-.02,.13,.05);hs.bezierCurveTo(.11,.13,.02,.13,0,.06);hs.bezierCurveTo(-.02,.13,-.11,.13,-.13,.05);hs.bezierCurveTo(-.15,-.02,-.03,-.08,0,-.13);
+  const hg=new THREE.ExtrudeGeometry(hs,{depth:.025,bevelEnabled:false});[[1.15,2.35,1.5],[1.65,2.1,.85],[1.85,2.0,1.4]].forEach(([z,y,sc],k)=>{const m=put(hg,mat(0xb3261e),RW-.04,y,z,r,false);m.rotation.y=-Math.PI/2;m.scale.setScalar(sc);put(new THREE.CircleGeometry(.04*sc,16),mat(0xdfe6ee,{metalness:.9,roughness:.1}),RW-.07,y+.01*sc,z,r,false).rotation.y=-Math.PI/2;put(new THREE.CylinderGeometry(.004,.004,.3,4),mat(0xb3261e),RW-.04,y+.24*sc,z,r,false)});
+  plate(tx,tz,.18);for(let k=0;k<5;k++)put(new THREE.CylinderGeometry(.045,.045,.015,10),mat(0xa86a30),tx+Math.cos(k*1.26)*.1,ty+.04+k*.003,tz+Math.sin(k*1.26)*.1,r,false);break}
+ case 19:{put(B(.5,.03,.26),mat(0x9a6a3a),tx,ty+.015,tz,r,false);[[0x3a2a2a,-.06],[0xc8904a,.06]].forEach(([c,dz])=>{put(new THREE.CylinderGeometry(.055,.055,.34,16).rotateZ(Math.PI/2),mat(0xc8904a),tx-.04,ty+.085,tz+dz,r,false);put(new THREE.CircleGeometry(.05,16),mat(c),tx+.131,ty+.085,tz+dz,r,false).rotation.y=Math.PI/2;
+   const sl=put(new THREE.CylinderGeometry(.055,.055,.03,16).rotateZ(Math.PI/2),mat(0xc8904a),tx+.2,ty+.085,tz+dz,r,false);sl.rotation.y=.3});break}
+ case 20:{put(new THREE.CylinderGeometry(.005,.005,1.5,4).rotateX(Math.PI/2),mat(0xb3261e),RW-.04,2.45,1.45,r,false);for(let k=0;k<6;k++){const c=P(.17,.22,new THREE.MeshStandardMaterial({map:cardTex(k),roughness:.8,side:THREE.DoubleSide}),RW-.05,2.31,.85+k*.24,-Math.PI/2);c.rotation.x=(k%2-.5)*.1}
+  if(v.heat<2)for(let k=0;k<3;k++){const c=P(.14,.18,new THREE.MeshStandardMaterial({map:cardTex(k+2),roughness:.8,side:THREE.DoubleSide}),-.6+k*.6,1.81,fz+.35,0);c.rotation.x=-.12}break}
+ case 21:{const gt=new THREE.Group();gt.position.set(fx,fy+.42,fz2+.1);gt.rotation.set(-.15,-.5,.12);r.add(gt);const wd=mat(0xb8743a,{roughness:.5});
+  const b1=put(new THREE.SphereGeometry(.2,18,12),wd,0,-.12,0,gt);b1.scale.z=.35;const b2=put(new THREE.SphereGeometry(.15,18,12),wd,0,.14,0,gt);b2.scale.z=.35;put(new THREE.CircleGeometry(.05,16),mat(0x1a1008),0,.02,.071,gt,false);
+  put(B(.05,.5,.03),mat(0x3a2414),0,.5,.03,gt,false);put(B(.08,.13,.03),mat(0x3a2414),0,.8,.03,gt,false);P(.36,.26,new THREE.MeshStandardMaterial({map:sheetTex(),roughness:.9}),tx,ty+.01,tz,0).rotation.x=-Math.PI/2;break}
+ case 22:{const bl=put(new THREE.SphereGeometry(.11,16,12),new THREE.MeshStandardMaterial({map:ballTex(),roughness:.7}),fx,fy+.11,fz2,r,false);put(new THREE.SphereGeometry(.16,16,10,0,6.283,0,Math.PI/2),mat(0x5a6040,{side:THREE.DoubleSide}),fx-.35,fy+.01,fz2+.25,r,false);
+  put(B(.14,.2,.14),mat(0x2a2a2e,{metalness:.6}),-1.85,1.46,D/2-T-.1,r,false);put(new THREE.SphereGeometry(.05,10,8),glow(0xffd6a0,2.4),-1.85,1.46,D/2-T-.1,r,false);LB(-1.85,1.46,D/2-T-.1,0xffd6a0);break}
+ case 23:{for(const s of [-1,1]){const ah=put(new THREE.SphereGeometry(.06,14,10,0,Math.PI),mat(0xc0281e),tx+s*.09,ty+.06,tz-.05,r,false);ah.rotation.y=s*Math.PI/2;put(new THREE.CircleGeometry(.058,14),mat(0xf6efdc),tx+s*.09,ty+.06,tz-.05,r,false).rotation.y=s*Math.PI/2}
+  for(let k=0;k<4;k++)S(.035,0x7a5232,tx-.12+k*.07,ty+.035,tz+.12);const gr=S(.05,0xf3ede0,tx+.2,ty+.05,tz+.06);gr.scale.y=.85;put(new THREE.ConeGeometry(.015,.05,6),mat(0xf3ede0),tx+.2,ty+.11,tz+.06,r,false);
+  put(new THREE.CylinderGeometry(.045,.045,.1,14),mat(0xd99a2a,{transparent:true,opacity:.85,roughness:.2}),tx-.22,ty+.05,tz+.05,r,false);put(new THREE.CylinderGeometry(.05,.05,.02,14),mat(0xb3261e),tx-.22,ty+.11,tz+.05,r,false);
+  for(let k=0;k<4;k++){const sw=put(B(.5,.015,.12),mat(0xe0c060),(k-1.5)*.3,.135,-.5+(k%2-.5)*.3,r,false);sw.rotation.y=k*.7}break}
+ case 24:{put(new THREE.SphereGeometry(.09,16,10,0,6.283,0,1.8),mat(0xd9a640,{metalness:.8,roughness:.25,side:THREE.DoubleSide}),tx,ty+.09,tz,r,false);put(new THREE.TorusGeometry(.02,.006,6,12),goldM,tx,ty+.18,tz,r,false);put(B(.08,.05,.03),bowM,tx,ty+.16,tz,r,false);
+  [[.95,-.3,.3,0x7a3aa0,0xf2c14e],[-.2,.95,.36,0xb3261e,0xe8e8f0],[.6,-.95,.28,0x2e5e8e,0xf2c14e],[-.9,-.2,.25,0xf2c14e,0x2e6e3e]].forEach(([x,z,s,c,rc],j)=>gift(x,z,s,c,rc,tr,j));break}
+ }
+ // fénypontok
+ const nb=lb.length/4,pp=new Float32Array(nb*3),pc=new Float32Array(nb*3),base=[],c=new THREE.Color();
+ for(let j=0;j<nb;j++){pp.set(lb.slice(j*4,j*4+3),j*3);c.set(lb[j*4+3]);base.push(c.r,c.g,c.b,rnd()*6.28,1.5+rnd()*2.5);pc.set([c.r,c.g,c.b],j*3)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pp,3));geo.setAttribute('color',new THREE.BufferAttribute(pc,3));
+ r.add(new THREE.Points(geo,new THREE.PointsMaterial(addMat({size:.32,map:haloTex,vertexColors:true}))));
+ const cores=new THREE.InstancedMesh(new THREE.SphereGeometry(.025,6,5),new THREE.MeshBasicMaterial({toneMapped:false}),nb),mm=new THREE.Matrix4(),wh=new THREE.Color(0xffffff);
+ for(let j=0;j<nb;j++){mm.makeTranslation(pp[j*3],pp[j*3+1],pp[j*3+2]);cores.setMatrixAt(j,mm);c.setRGB(base[j*5],base[j*5+1],base[j*5+2]).lerp(wh,.5);cores.setColorAt(j,c)}r.add(cores);
+ return {g:r,geo,base,n:nb,wm}}
+function dropRich(h){if(!h.rich)return;h.g.remove(h.rich.g);h.rich.g.traverse(o=>{if(o.geometry)o.geometry.dispose()});h.rich.wm.dispose();h.rich=null;h.flames=null}
+
+// kamera-utak
+let tw=null,mode='village',cur=-1;
+const loc=(h,x,y,z)=>h.g.localToWorld(V(x,y,z));
+const fly=(p,t,d=1.3)=>new Promise(res=>{tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:d*1000,res}});
+function showPanel(i){const n=i+1,st=stateOf(n);$('#pTitle').textContent=`December ${n}.`;
+ $('#pText').textContent=st==='locked'?`Ez a házikó december ${n}-én nyílik. Még ${daysLeft(n)} nap van hátra.`:st==='read'?`„${DATA[i].t}” – ezt a tekercset már elolvastad. Visszatérsz?`:'Az ajtó nyitva áll, odabent tűz pattog a kandallóban.';
+ $('#enterBtn').hidden=st==='locked';$('#panel').hidden=false}
+async function select(i){if(mode!=='village')return;cur=i;mode='busy';$('#panel').hidden=true;const h=houses[i];
+ await fly(loc(h,0,5.5,14),loc(h,0,2,0),1.4);mode='village';showPanel(i)}
+async function enter(){const h=houses[cur];if(!h||!isOpen(cur+1)||mode!=='village')return;mode='busy';$('#panel').hidden=true;strip.hidden=true;
+ h.doorT=1.75;bells();if(!h.rich)h.rich=buildRich(h);await fly(loc(h,0,1.8,5.6),loc(h,0,1.6,0),1.1);
+ inLight.position.copy(loc(h,0,2.6,.3));inLight.intensity=.8;fireLight.position.copy(loc(h,0,.7,-1.9));fireLight.intensity=1.4;lampLight.position.copy(loc(h,-1.2,3,1.6));lampLight.intensity=.7;hemi.intensity=.18;renderer.toneMappingExposure=.95;moon.intensity=.2;snow.visible=false;$('#help').hidden=true;
+ await fly(loc(h,0,1.8,1.7),loc(h,0,1.4,-.2),1.4);
+ setLimits({min:.3,max:2.1,polar:2,inside:true});controls.update();
+ mode='inside';setInside(true);$('#iTitle').textContent=`December ${cur+1}. házikója`;$('#inside').hidden=false}
+async function exitHouse(){if(mode!=='inside')return;const h=houses[cur];mode='busy';$('#inside').hidden=true;$('#scrollWrap').hidden=true;
+ await fly(loc(h,0,1.8,5.6),loc(h,0,1.6,0),1.2);setLimits(OUT);snow.visible=true;setInside(false);inLight.intensity=0;fireLight.intensity=0;lampLight.intensity=0;dropRich(h);hemi.intensity=.6;renderer.toneMappingExposure=1.15;moon.intensity=.75;$('#help').hidden=false;h.doorT=0;
+ await fly(loc(h,0,5.5,14),loc(h,0,2,0),1);mode='village';strip.hidden=false;showPanel(cur)}
+function openScroll(){paper();const i=cur,d=DATA[i];$('#sKick').textContent=`${d.k} · December ${i+1}.`;$('#sTitle').textContent=d.t;
+ const b=$('#sBody');b.textContent='';d.p.forEach(t=>{const p=document.createElement('p');p.className='t';p.textContent=t;b.appendChild(p)});
+ const f=document.createElement('div');f.className='fact';const s=document.createElement('b');s.textContent='Tudtad? ';f.append(s,d.f);b.appendChild(f);if(d.c){const c=document.createElement('section');c.className='chal';const h3=document.createElement('h3');h3.textContent='Mai kihívás: '+d.c[0];const cp=document.createElement('p');cp.textContent=d.c[1];c.append(h3,cp);if(d.l){const a=document.createElement('a');a.href=d.l[1];a.target='_blank';a.rel='noopener';a.textContent=d.l[0]+' →';c.appendChild(a)}b.appendChild(c)}
+ const sh=$('#sheet');sh.style.animation='none';void sh.offsetWidth;sh.style.animation='';sh.scrollTop=0;
+ $('#scrollWrap').hidden=false;controls.enabled=false;$('#sClose').focus();
+ if(!read.has(i+1)){read.add(i+1);save();refresh()}}
+function closeScroll(){$('#scrollWrap').hidden=true;controls.enabled=true}
+
+// hang: zenélődoboz-dallamok (közkincs), szél, tűz, csengő, papírsuhogás – Web Audio, fájlok nélkül
+const snd={on:false,ctx:null,inside:false,q:[],song:0,next:0};
+try{snd.want=localStorage.getItem('af-snd')==='1'}catch(e){}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const NM={C3:48,F3:53,G3:55,C5:72,D5:74,E5:76,F5:77,G5:79,A5:81,B5:83,C6:84,D6:86,E6:88,F6:89};
+const SONGS=[{u:.27,m:'C3 G5:3 A5:1 G5:2|C3 E5:6|C3 G5:3 A5:1 G5:2|C3 E5:6|G3 D6:4 D6:2|G3 B5:6|C3 C6:4 C6:2|C3 G5:6|F3 A5:4 A5:2|F3 C6:3 B5:1 A5:2|C3 G5:3 A5:1 G5:2|C3 E5:6|F3 A5:4 A5:2|F3 C6:3 B5:1 A5:2|C3 G5:3 A5:1 G5:2|C3 E5:6|G3 D6:4 D6:2|G3 F6:3 D6:1 B5:2|C3 C6:6|C3 E6:6|C3 C6:3 G5:1 E5:2|G3 G5:3 F5:1 D5:2|C3 C5:6|- R:6'},
+{u:.3,m:'C3 E5:1 E5:1 E5:2|C3 E5:1 E5:1 E5:2|C3 E5:1 G5:1 C5:1 D5:1|C3 E5:4|F3 F5:1 F5:1 F5:1 F5:1|C3 F5:1 E5:1 E5:1 E5:1|G3 E5:1 D5:1 D5:1 E5:1|G3 D5:2 G5:2|C3 E5:1 E5:1 E5:2|C3 E5:1 E5:1 E5:2|C3 E5:1 G5:1 C5:1 D5:1|C3 E5:4|F3 F5:1 F5:1 F5:1 F5:1|C3 F5:1 E5:1 E5:1 E5:1|G3 G5:1 G5:1 F5:1 D5:1|C3 C5:4'}];
+function audioInit(){if(snd.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=snd.ctx=new AC();
+ snd.master=c.createGain();snd.master.gain.value=0;snd.master.connect(c.destination);
+ const len=Math.floor(c.sampleRate*2.2),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3)}
+ snd.rev=c.createConvolver();snd.rev.buffer=ir;const rg=c.createGain();rg.gain.value=.35;snd.rev.connect(rg);rg.connect(snd.master);
+ snd.music=c.createGain();snd.music.gain.value=.16;snd.music.connect(snd.master);snd.music.connect(snd.rev);
+ snd.fx=c.createGain();snd.fx.gain.value=.5;snd.fx.connect(snd.master);
+ const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;snd.noise=nb;
+ const w=c.createBufferSource();w.buffer=nb;w.loop=true;const wf=c.createBiquadFilter();wf.type='bandpass';wf.frequency.value=380;wf.Q.value=.7;snd.windG=c.createGain();snd.windG.gain.value=.06;
+ const lfo=c.createOscillator();lfo.frequency.value=.08;snd.windL=c.createGain();snd.windL.gain.value=.035;lfo.connect(snd.windL);snd.windL.connect(snd.windG.gain);lfo.start();
+ const lfo2=c.createOscillator();lfo2.frequency.value=.13;const lg2=c.createGain();lg2.gain.value=180;lfo2.connect(lg2);lg2.connect(wf.frequency);lfo2.start();
+ w.connect(wf);wf.connect(snd.windG);snd.windG.connect(snd.fx);w.start();
+ const f=c.createBufferSource();f.buffer=nb;f.loop=true;const ff=c.createBiquadFilter();ff.type='lowpass';ff.frequency.value=260;snd.fireG=c.createGain();snd.fireG.gain.value=0;f.connect(ff);ff.connect(snd.fireG);snd.fireG.connect(snd.fx);f.start();
+ snd.next=c.currentTime+.6;setInterval(schedule,120)}
+function chime(t,m,vol,dur){const c=snd.ctx,f=mtof(m);[[1,1],[2.01,.25],[3.98,.12]].forEach(([hm,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*hm;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur/hm);o.connect(g);g.connect(snd.music);o.start(t);o.stop(t+dur+.1)})}
+function crackle(t){const c=snd.ctx,s=c.createBufferSource();s.buffer=snd.noise;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=1500+Math.random()*2500;const g=c.createGain();g.gain.setValueAtTime(.12+Math.random()*.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.02+Math.random()*.05);s.connect(f);f.connect(g);g.connect(snd.fx);s.start(t,Math.random()*1.5,.1)}
+function schedule(){if(!snd.on||!snd.ctx)return;const c=snd.ctx,now=c.currentTime;
+ while(snd.q.length&&snd.q[0].t<now+.4){const e=snd.q.shift();if(e.t>=now-.05)chime(Math.max(e.t,now),e.m,e.v,e.d)}
+ if(!snd.q.length){const S=SONGS[snd.song++%SONGS.length];let t=Math.max(snd.next,now+.3);S.m.split('|').forEach(ms=>{const tk=ms.trim().split(/\s+/),root=tk.shift();if(root!=='-')snd.q.push({t,m:NM[root],v:.5,d:2.6});tk.forEach(x=>{const [nn,dd]=x.split(':');if(nn!=='R')snd.q.push({t,m:NM[nn],v:.9,d:1.8});t+=(+dd)*S.u})});snd.next=t+3.5}
+ if(snd.inside&&Math.random()<.55)crackle(now+Math.random()*.12)}
+function bells(){if(!snd.on||!snd.ctx)return;const c=snd.ctx,t0=c.currentTime;for(let k=0;k<14;k++){const t=t0+k*.06+Math.random()*.03;[2637,3136,3520,4186].forEach(fr=>{if(Math.random()<.5){const o=c.createOscillator(),g=c.createGain();o.frequency.value=fr*(1+Math.random()*.01);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(snd.fx);g.connect(snd.rev);o.start(t);o.stop(t+.4)}})}}
+function paper(){if(!snd.on||!snd.ctx)return;const c=snd.ctx,t0=c.currentTime;for(let k=0;k<6;k++){const t=t0+k*.09+Math.random()*.04,s=c.createBufferSource();s.buffer=snd.noise;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=2500+Math.random()*2500;f.Q.value=.8;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.12+Math.random()*.1);s.connect(f);f.connect(g);g.connect(snd.fx);s.start(t,Math.random()*1.5,.3)}}
+function setInside(v){snd.inside=v;if(!snd.ctx)return;const t=snd.ctx.currentTime;snd.windG.gain.setTargetAtTime(v?.012:.06,t,.6);snd.windL.gain.setTargetAtTime(v?.008:.035,t,.6);snd.fireG.gain.setTargetAtTime(v?.18:0,t,.6)}
+function setSound(on){snd.on=on;try{localStorage.setItem('af-snd',on?'1':'0')}catch(e){}
+ if(on){audioInit();if(snd.ctx){snd.ctx.resume();snd.master.gain.setTargetAtTime(1,snd.ctx.currentTime,.4);setInside(mode==='inside')}}else if(snd.ctx)snd.master.gain.setTargetAtTime(0,snd.ctx.currentTime,.2);
+ const b=$('#sndBtn');b.setAttribute('aria-pressed',on);b.textContent=on?'Zene és hangok: be':'Zene és hangok: ki'}
+$('#sndBtn').onclick=()=>setSound(!snd.on);
+if(snd.want){const once=e=>{if(e.target&&e.target.id==='sndBtn')return;removeEventListener('pointerdown',once);if(!snd.on)setSound(true)};addEventListener('pointerdown',once)}
+document.addEventListener('visibilitychange',()=>{if(!snd.ctx)return;if(document.hidden)snd.ctx.suspend();else if(snd.on)snd.ctx.resume()});
+
+// események
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const hit=(e,objs)=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);return ray.intersectObjects(objs,true)[0]};
+const cv=$('#c'),tip=$('#tip');let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',e=>{if(!down)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(m>6)return;
+ if(mode==='inside'){if(hit(e,[houses[cur].scroll]))openScroll()}else if(mode==='village'){const o=hit(e,proxies);o?select(o.object.userData.h):($('#panel').hidden=true)}});
+cv.addEventListener('pointermove',e=>{if(down||e.pointerType==='touch'){tip.hidden=true;return}
+ let o=null;if(mode==='village')o=hit(e,proxies);else if(mode==='inside'&&hit(e,[houses[cur].scroll])){tip.textContent='Tekercs – kattints a kibontáshoz';tip.hidden=false;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';cv.style.cursor='pointer';return}
+ if(o){const n=o.object.userData.h+1,st=stateOf(n);tip.textContent=`December ${n}. · ${st==='locked'?'zárva':st==='read'?'elolvasva':'nyitva'}`;tip.hidden=false;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';cv.style.cursor='pointer'}else{tip.hidden=true;cv.style.cursor='grab'}});
+cv.addEventListener('pointerleave',()=>tip.hidden=true);
+strip.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i)});
+$('#enterBtn').onclick=enter;$('#closeBtn').onclick=()=>$('#panel').hidden=true;
+$('#readBtn').onclick=openScroll;$('#exitBtn').onclick=exitHouse;$('#sClose').onclick=closeScroll;
+$('#scrollWrap').addEventListener('click',e=>{if(e.target.id==='scrollWrap')closeScroll()});
+$('#prevBtn').onclick=()=>{preview=!preview;save();refresh();if(cur>=0&&!$('#panel').hidden)showPanel(cur)};
+$('#homeBtn').onclick=async()=>{if(mode==='inside'){await exitHouse()}if(mode!=='village')return;$('#panel').hidden=true;mode='busy';await fly(V(0,46,76),V(0,3,0),1.6);mode='village'};
+const keys={};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scrollWrap').hidden)closeScroll();else if(mode==='inside')exitHouse();else $('#panel').hidden=true}
+ if(e.target.tagName!=='BUTTON'||!/^(Enter| )$/.test(e.key))keys[e.key.toLowerCase()]=true});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+
+// animáció
+const clock=new THREE.Clock();
+const fwd=V(0,0,0),side=V(0,0,0),UP=V(0,1,0);
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(tw){const k=Math.min(1,(performance.now()-tw.s)/tw.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);camera.lookAt(controls.target);if(k>=1){const r=tw.res;tw=null;r()}}
+ else{if(mode==='village'){const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+   if(f||s){fwd.subVectors(controls.target,camera.position).setY(0).normalize();side.crossVectors(fwd,UP);const mv=fwd.multiplyScalar(f).add(side.multiplyScalar(s)).multiplyScalar(dt*22);
+    camera.position.add(mv);controls.target.add(mv)}
+   const tg=controls.target;const r=Math.hypot(tg.x,tg.z);if(r>110){const k=110/r;camera.position.x-=tg.x*(1-k);camera.position.z-=tg.z*(1-k);tg.x*=k;tg.z*=k}
+   tg.y=Math.max(0,Math.min(tg.y,20))}
+  controls.update()}
+ houses.forEach(h=>{if(Math.abs(h.doorT-h.door)>.001){h.door+=(h.doorT-h.door)*Math.min(1,dt*3);h.pivot.rotation.y=h.door}});
+ if((mode==='inside'||mode==='busy')&&cur>=0){const h=houses[cur],fl=Math.sin(t*9)*.3+Math.sin(t*23)*.2;h.sm.emissiveIntensity=read.has(cur+1)?.25:.35+.3*Math.sin(t*3);
+  if(h.flames){h.flames.forEach((f,j)=>{f.scale.y=1+Math.sin(t*(8+j*3)+j)*.22+fl*.15;f.material.emissiveIntensity=1.1+fl*.5});if(fireLight.intensity>0)fireLight.intensity=1.4+fl*.5}
+  if(h.rich){const R=h.rich,c=R.geo.attributes.color.array,b=R.base;for(let j=0;j<R.n;j++){const k=.55+.45*Math.sin(t*b[j*5+4]+b[j*5+3]);c[j*3]=b[j*5]*k;c[j*3+1]=b[j*5+1]*k;c[j*3+2]=b[j*5+2]*k}R.geo.attributes.color.needsUpdate=true}}
+ bigTree.userData.star.rotation.y=t*.6;treeLight.intensity=2.4+Math.sin(t*2)*.25;{const c=bg.attributes.color.array;for(let i=0;i<NB;i++){const b=bulbs[i],k=.55+.45*Math.sin(t*b.s+b.p);c[i*3]=b.c.r*k;c[i*3+1]=b.c.g*k;c[i*3+2]=b.c.b*k}bg.attributes.color.needsUpdate=true}bigTree.userData.halo.material.opacity=.7+.3*Math.sin(t*2);
+ if(starSprite.visible&&starSprite.userData.base){starSprite.position.copy(starSprite.userData.base);starSprite.position.y+=Math.sin(t*2)*.35}
+ if(snow.visible){const p=snowGeo.attributes.position.array;for(let i=0;i<SN;i++){p[i*3+1]-=snowSp[i]*dt;p[i*3]+=Math.sin(t+i)*dt*.3;if(p[i*3+1]<0)p[i*3+1]=60}snowGeo.attributes.position.needsUpdate=true;snow.position.set(controls.target.x,0,controls.target.z)}
+ renderer.render(scene,camera)}
+refresh();loop();syncTime();setInterval(syncTime,6e5);addEventListener('hashchange',()=>{refresh();if(cur>=0&&!$('#panel').hidden)showPanel(cur)});
+setTimeout(()=>{$('#load').hidden=true},300);
+}
+</script>
+</body>
+</html>
